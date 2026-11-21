@@ -1,12 +1,25 @@
 # ** Note: (vsim-220) '/opt/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
-# vsim -c -quiet work.memory_tb -do "set NumericStdNoWarnings 1; run -all; quit -f" 
-# Start time: 14:09:30 on Nov 19,2026
-# ** Note: (vsim-3812) Design is being optimized...
-# ** Note: (vopt-220) '/opt/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
-# ** Error (suppressible): test/unit/sv/memory_tb.sv(33): (vopt-2912) Port 'mem1' not found in module 'memory' (18th connection).
-# ** Error (suppressible): test/unit/sv/memory_tb.sv(33): (vopt-2912) Port 'wb1' not found in module 'memory' (19th connection).
-# Optimization failed
-# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=2, Warnings=0.
-# Error loading design
-# End time: 14:09:33 on Nov 19,2026, Elapsed time: 0:00:03
-# Errors: 2, Warnings: 0
+# vsim -c -quiet work.regfile_tb -do "set NumericStdNoWarnings 1; run -all; quit -f" 
+# Start time: 12:25:40 on Nov 21,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# //  Questa Altera Starter FPGA Edition-64
+# //  Version 2025.2 linux_x86_64 May 31 2025
+# //
+# // Unpublished work. Copyright 2025 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# set NumericStdNoWarnings 1
+# 1
+#  run -all
+# ** Note: regfile: PASS
+#  quit -f
+# End time: 12:25:43 on Nov 21,2026, Elapsed time: 0:00:03
+# Errors: 0, Warnings: 0

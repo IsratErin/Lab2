@@ -19,15 +19,47 @@ module regfile
   Word RegisterFile [0:31];
   initial for (int i = 0; i < 32; i++) RegisterFile[i] = '0;
 
+  RegWrite regwrite, regwrite1;
+
+  RegNr read0 , read1 , read2 , read3 ;
+
+  assign regwrite =  wr[0];
+  assign regwrite1 =  wr[1];
+
+  assign read0 = raddr[0];
+  assign read1 = raddr[1];
+  assign read2 = raddr[2];
+  assign read3 = raddr[3];
+
   //---------------------------- Write ports ---------------------------------
   // TODO (Assignment 1.1): at the rising clock edge, write wr[p].data into
   // register wr[p].rd for every write port p, except when rd = 0. When both
   // ports write the same register, port 1 must win.
 
+  always @(posedge clk) begin
+    if(regwrite.rd != 0 || regwrite1.rd !=0) begin
+      if(regwrite.rd == regwrite1.rd) begin
+        RegisterFile[regwrite1.rd] <= regwrite1.data;
+      end
+      else begin
+      RegisterFile[regwrite.rd] <= regwrite.data;
+      RegisterFile[regwrite1.rd] <= regwrite1.data;
+      end
+    end
+    
+  end
+
   //---------------------------- Read ports ----------------------------------
   // TODO (Assignment 1.1): rdata[r] is the value of register raddr[r] for
   // every read port r, read asynchronously. A value being written in this
   // cycle is read through (port 1 before port 0), and x0 always reads 0.
-  assign rdata = '0;
+  
+
+  always_comb begin
+    rdata[0] = (read0 == 0)? 0 : (read0 == regwrite1.rd) ? regwrite1.data : (read0 == regwrite.rd) ? regwrite.data : RegisterFile[read0];
+    rdata[1] = (read1 == 0)? 0 : (read1 == regwrite1.rd) ? regwrite1.data : (read1 == regwrite.rd) ? regwrite.data : RegisterFile[read1];
+    rdata[2] = (read2 == 0)? 0 : (read2 == regwrite1.rd) ? regwrite1.data : (read2 == regwrite.rd) ? regwrite.data : RegisterFile[read2];
+    rdata[3] = (read3 == 0)? 0 : (read3 == regwrite1.rd) ? regwrite1.data : (read3 == regwrite.rd) ? regwrite.data : RegisterFile[read3]; 
+  end
 
 endmodule
