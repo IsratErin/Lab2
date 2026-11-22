@@ -1,1 +1,1 @@
-/opt/altera_lite/25.1std/questa_fse/linux_x86_64/VisualizerRls/bin/viscom -nolock -quiet -jmem_size 1327536 work.fetch_tb -quiet -auto_acc_if_foreign -work work -allow_unnamed -o _opt1 -id 1-0800278d3e57-6aff02fd-a128d-107c
+/opt/altera_lite/25.1std/questa_fse/linux_x86_64/VisualizerRls/bin/viscom -nolock -quiet -jmem_size 1327536 work.scratchpad_tb -quiet -auto_acc_if_foreign -work work -allow_unnamed -o _opt1 -id 1-0800278d3e57-6b02d6ae-99f0e-1182

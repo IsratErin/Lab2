@@ -18,7 +18,7 @@ module scratchpad
      input  logic                          reset,
      // Port A: instruction fetch (read only)
      input  Word                           i_addr,
-     output Word                           instr,        // one cycle after i_addr
+     output InstrPair                           instr,        // one cycle after i_addr
      // Port B: data port from the memory stage (priority over the host)
      input  logic                          d_req,
      input  logic                          d_we,
@@ -40,15 +40,27 @@ module scratchpad
      output logic [31:0]                   avs_readdata,
      output logic                          avs_waitrequest );
 
-  localparam int MemWords    = MemBytes/4;
-  localparam int WordBits    = $clog2(MemWords);   // word address bits
-  localparam int AvsAddrBits = WordBits+1;         // + status register select
+  localparam int MemWords    = MemBytes/4; 
+  localparam int WordBits    = $clog2(MemWords);   // 11word address bits, number of bits needed to pick one word
+  localparam int AvsAddrBits = WordBits+1;         // + status register select, host address bits: word bits + 1 bit to select the status register
+
+
+  
+  localparam int BankMemWords = MemBytes/8;
+  localparam int BankWordBits    = $clog2(BankMemWords); // 10
+  logic          bank;
+  
+  logic [9:0]    row;
+
+  
 
   logic [31:0] q_i;            // port A read data, one cycle later
+  logic [31:0] q_j;
   logic [31:0] q;              // port B read data, one cycle later
 
   // Selected port
-  logic [WordBits-1:0] addr;   // word address
+  logic [BankWordBits-1:0] addr;   // word address
+  
   logic                we;
   logic [3:0]          be;
   Word                 wdata;
@@ -70,10 +82,14 @@ module scratchpad
 
   // Only the low address bits index the SRAM (it repeats through the
   // address space), both for the core and for the host.
-  assign addr  = d_req ? d_addr[WordBits+1:2] : avs_address[WordBits-1:0];
+  
+  assign addr  = d_req ? d_addr[BankWordBits+2:3] : avs_address[BankWordBits:1];
   assign we    = d_req ? d_we    : (avs_write & avs_ram);
   assign be    = d_req ? d_be    : avs_byteenable;
   assign wdata = d_req ? d_wdata : avs_writedata;
+  assign row   = i_addr[BankWordBits+2:3];
+  assign bank  =  d_req ? d_addr[2] : avs_address[0];
+
 
   //---------------------------- RAM -----------------------------------------
   // One true dual-port RAM per byte lane: port B reads and writes, port A
@@ -82,23 +98,45 @@ module scratchpad
   genvar i;
   generate
     for (i = 0; i < 4; i = i + 1) begin : LANES
-      logic [7:0] lane [0:MemWords-1];
+    
+      logic [7:0] lane0 [0:BankMemWords-1];
+      logic [7:0] lane1 [0:BankMemWords-1];
+      
       integer k;
-      initial for (k = 0; k < MemWords; k = k + 1) lane[k] = '0;
+      initial for (k = 0; k < BankMemWords; k = k + 1) lane0[k] = '0;
+      initial for (k = 0; k < BankMemWords; k = k + 1) lane1[k] = '0;
+      
 
       always @(posedge clk) begin : PORT_B
-        if (we && be[i])
-          lane[addr] <= wdata[8*i +: 8];
-        q[8*i +: 8] <= lane[addr];
+        if (we && be[i]) begin
+          if (bank == 0) begin
+            lane0[addr] <= wdata[8*i +: 8];
+            
+          end else begin
+             lane1[addr] <= wdata[8*i +: 8];
+           
+          end
+        end
+
+         if (bank == 0) begin
+           q[8*i +: 8] <= lane0[addr];
+          end else begin
+            q[8*i +: 8] <= lane1[addr];
+           
+          end   
+          
       end
 
       always @(posedge clk) begin : PORT_A
-        q_i[8*i +: 8] <= lane[i_addr[WordBits+1:2]];
+
+      q_i[8*i +: 8] <= lane0[row];
+      q_j[8*i +: 8] <= lane1[row];
+        
       end
     end
   endgenerate
 
-  assign instr    = q_i;
+  assign instr    = {q_j,q_i};
   assign readdata = q;
 
   //---------------------------- Status register -----------------------------
