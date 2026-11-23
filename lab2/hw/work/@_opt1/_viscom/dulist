@@ -1,6 +1,6 @@
 2 9 riscv_lib 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 0 0 149 0
 2 8 unit_lib 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 131072 0 302 0
 2 21 scratchpad_tb_sv_unit 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 0 131072 0 0
-2 18 scratchpad_sv_unit 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 0 0 0 0
+1 18 scratchpad_sv_unit 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 0 0 0 0
 1 10 scratchpad 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 131072 0 625 0
 1 13 scratchpad_tb 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 131072 131072 1218 0
