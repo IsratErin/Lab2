@@ -44,15 +44,11 @@ module scratchpad
   localparam int WordBits    = $clog2(MemWords);   // 11word address bits, number of bits needed to pick one word
   localparam int AvsAddrBits = WordBits+1;         // + status register select, host address bits: word bits + 1 bit to select the status register
 
-
-  
   localparam int BankMemWords = MemBytes/8;
   localparam int BankWordBits    = $clog2(BankMemWords); // 10
   logic          bank;
   
   logic [9:0]    row;
-
-  
 
   logic [31:0] q_i;            // port A read data, one cycle later
   logic [31:0] q_j;
@@ -110,28 +106,21 @@ module scratchpad
       always @(posedge clk) begin : PORT_B
         if (we && be[i]) begin
           if (bank == 0) begin
-            lane0[addr] <= wdata[8*i +: 8];
-            
+            lane0[addr] <= wdata[8*i +: 8];         
           end else begin
              lane1[addr] <= wdata[8*i +: 8];
-           
           end
         end
-
          if (bank == 0) begin
            q[8*i +: 8] <= lane0[addr];
           end else begin
-            q[8*i +: 8] <= lane1[addr];
-           
-          end   
-          
+            q[8*i +: 8] <= lane1[addr]; 
+          end          
       end
 
       always @(posedge clk) begin : PORT_A
-
       q_i[8*i +: 8] <= lane0[row];
-      q_j[8*i +: 8] <= lane1[row];
-        
+      q_j[8*i +: 8] <= lane1[row]; 
       end
     end
   endgenerate

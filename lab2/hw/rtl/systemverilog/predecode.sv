@@ -56,7 +56,8 @@ module predecode
   // or custom-0)? These are the only instructions that may pair.
   function automatic logic is_alu(input Word i);
     Opcode opc = i[6:0];
-    return 1'b0;
+    return opc == opREG || opc == opIMM || opc == opCUSTOM0 || opc == opLUI ||
+           opc == opAUIPC;
   endfunction
 
   function automatic logic reads_rs1(input Word i);
@@ -74,9 +75,25 @@ module predecode
   // TODO (Assignment 1.4): only the registers b actually reads count (use
   // reads_rs1 and reads_rs2), and x0 is never a dependency.
   function automatic logic depends(input Word a, input Word b);
-    RegNr rd = a[11:7];
-    return 1'b1;
-  endfunction
+    RegNr rd  = a[11:7];
+    RegNr rs1 = b[19:15];  
+    RegNr rs2 = b[24:20];
+
+    if (rd == 0) return 1'b0;   
+
+    if (reads_rs1(b) && reads_rs2(b)) begin
+      if (rs1 != rd && rs2 != rd) return 1'b0;
+      return 1'b1;
+    end
+    else if (reads_rs1(b)) begin
+      if (rs1 != rd) return 1'b0;
+      return 1'b1;
+    end
+    else if (!reads_rs1(b) && !reads_rs2(b)) begin
+      return 1'b0;
+    end
+    else return 1'b1;           
+endfunction
 
   assign i0 = buf_q[31:0];
   assign i1 = buf_q[63:32];
@@ -85,14 +102,14 @@ module predecode
   // TODO (Assignment 1.4): the pairing rule. Entries 0 and 1 issue together
   // when the buffer holds both, both are ALU instructions and i1 does not
   // depend on i0.
-  assign pair_ok = 1'b0;
+  assign pair_ok = ((count >= 2) && is_alu(i0) && is_alu(i1) && !depends(i0,i1)) ? 1'b1 : 1'b0;
 
   assign issued.pc       = head_pc;
   assign issued.instr    = buf_q[63:0];
   // TODO (Assignment 1.4): slot 0 is valid when the buffer holds an
   // instruction; slot 1 when the pair may issue.
-  assign issued.valid[0] = 1'b0;
-  assign issued.valid[1] = 1'b0;
+  assign issued.valid[0] = (count > 0) ? 1'b1 : 1'b0;
+  assign issued.valid[1] = (pair_ok) ? 1'b1 : 1'b0;
 
   // Decode takes what is offered unless it is stalled or held. (A flush
   // also discards it, but it empties the buffer anyway, so the shift does
@@ -101,7 +118,7 @@ module predecode
   // TODO (Assignment 1.4): the number of instructions decode takes in this
   // cycle: none when decode is stalled or held or the buffer is empty, two
   // for a pair, otherwise one. Do not use flush here.
-  assign n_issue = 0;
+  assign n_issue = (stall || hold || (count == 0)) ? 0 : pair_ok ? 2 : 1 ;
 
   //---------------------------- Block arriving from fetch -------------------
   // Slot 0 is invalid when the block was entered at its second word
@@ -117,7 +134,7 @@ module predecode
   // TODO (Assignment 1.4): raise full when the buffer will hold more than
   // two instructions after this cycle (n_after), except during a flush,
   // which empties it.
-  assign full = 1'b0;
+  assign full = (!flush && n_after > 2) ? 1'b1 : 1'b0;
 
   //---------------------------- Shift register ------------------------------
   always_ff @(posedge clk) begin
@@ -125,6 +142,7 @@ module predecode
     logic [2:0]            n;
     if (reset || flush)
       count <= 0;
+     
     else begin
       // synthesis translate_off
       if (n_after > Entries)
@@ -140,9 +158,14 @@ module predecode
       //    the new entry 0, which is in_pc when no entry remained and
       //    head_pc + 4 * n_issue otherwise.
       b = buf_q;
-      n = count;
-      buf_q <= b;
-      count <= n;
+      n = count - n_issue;
+      b = b >> 32* n_issue;
+      if (n_in >= 1) b[32*n     +: 32] = in_words[31:0];    
+      if (n_in == 2) b[32*(n+1) +: 32] = in_words[63:32];   
+      buf_q <= b ;
+      count <= n + n_in;
+      head_pc <= (n == 0) ? in_pc : head_pc + 4 * n_issue ;
+
     end
   end
 
