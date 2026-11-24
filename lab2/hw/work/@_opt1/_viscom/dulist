@@ -1,6 +1,6 @@
 1 9 riscv_lib 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 0 0 149 0
 1 8 unit_lib 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 131072 0 302 0
-1 24 decode_simple_tb_sv_unit 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 0 131072 0 0
-1 21 decode_simple_sv_unit 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 0 0 0 0
-1 13 decode_simple 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 0 0 356 0
-1 16 decode_simple_tb 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 131072 131072 1562 0
+1 20 writeback_tb_sv_unit 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 0 131072 0 0
+1 17 writeback_sv_unit 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 0 0 0 0
+1 9 writeback 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 131072 0 170 0
+1 12 writeback_tb 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 131072 131072 710 0

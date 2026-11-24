@@ -17,6 +17,7 @@ import riscv_lib::*;
 // when the read is decoded, so the difference of two rdinstret reads is
 // the number of instructions between them plus one (the first read).
 module decode
+#( parameter int HartId = 0 )
    ( input  logic       clk,
      input  logic       reset,
 
