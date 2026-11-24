@@ -1,8 +1,11 @@
 # ** Note: (vsim-220) '/opt/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
-# vsim -c -quiet work.scratchpad_tb -do "set NumericStdNoWarnings 1; run -all; quit -f" 
-# Start time: 13:58:07 on Nov 23,2026
-# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# vsim -c -quiet work.decode_tb -do "set NumericStdNoWarnings 1; run -all; quit -f" 
+# Start time: 21:52:53 on Nov 23,2026
+# ** Note: (vsim-3812) Design is being optimized...
 # ** Note: (vopt-220) '/opt/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
+# ** Warning: test/unit/sv/decode_tb.sv(44): (vopt-2685) [TFMPC] - Too few port connections for 'DUT'.  Expected 15, found 14.
+# ** Warning: test/unit/sv/decode_tb.sv(44): (vopt-2718) [TFMPC] - Missing connection for port 'fetched'.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=2.
 # //  Questa Altera Starter FPGA Edition-64
 # //  Version 2025.2 linux_x86_64 May 31 2025
 # //
@@ -20,7 +23,16 @@
 # set NumericStdNoWarnings 1
 # 1
 #  run -all
-# ** Note: scratchpad: PASS
+# ** Error: FAILED: addi: rs1 value and number
+# ** Error: FAILED: srai: rs1 = x6 = -7
+# ** Error: FAILED: sub: register values
+# ** Error: FAILED: sh: store data from rs2
+# ** Error: FAILED: id_rs1/id_rs2 for add
+# ** Error: FAILED: id_rs1/id_rs2 for lw
+# ** Error: FAILED: id_rs1/id_rs2 for a bubble
+# ** Error: FAILED: register values as read in the decode cycle
+# ** Error: FAILED: bubble in: NOP out
+# ** Error: decode: FAIL, 9 check(s) failed
 #  quit -f
-# End time: 13:58:14 on Nov 23,2026, Elapsed time: 0:00:07
-# Errors: 0, Warnings: 0
+# End time: 21:52:58 on Nov 23,2026, Elapsed time: 0:00:05
+# Errors: 10, Warnings: 2

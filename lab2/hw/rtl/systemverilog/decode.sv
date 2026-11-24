@@ -19,22 +19,28 @@ import riscv_lib::*;
 module decode
    ( input  logic       clk,
      input  logic       reset,
-     input  FetchPacket fetched,
-     input  Word        instr,
+
      input  logic       flush,
      input  logic       stall,       // load-use: hold IF/ID, bubble into EX
      input  logic       hold,        // memory wait: hold everything
-     input  RegWrite    regwrite,
+    
+     input  IssuePacket issued,
+     input  Word         rf_rs1_val,
+     input  Word         rf_rs2_val,
+     input  logic        ex1_valid,
+
+     output  RegNr        rf_rs1,
+     output  RegNr        rf_rs2,
+
      output ExecPacket  decoded,
      output RegNr       id_rs1,      // registers read by this instruction
      output RegNr       id_rs2 );    // (0 = not used)
 
-  Word RegisterFile [0:31];
-  initial for (int i = 0; i < 32; i++) RegisterFile[i] = '0;
+  
 
   // The SRAM output register (instr) cannot be held, so the instruction is
   // saved here during a stall cycle.
-  Word  instr_hold;
+  
   logic held = 1'b0;
   Word  cur;                         // instruction being decoded
 
@@ -44,7 +50,7 @@ module decode
   Funct3 funct3;
 
   Word       imm_i, imm_s, imm_b, imm_u, imm_j;
-  Word       rs1_val, rs2_val;
+ 
   logic      uses_rs1, uses_rs2;
   ExecPacket ex;                     // = decoded
 
@@ -55,7 +61,7 @@ module decode
   Word         csr_value;
   logic [1:0]  csr_sel;              // high half, instret
 
-  assign cur     = held ? instr_hold : instr;
+  assign cur     =  issued.instr[31:0];
   assign decoded = ex;
 
   assign opc    = cur[6:0];
@@ -64,6 +70,11 @@ module decode
   assign rs2    = cur[24:20];
   assign funct3 = cur[14:12];
   assign csr    = cur[31:20];
+
+  assign rf_rs1    = cur[19:15];
+  assign rf_rs2    = cur[24:20];
+
+
 
   //---------------------------- Immediates ----------------------------------
   assign imm_i = {{20{cur[31]}}, cur[31:20]};
@@ -77,8 +88,7 @@ module decode
   //---------------------------- Register file read --------------------------
   // TODO (Assignment 1.4): x0 must always read as zero, and a value being
   // written back in this cycle (regwrite) must be read through.            -------------DONE!
-  assign rs1_val = (rs1 == 0) ? 0 : (rs1 == regwrite.rd) ? regwrite.data : RegisterFile[rs1];
-  assign rs2_val = (rs2 == 0) ? 0 : (rs2 == regwrite.rd) ? regwrite.data : RegisterFile[rs2];
+  
 
   //---------------------------- Counter selected by a CSR read -------------
   assign csr_sel = {csr[7], csr[1]};
@@ -97,13 +107,11 @@ module decode
                      opc == opSTORE || opc == opIMM || opc == opREG || opc == opCUSTOM0);
   assign uses_rs2 = (opc == opBRANCH || opc == opSTORE || opc == opREG || opc == opCUSTOM0);
 
-  assign id_rs1 = (fetched.valid && uses_rs1) ? rs1 : '0;
-  assign id_rs2 = (fetched.valid && uses_rs2) ? rs2 : '0;
+  assign id_rs1 = (issued.valid && uses_rs1) ? rs1 : '0;
+  assign id_rs2 = (issued.valid && uses_rs2) ? rs2 : '0;
 
   //---------------------------- Register file write (from the writeback stage)
-  always @(posedge clk)
-    if (regwrite.rd != 0)
-      RegisterFile[regwrite.rd] <= regwrite.data;
+ 
 
   //---------------------------- Decode --------------------------------------
   always_ff @(posedge clk) begin
@@ -111,11 +119,14 @@ module decode
     // Performance counters: every clock, and every instruction leaving EX
     cycle_cnt <= cycle_cnt + 1;
     if (ex.valid && !hold)
-      instret_cnt <= instret_cnt + 1;
+      instret_cnt <= (ex1_valid && issued.valid[0]) ? instret_cnt + 2 
+                     : (ex1_valid && !issued.valid[0])? instret_cnt + 1
+                     : (!ex1_valid && issued.valid[0]) ? instret_cnt + 1
+                     :  instret_cnt ;
 
     // Keep the instruction while stalled
     held       <= (stall | hold) & ~reset;
-    instr_hold <= cur;
+   
 
     if (reset)
       ex <= NOP_Exec;
@@ -123,15 +134,15 @@ module decode
       ;                                // ID/EX register holds
     // TODO (Assignment 1.4): an invalid instruction, a flush or a stall
     // must send a bubble (NOP_Exec) into the execute stage.    -------------DONE!
-    else if (!fetched.valid || flush || stall) begin
+    else if (!issued.valid[0] || flush || stall) begin
       ex <= NOP_Exec;
     end
     else begin
       ex        <= NOP_Exec;
-      ex.valid  <= 1'b1;
-      ex.pc     <= fetched.pc;
-      ex.rs1    <= rs1_val;
-      ex.rs2    <= rs2_val;
+      ex.valid  <= issued.valid[0];
+      ex.pc     <= issued.pc;
+      ex.rs1    <= rf_rs1_val;
+      ex.rs2    <= rf_rs2_val;
       ex.funct3 <= {1'b0, funct3};
       if (uses_rs1) ex.rs1_nr <= rs1;
       if (uses_rs2) ex.rs2_nr <= rs2;
