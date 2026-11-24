@@ -109,8 +109,8 @@ module decode
                      opc == opSTORE || opc == opIMM || opc == opREG || opc == opCUSTOM0);
   assign uses_rs2 = (opc == opBRANCH || opc == opSTORE || opc == opREG || opc == opCUSTOM0);
 
-  assign id_rs1 = (issued.valid && uses_rs1) ? rs1 : '0;
-  assign id_rs2 = (issued.valid && uses_rs2) ? rs2 : '0;
+  assign id_rs1 = (issued.valid[0] && uses_rs1) ? rs1 : '0;
+  assign id_rs2 = (issued.valid[0] && uses_rs2) ? rs2 : '0;
 
   //---------------------------- Register file write (from the writeback stage)
  

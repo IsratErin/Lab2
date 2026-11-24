@@ -1,7 +1,8 @@
 # ** Note: (vsim-220) '/opt/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
-# vsim -c -quiet work.counters_tb -do "set NumericStdNoWarnings 1; run -all; quit -f" 
-# Start time: 14:06:34 on Nov 24,2026
-# ** Note: (vsim-8009) Loading existing optimized design _opt
+# vsim -c -quiet work.decode_simple_tb -do "set NumericStdNoWarnings 1; run -all; quit -f" 
+# Start time: 17:27:52 on Nov 24,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Note: (vopt-220) '/opt/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
 # //  Questa Altera Starter FPGA Edition-64
 # //  Version 2025.2 linux_x86_64 May 31 2025
 # //
@@ -19,7 +20,7 @@
 # set NumericStdNoWarnings 1
 # 1
 #  run -all
-# ** Note: counters: PASS
+# ** Note: decode_simple: PASS
 #  quit -f
-# End time: 14:06:36 on Nov 24,2026, Elapsed time: 0:00:02
+# End time: 17:27:57 on Nov 24,2026, Elapsed time: 0:00:05
 # Errors: 0, Warnings: 0
