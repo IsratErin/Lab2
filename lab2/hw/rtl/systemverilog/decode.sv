@@ -58,6 +58,7 @@ module decode
   logic [11:0] csr;
   logic [63:0] cycle_cnt   = '0;
   logic [63:0] instret_cnt = '0;
+  logic [63:0] instret_cnt_new;
   Word         csr_value;
   logic [1:0]  csr_sel;              // high half, instret
 
@@ -92,12 +93,13 @@ module decode
 
   //---------------------------- Counter selected by a CSR read -------------
   assign csr_sel = {csr[7], csr[1]};
+  assign instret_cnt_new = instret_cnt + (ex.valid ? 1 : 0) + (ex1_valid ? 1 : 0);
   always_comb begin
     case (csr_sel)
       2'b00:   csr_value = cycle_cnt[31:0];       // cycle, time
-      2'b01:   csr_value = instret_cnt[31:0];     // instret
+      2'b01:   csr_value = instret_cnt_new[31:0];     // instret
       2'b10:   csr_value = cycle_cnt[63:32];      // cycleh, timeh
-      default: csr_value = instret_cnt[63:32];    // instreth
+      default: csr_value = instret_cnt_new[63:32];    // instreth
     endcase
   end
 
@@ -118,11 +120,12 @@ module decode
 
     // Performance counters: every clock, and every instruction leaving EX
     cycle_cnt <= cycle_cnt + 1;
-    if (ex.valid && !hold)
-      instret_cnt <= (ex1_valid && issued.valid[0]) ? instret_cnt + 2 
-                     : (ex1_valid && !issued.valid[0])? instret_cnt + 1
-                     : (!ex1_valid && issued.valid[0]) ? instret_cnt + 1
-                     :  instret_cnt ;
+     if (!hold) begin
+      if (ex.valid && ex1_valid) instret_cnt <= instret_cnt + 2;
+      else if (ex.valid)         instret_cnt <= instret_cnt + 1;
+      else if (ex1_valid)        instret_cnt <= instret_cnt + 1;   
+    end
+
 
     // Keep the instruction while stalled
     held       <= (stall | hold) & ~reset;
