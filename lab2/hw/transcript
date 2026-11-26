@@ -1,6 +1,6 @@
 # ** Note: (vsim-220) '/opt/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
-# vsim -c -quiet work.scratchpad_tb -do "set NumericStdNoWarnings 1; run -all; quit -f" 
-# Start time: 20:30:18 on Nov 24,2026
+# vsim -c -quiet work.riscv_tb -do "set NumericStdNoWarnings 1; run -all; quit -f" -gBaseAddress=0 -gHexFile=test/build/sort.hex -gTestMode=bench -gMemBytes=8192 
+# Start time: 18:55:17 on Nov 25,2026
 # ** Note: (vsim-3812) Design is being optimized...
 # ** Note: (vopt-220) '/opt/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
 # //  Questa Altera Starter FPGA Edition-64
@@ -20,7 +20,10 @@
 # set NumericStdNoWarnings 1
 # 1
 #  run -all
-# ** Note: scratchpad: PASS
+# ** Note: Loaded 701 words from test/build/sort.hex
+# ** Note: Core stopped after 8480 cycles, 7769 instructions, 0 external accesses
+# ** Note: RESULT 9379aafd
+# ** Note: STATS 7769 8480 349 285 0 493
 #  quit -f
-# End time: 20:30:28 on Nov 24,2026, Elapsed time: 0:00:10
+# End time: 18:55:27 on Nov 25,2026, Elapsed time: 0:00:10
 # Errors: 0, Warnings: 0

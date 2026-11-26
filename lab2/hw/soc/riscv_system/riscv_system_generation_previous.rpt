@@ -1,0 +1,191 @@
+Info: Starting: Create HDL design files for synthesis
+Info: qsys-generate /media/sf_lab2-files/lab2/hw/soc/riscv_system.qsys --synthesis=VHDL --output-directory=/media/sf_lab2-files/lab2/hw/soc/riscv_system/synthesis --family="MAX 10" --part=10M50DAF484C7G
+Progress: Loading soc/riscv_system.qsys
+Progress: Reading input file
+Progress: Adding altpll_0 [altpll 19.1]
+Warning: altpll_0: Used altpll 25.1 (instead of 19.1)
+Progress: Parameterizing module altpll_0
+Progress: Adding button [altera_avalon_pio 19.1]
+Warning: button: Used altera_avalon_pio 25.1 (instead of 19.1)
+Progress: Parameterizing module button
+Progress: Adding clk_50 [clock_source 19.1]
+Warning: clk_50: Used clock_source 25.1 (instead of 19.1)
+Progress: Parameterizing module clk_50
+Progress: Adding riscv_0 [riscv_core 1.0]
+Progress: Parameterizing module riscv_0
+Progress: Adding hex0 [altera_avalon_pio 19.1]
+Warning: hex0: Used altera_avalon_pio 25.1 (instead of 19.1)
+Progress: Parameterizing module hex0
+Progress: Adding hex1 [altera_avalon_pio 19.1]
+Warning: hex1: Used altera_avalon_pio 25.1 (instead of 19.1)
+Progress: Parameterizing module hex1
+Progress: Adding hex2 [altera_avalon_pio 19.1]
+Warning: hex2: Used altera_avalon_pio 25.1 (instead of 19.1)
+Progress: Parameterizing module hex2
+Progress: Adding hex3 [altera_avalon_pio 19.1]
+Warning: hex3: Used altera_avalon_pio 25.1 (instead of 19.1)
+Progress: Parameterizing module hex3
+Progress: Adding hex4 [altera_avalon_pio 19.1]
+Warning: hex4: Used altera_avalon_pio 25.1 (instead of 19.1)
+Progress: Parameterizing module hex4
+Progress: Adding hex5 [altera_avalon_pio 19.1]
+Warning: hex5: Used altera_avalon_pio 25.1 (instead of 19.1)
+Progress: Parameterizing module hex5
+Progress: Adding jtag_controller_dtekv_0 [jtag_controller_dtekv 1.0]
+Progress: Parameterizing module jtag_controller_dtekv_0
+Progress: Adding jtag_uart_0 [altera_avalon_jtag_uart 19.1]
+Warning: jtag_uart_0: Used altera_avalon_jtag_uart 25.1 (instead of 19.1)
+Progress: Parameterizing module jtag_uart_0
+Progress: Adding leds [altera_avalon_pio 19.1]
+Warning: leds: Used altera_avalon_pio 25.1 (instead of 19.1)
+Progress: Parameterizing module leds
+Progress: Adding mutex_0 [altera_avalon_mutex 19.1]
+Warning: mutex_0: Used altera_avalon_mutex 25.1 (instead of 19.1)
+Progress: Parameterizing module mutex_0
+Progress: Adding sdram_memory [sdram_controller 1.0]
+Progress: Parameterizing module sdram_memory
+Progress: Adding switches [altera_avalon_pio 19.1]
+Warning: switches: Used altera_avalon_pio 25.1 (instead of 19.1)
+Progress: Parameterizing module switches
+Progress: Adding timer_0 [altera_avalon_timer 19.1]
+Warning: timer_0: Used altera_avalon_timer 25.1 (instead of 19.1)
+Progress: Parameterizing module timer_0
+Progress: Adding video_dual_clock_buffer_0 [altera_up_avalon_video_dual_clock_buffer 18.0]
+Progress: Parameterizing module video_dual_clock_buffer_0
+Progress: Adding video_pixel_buffer_dma_0 [altera_up_avalon_video_pixel_buffer_dma 18.0]
+Progress: Parameterizing module video_pixel_buffer_dma_0
+Progress: Adding video_rgb_resampler_0 [altera_up_avalon_video_rgb_resampler 18.0]
+Progress: Parameterizing module video_rgb_resampler_0
+Progress: Adding video_scaler_0 [altera_up_avalon_video_scaler 18.0]
+Progress: Parameterizing module video_scaler_0
+Progress: Adding video_vga_controller_0 [altera_up_avalon_video_vga_controller 18.0]
+Progress: Parameterizing module video_vga_controller_0
+Progress: Building connections
+Progress: Parameterizing connections
+Progress: Validating
+Progress: Done reading input file
+Info: riscv_system.button: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
+Info: riscv_system.jtag_uart_0: JTAG UART IP input clock need to be at least double (2x) the operating frequency of JTAG TCK on board
+Info: riscv_system.mutex_0: The initial owner must release the mutex before it can be acquired by another owner. Nios II processors use their cpuid register value for the owner field. SOPC Builder assigns cpuid values to each Nios II core, starting from 0x0000, and incrementing in the order that the Nios II components appear on the System Contents tab.
+Info: riscv_system.switches: PIO inputs are not hardwired in test bench. Undefined values will be read from PIO inputs during simulation.
+Info: riscv_system.video_rgb_resampler_0: RGB Resampling: 8 (bits) x 1 (planes) -> 10 (bits) x 3 (planes)
+Info: riscv_system.video_scaler_0: Change in Resolution: 320 x 240 -> 640 x 480
+Info: riscv_system.video_vga_controller_0: Video Output Stream: Format: 640 x 480 with Color: 10 (bits) x 3 (planes) converted to 4 (bits) per color plane
+Info: riscv_system.video_scaler_0.avalon_scaler_source/video_dual_clock_buffer_0.avalon_dc_buffer_sink: The source has a channel signal of 2 bits, but the sink does not. Avalon-ST Adapter will be inserted.
+Warning: riscv_system.jtag_uart_0: Interrupt sender jtag_uart_0.irq is not connected to an interrupt receiver
+Warning: riscv_system.timer_0: Interrupt sender timer_0.irq is not connected to an interrupt receiver
+Warning: riscv_system.video_rgb_resampler_0: video_rgb_resampler_0.avalon_rgb_slave must be connected to an Avalon-MM master
+Info: riscv_system: Generating "riscv_system" for QUARTUS_SYNTH
+Info: Inserting clock-crossing logic between cmd_demux.src0 and cmd_mux.sink0
+Info: Inserting clock-crossing logic between rsp_demux.src0 and rsp_mux.sink0
+Info: Inserting clock-crossing logic between riscv_0_data_to_sdram_memory_s1_cmd_width_adapter.src and cmd_mux_013.sink0
+Info: Inserting clock-crossing logic between jtag_controller_dtekv_0_read_master_to_sdram_memory_s1_cmd_width_adapter.src and cmd_mux_013.sink2
+Info: Inserting clock-crossing logic between jtag_controller_dtekv_0_write_master_to_sdram_memory_s1_cmd_width_adapter.src and cmd_mux_013.sink3
+Info: Inserting clock-crossing logic between sdram_memory_s1_to_riscv_0_data_rsp_width_adapter.src and rsp_mux.sink13
+Info: Inserting clock-crossing logic between sdram_memory_s1_to_jtag_controller_dtekv_0_read_master_rsp_width_adapter.src and rsp_mux_002.sink1
+Info: Inserting clock-crossing logic between sdram_memory_s1_to_jtag_controller_dtekv_0_write_master_rsp_width_adapter.src and rsp_mux_003.sink1
+Info: avalon_st_adapter: Inserting channel_adapter: channel_adapter_0
+Info: altpll_0: "riscv_system" instantiated altpll "altpll_0"
+Info: button: Starting RTL generation for module 'riscv_system_button'
+Info: button:   Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64/perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64/perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=riscv_system_button --dir=/tmp/alt0782_8785254646268917222.dir/0004_button_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0782_8785254646268917222.dir/0004_button_gen//riscv_system_button_component_configuration.pl  --do_build_sim=0  ]
+Info: button: Done RTL generation for module 'riscv_system_button'
+Info: button: "riscv_system" instantiated altera_avalon_pio "button"
+Info: riscv_0: "riscv_system" instantiated riscv_core "riscv_0"
+Info: hex0: Starting RTL generation for module 'riscv_system_hex0'
+Info: hex0:   Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64/perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64/perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=riscv_system_hex0 --dir=/tmp/alt0782_8785254646268917222.dir/0006_hex0_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0782_8785254646268917222.dir/0006_hex0_gen//riscv_system_hex0_component_configuration.pl  --do_build_sim=0  ]
+Info: hex0: Done RTL generation for module 'riscv_system_hex0'
+Info: hex0: "riscv_system" instantiated altera_avalon_pio "hex0"
+Info: jtag_controller_dtekv_0: "riscv_system" instantiated jtag_controller_dtekv "jtag_controller_dtekv_0"
+Info: jtag_uart_0: "riscv_system" instantiated altera_avalon_jtag_uart "jtag_uart_0"
+Info: leds: Starting RTL generation for module 'riscv_system_leds'
+Info: leds:   Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64/perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64/perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=riscv_system_leds --dir=/tmp/alt0782_8785254646268917222.dir/0009_leds_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0782_8785254646268917222.dir/0009_leds_gen//riscv_system_leds_component_configuration.pl  --do_build_sim=0  ]
+Info: leds: Done RTL generation for module 'riscv_system_leds'
+Info: leds: "riscv_system" instantiated altera_avalon_pio "leds"
+Info: mutex_0: Starting RTL generation for module 'riscv_system_mutex_0'
+Info: mutex_0:   Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64/perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64/perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_mutex -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_mutex/generate_rtl.pl --name=riscv_system_mutex_0 --dir=/tmp/alt0782_8785254646268917222.dir/0010_mutex_0_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0782_8785254646268917222.dir/0010_mutex_0_gen//riscv_system_mutex_0_component_configuration.pl  --do_build_sim=0  ]
+Info: mutex_0: Done RTL generation for module 'riscv_system_mutex_0'
+Info: mutex_0: "riscv_system" instantiated altera_avalon_mutex "mutex_0"
+Info: sdram_memory: "riscv_system" instantiated sdram_controller "sdram_memory"
+Info: switches: Starting RTL generation for module 'riscv_system_switches'
+Info: switches:   Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64/perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64/perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=riscv_system_switches --dir=/tmp/alt0782_8785254646268917222.dir/0012_switches_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0782_8785254646268917222.dir/0012_switches_gen//riscv_system_switches_component_configuration.pl  --do_build_sim=0  ]
+Info: switches: Done RTL generation for module 'riscv_system_switches'
+Info: switches: "riscv_system" instantiated altera_avalon_pio "switches"
+Info: timer_0: Starting RTL generation for module 'riscv_system_timer_0'
+Info: timer_0:   Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64//perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64//perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_timer -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_timer/generate_rtl.pl --name=riscv_system_timer_0 --dir=/tmp/alt0782_8785254646268917222.dir/0013_timer_0_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0782_8785254646268917222.dir/0013_timer_0_gen//riscv_system_timer_0_component_configuration.pl  --do_build_sim=0  ]
+Info: timer_0: Done RTL generation for module 'riscv_system_timer_0'
+Info: timer_0: "riscv_system" instantiated altera_avalon_timer "timer_0"
+Info: video_dual_clock_buffer_0: Starting Generation of the Dual Clock Buffer
+Info: video_dual_clock_buffer_0: "riscv_system" instantiated altera_up_avalon_video_dual_clock_buffer "video_dual_clock_buffer_0"
+Info: video_pixel_buffer_dma_0: Starting Generation of VGA Pixel Buffer
+Info: video_pixel_buffer_dma_0: "riscv_system" instantiated altera_up_avalon_video_pixel_buffer_dma "video_pixel_buffer_dma_0"
+Info: video_rgb_resampler_0: Starting Generation of Video RGB Resampler
+Info: video_rgb_resampler_0: "riscv_system" instantiated altera_up_avalon_video_rgb_resampler "video_rgb_resampler_0"
+Info: video_scaler_0: Starting Generation of Video Scaler
+Info: video_scaler_0: "riscv_system" instantiated altera_up_avalon_video_scaler "video_scaler_0"
+Info: video_vga_controller_0: Starting Generation of VGA Controller
+Info: video_vga_controller_0: "riscv_system" instantiated altera_up_avalon_video_vga_controller "video_vga_controller_0"
+Info: avalon_st_adapter: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_001: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_002: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_003: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_004: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_005: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_006: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_007: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_008: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_009: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_010: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_011: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_012: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_013: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_014: Inserting error_adapter: error_adapter_0
+Info: avalon_st_adapter_015: Inserting error_adapter: error_adapter_0
+Info: mm_interconnect_0: "riscv_system" instantiated altera_mm_interconnect "mm_interconnect_0"
+Info: avalon_st_adapter: "riscv_system" instantiated altera_avalon_st_adapter "avalon_st_adapter"
+Info: rst_controller: "riscv_system" instantiated altera_reset_controller "rst_controller"
+Info: riscv_0_data_translator: "mm_interconnect_0" instantiated altera_merlin_master_translator "riscv_0_data_translator"
+Info: video_pixel_buffer_dma_0_avalon_control_slave_translator: "mm_interconnect_0" instantiated altera_merlin_slave_translator "video_pixel_buffer_dma_0_avalon_control_slave_translator"
+Info: riscv_0_data_agent: "mm_interconnect_0" instantiated altera_merlin_master_agent "riscv_0_data_agent"
+Info: video_pixel_buffer_dma_0_avalon_control_slave_agent: "mm_interconnect_0" instantiated altera_merlin_slave_agent "video_pixel_buffer_dma_0_avalon_control_slave_agent"
+Info: video_pixel_buffer_dma_0_avalon_control_slave_agent_rsp_fifo: "mm_interconnect_0" instantiated altera_avalon_sc_fifo "video_pixel_buffer_dma_0_avalon_control_slave_agent_rsp_fifo"
+Info: router: "mm_interconnect_0" instantiated altera_merlin_router "router"
+Info: router_001: "mm_interconnect_0" instantiated altera_merlin_router "router_001"
+Info: router_002: "mm_interconnect_0" instantiated altera_merlin_router "router_002"
+Info: router_004: "mm_interconnect_0" instantiated altera_merlin_router "router_004"
+Info: router_005: "mm_interconnect_0" instantiated altera_merlin_router "router_005"
+Info: router_017: "mm_interconnect_0" instantiated altera_merlin_router "router_017"
+Info: router_019: "mm_interconnect_0" instantiated altera_merlin_router "router_019"
+Info: sdram_memory_s1_burst_adapter: "mm_interconnect_0" instantiated altera_merlin_burst_adapter "sdram_memory_s1_burst_adapter"
+Info: cmd_demux: "mm_interconnect_0" instantiated altera_merlin_demultiplexer "cmd_demux"
+Info: cmd_demux_001: "mm_interconnect_0" instantiated altera_merlin_demultiplexer "cmd_demux_001"
+Info: cmd_demux_002: "mm_interconnect_0" instantiated altera_merlin_demultiplexer "cmd_demux_002"
+Info: cmd_mux: "mm_interconnect_0" instantiated altera_merlin_multiplexer "cmd_mux"
+Info: cmd_mux_001: "mm_interconnect_0" instantiated altera_merlin_multiplexer "cmd_mux_001"
+Info: Reusing file /media/sf_lab2-files/lab2/hw/soc/riscv_system/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: cmd_mux_013: "mm_interconnect_0" instantiated altera_merlin_multiplexer "cmd_mux_013"
+Info: Reusing file /media/sf_lab2-files/lab2/hw/soc/riscv_system/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: cmd_mux_015: "mm_interconnect_0" instantiated altera_merlin_multiplexer "cmd_mux_015"
+Info: Reusing file /media/sf_lab2-files/lab2/hw/soc/riscv_system/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: rsp_demux: "mm_interconnect_0" instantiated altera_merlin_demultiplexer "rsp_demux"
+Info: rsp_demux_002: "mm_interconnect_0" instantiated altera_merlin_demultiplexer "rsp_demux_002"
+Info: rsp_demux_013: "mm_interconnect_0" instantiated altera_merlin_demultiplexer "rsp_demux_013"
+Info: rsp_demux_015: "mm_interconnect_0" instantiated altera_merlin_demultiplexer "rsp_demux_015"
+Info: rsp_mux: "mm_interconnect_0" instantiated altera_merlin_multiplexer "rsp_mux"
+Info: Reusing file /media/sf_lab2-files/lab2/hw/soc/riscv_system/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: rsp_mux_001: "mm_interconnect_0" instantiated altera_merlin_multiplexer "rsp_mux_001"
+Info: Reusing file /media/sf_lab2-files/lab2/hw/soc/riscv_system/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: rsp_mux_002: "mm_interconnect_0" instantiated altera_merlin_multiplexer "rsp_mux_002"
+Info: Reusing file /media/sf_lab2-files/lab2/hw/soc/riscv_system/synthesis/submodules/altera_merlin_arbitrator.sv
+Info: riscv_0_data_to_sdram_memory_s1_cmd_width_adapter: "mm_interconnect_0" instantiated altera_merlin_width_adapter "riscv_0_data_to_sdram_memory_s1_cmd_width_adapter"
+Info: Reusing file /media/sf_lab2-files/lab2/hw/soc/riscv_system/synthesis/submodules/altera_merlin_address_alignment.sv
+Info: Reusing file /media/sf_lab2-files/lab2/hw/soc/riscv_system/synthesis/submodules/altera_merlin_burst_uncompressor.sv
+Info: crosser: "mm_interconnect_0" instantiated altera_avalon_st_handshake_clock_crosser "crosser"
+Info: Reusing file /media/sf_lab2-files/lab2/hw/soc/riscv_system/synthesis/submodules/altera_avalon_st_pipeline_base.v
+Info: avalon_st_adapter: "mm_interconnect_0" instantiated altera_avalon_st_adapter "avalon_st_adapter"
+Info: avalon_st_adapter_013: "mm_interconnect_0" instantiated altera_avalon_st_adapter "avalon_st_adapter_013"
+Info: channel_adapter_0: "avalon_st_adapter" instantiated channel_adapter "channel_adapter_0"
+Info: error_adapter_0: "avalon_st_adapter" instantiated error_adapter "error_adapter_0"
+Info: error_adapter_0: "avalon_st_adapter_013" instantiated error_adapter "error_adapter_0"
+Info: riscv_system: Done "riscv_system" with 54 modules, 90 files
+Info: qsys-generate succeeded.
+Info: Finished: Create HDL design files for synthesis

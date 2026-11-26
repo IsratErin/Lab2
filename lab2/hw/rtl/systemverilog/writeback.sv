@@ -9,9 +9,11 @@ import riscv_lib::*;
 module writeback
    ( input  logic           clk,
      input  logic           hold,
-     input  WritebackPacket wb,
+     input  WritebackPacket wb,        // slot 0: loads, ALU, everything
+     input  WritebackPacket wb1,        // slot 1: ALU result only, never loads
      input  Word            readdata,
-     output RegWrite        regwrite );
+     output RegWrite   regwrite,
+     output RegWrite regwrite1 );
 
   Word  data_q;            // readdata captured while holding
   logic holding = 1'b0;
@@ -47,11 +49,19 @@ module writeback
   end
 
   always_comb begin
-    regwrite.rd   = wb.rd;
     // TODO (Assignment 1.6): a load writes the extended load data, every
     // other instruction its ALU result.                                     ---------- DONE!
 
-    regwrite.data = wb.mem_rd ? loaded : wb.result;  
+
+      regwrite.rd   = wb.rd;
+      regwrite.data = wb.mem_rd ? loaded : wb.result;  
+
+    
+
+      regwrite1.rd = wb1.rd;
+      regwrite1.data = wb1.result;
+ 
+
   end
 
 endmodule

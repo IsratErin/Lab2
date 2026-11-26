@@ -28,3 +28,65 @@ sub  x7, x6, x8    # later instruction in decode reads x6
 When the pair is in writeback, x6 is being written on port 1. If only port 0 were checked,
  the sub would read the old value of x6 from the array, a stale value, 
  since the array isn't updated until the clock edge.
+
+
+
+1.12
+
+Table 1: make bench, Lab 1 (single-issue) vs Lab 2 (dual-issue)
+
+(a) Without selb (SELB=0)
+              |            Lab 1 (single-issue)            |                 Lab 2 (dual-issue)
+Benchmark     | Instr   Cycles   IPC     Ld-use   Branch   | Instr   Cycles   IPC     Ld-use   Branch   Pairs
+--------------+--------------------------------------------+--------------------------------------------------
+crc32         | 20501   25111    0.816   0        2305     | 20501   22803    0.899   256      2305     4869
+fib           | 13827   16209    0.853   120      1131     | 13827   15980    0.865   120      1131     1360
+matmul        | 46779   63531    0.736   0        8376     | 46779   58490    0.800   0        8376     13417
+memcpy        | 5141    6677     0.770   0        768      | 5141    6929     0.742   256      768      772
+sieve         | 18527   27261    0.680   1000     3867     | 18527   27903    0.664   1000     3867     3225
+sort          | 8877    12621    0.703   1122     1311     | 8877    12611    0.704   1122     1311     1321
+
+(b) With selb (SELB=1)
+              |            Lab 1 (single-issue)            |                 Lab 2 (dual-issue)
+Benchmark     | Instr   Cycles   IPC     Ld-use   Branch   | Instr   Cycles   IPC     Ld-use   Branch   Pairs
+--------------+--------------------------------------------+--------------------------------------------------
+crc32         | 16405   21015    0.781   0        2305     | 16405   20755    0.790   256      2305     2821
+fib           | 13827   16209    0.853   120      1131     | 13827   15980    0.865   120      1131     1360
+matmul        | 41491   57603    0.720   0        8056     | 41491   51066    0.812   0        8056     14593
+memcpy        | 5141    6677     0.770   0        768      | 5141    6929     0.742   256      768      772
+sieve         | 18527   27261    0.680   1000     3867     | 18527   27903    0.664   1000     3867     3225
+sort          | 8877    12621    0.703   1122     1311     | 8877    12611    0.704   1122     1311     1321
+
+(c) With -funroll-all-loops , with unrolling
+              |            Lab 1 (single-issue)            |                 Lab 2 (dual-issue)
+Benchmark     | Instr   Cycles   IPC     Ld-use   Branch   | Instr   Cycles   IPC     Ld-use   Branch   Pairs
+--------------+--------------------------------------------+--------------------------------------------------
+crc32         | 15574   16216    0.960   0        321      | 15574   13011    1.197   256      321      3782
+fib           | 14409   16979    0.849   120      1225     | 14409   16582    0.869   120      1225     1622
+matmul        | 48171   64999    0.741   0        8414     | 48171   59249    0.813   0        8414     14164
+memcpy        | 3580    3774     0.949   0        97       | 3580    3546     1.010   0        97       325
+sieve         | 17259   20935    0.824   1000     1338     | 17259   19802    0.872   1000     1338     2471
+sort          | 7769    8688     0.894   349      285      | 7769    8480     0.916   349      285      493
+
+Table 2: Speedup and change in IPC
+Speedup = Lab 1 cycles / Lab 2 cycles.  IPC change = Lab 2 IPC - Lab 1 IPC.
+
+(a) Without unrolling, selb = 0
+Benchmark   Lab 1 cycles   Lab 2 cycles   Speedup   Lab 1 IPC   Lab 2 IPC   IPC change
+---------   ------------   ------------   -------   ---------   ---------   ----------
+crc32       25111          22803          1.101     0.816       0.899       +0.083
+fib         16209          15980          1.014     0.853       0.865       +0.012
+matmul      63531          58490          1.086     0.736       0.800       +0.064
+memcpy      6677           6929           0.964     0.770       0.742       -0.028
+sieve       27261          27903          0.977     0.680       0.664       -0.016
+sort        12621          12611          1.001     0.703       0.704       +0.001
+
+(b) With -funroll-all-loops (unrolling)
+Benchmark   Lab 1 cycles   Lab 2 cycles   Speedup   Lab 1 IPC   Lab 2 IPC   IPC change
+---------   ------------   ------------   -------   ---------   ---------   ----------
+crc32       16216          13011          1.246     0.960       1.197       +0.237
+fib         16979          16582          1.024     0.849       0.869       +0.020
+matmul      64999          59249          1.097     0.741       0.813       +0.072
+memcpy      3774           3546           1.064     0.949       1.010       +0.061
+sieve       20935          19802          1.057     0.824       0.872       +0.048
+sort        8688           8480           1.025     0.894       0.916       +0.022

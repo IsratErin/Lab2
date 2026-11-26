@@ -12,7 +12,9 @@ module memory
    ( input  logic           clk,
      input  logic           reset,
      input  MemPacket       mem,
+     input  MemPacket       mem1,        // slot 1: ALU result only, never loads
      output WritebackPacket wb,
+     output WritebackPacket wb1,       // slot 1: ALU result only, never loads
      output logic           hold,            // waiting for an external access
      // SRAM data port
      output logic           d_req,
@@ -71,7 +73,7 @@ module memory
   // (ext_req): the word-aligned address with bit 31 cleared, read and write
   // strobes, the lane-aligned store data and the byte enables.                -------------DONE!
   assign avm_address    = ext_req ? (mem.result & 32'h7FFFFFFC) : 32'h0;
-  assign avm_read       = ext_req ? mem.rd ? 1'b1 : 1'b0 : 1'b0;
+  assign avm_read       = ext_req ? mem.mem_rd ? 1'b1 : 1'b0 : 1'b0;
   assign avm_write      = ext_req ? mem.mem_wr ? 1'b1 : 1'b0 : 1'b0;
   assign avm_writedata  = ext_req ? wdata : '0;
   assign avm_byteenable = ext_req ? be : '0;
@@ -80,8 +82,10 @@ module memory
 
   //---------------------------- MEM/WB register -----------------------------
   always_ff @(posedge clk) begin
-    if (reset)
+    if (reset) begin
       wb <= NOP_Wb;
+      wb1 <= NOP_Wb;
+    end
     else if (!wait_ext) begin
       wb.result <= mem.result;
       wb.data   <= avm_readdata;
@@ -89,6 +93,11 @@ module memory
       wb.funct3 <= mem.funct3;
       wb.mem_rd <= mem.mem_rd;
       wb.rd     <= mem.rd;
+
+      wb1        <= NOP_Wb;
+      wb1.result <= mem1.result;
+      wb1.rd     <= mem1.rd;
+
     end
   end
 
