@@ -145,3 +145,11 @@ so fewer taken branches are executed. Each taken branch costs three bubbles in t
 3. crc32: 1.197 (strict and relaxed)
 memcpy: 1.010 (strict) and 1.038 (relaxed)
 sort: 1.031 (relaxed only)
+
+
+Part 2:
+
+Answers:
+
+2. The paring rule in predecode do not support opSystem, also decode_simple has ex packet as Nop. 
+It would be safe to pair as it's a ALU type add with no memory interaction. chnage: adding the opcode in pairing rule in predecode.

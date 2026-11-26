@@ -1,7 +1,7 @@
 # ** Note: (vsim-220) '/opt/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
-# vsim -c -quiet work.predecode_tb -do "set NumericStdNoWarnings 1; run -all; quit -f" -gPairMem=1 
-# Start time: 18:03:49 on Nov 26,2026
-# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# vsim -c -quiet work.riscv_tb -do "set NumericStdNoWarnings 1; run -all; quit -f" -gHartId=7 -gBaseAddress=0 -gMemBytes=8192 
+# Start time: 21:28:00 on Nov 26,2026
+# ** Note: (vsim-3812) Design is being optimized...
 # ** Note: (vopt-220) '/opt/altera_lite/25.1std/questa_fse/linux_x86_64/../modelsim.ini' is used as the ini file.
 # //  Questa Altera Starter FPGA Edition-64
 # //  Version 2025.2 linux_x86_64 May 31 2025
@@ -20,7 +20,9 @@
 # set NumericStdNoWarnings 1
 # 1
 #  run -all
-# ** Note: predecode: PASS
+# ** Note: Loaded 1021 words from test/test.hex
+# ** Note: Core stopped after 827 cycles, 1074 instructions, 33 external accesses
+# ** Note: PASS: all 86 tests passed
 #  quit -f
-# End time: 18:03:54 on Nov 26,2026, Elapsed time: 0:00:05
+# End time: 21:28:06 on Nov 26,2026, Elapsed time: 0:00:06
 # Errors: 0, Warnings: 0
