@@ -1,5 +1,7 @@
 1.1
 
+Answers:
+
 1. two ALU instructions that each read two registers and each write a different, non-zero register, with no RAW dependency between them:
 
 add x5, x1, x2     # reads x1, x2 (ports 0, 1), writes x5 (write port 0)
@@ -90,3 +92,56 @@ matmul      64999          59249          1.097     0.741       0.813       +0.0
 memcpy      3774           3546           1.064     0.949       1.010       +0.061
 sieve       20935          19802          1.057     0.824       0.872       +0.048
 sort        8688           8480           1.025     0.894       0.916       +0.022
+
+
+1.13
+
+
+
+Table A: make bench, no unrolling 
+
+              |            Lab 1 (single-issue)            |                Lab 2, strict rule (1.4)                |               Lab 2, relaxed rule (1.13)
+Benchmark     | Instr   Cycles   IPC     Ld-use   Branch   | Instr   Cycles   IPC     Ld-use   Branch   Pairs        | Instr   Cycles   IPC     Ld-use   Branch   Pairs
+--------------+--------------------------------------------+--------------------------------------------------------+--------------------------------------------------------
+crc32         | 20501   25111    0.816   0        2305     | 20501   22803    0.899   256      2305     4869         | 20501   22802    0.899   256      2305     4870
+fib           | 13827   16209    0.853   120      1131     | 13827   15980    0.865   120      1131     1360         | 13827   14874    0.930   246      1131     2592
+matmul        | 46779   63531    0.736   0        8376     | 46779   58490    0.800   0        8376     13417        | 46779   58424    0.801   0        8376     13483
+memcpy        | 5141    6677     0.770   0        768      | 5141    6929     0.742   256      768      772          | 5141    6672     0.771   256      768      1029
+sieve         | 18527   27261    0.680   1000     3867     | 18527   27903    0.664   1000     3867     3225         | 18527   27902    0.664   1000     3867     3226
+sort          | 8877    12621    0.703   1122     1311     | 8877    12611    0.704   1122     1311     1321         | 8877    12546    0.708   1122     1311     1386
+
+
+Table B: make bench BENCHFLAGS=-funroll-all-loops 
+
+              |            Lab 1 (single-issue)            |                Lab 2, strict rule (1.4)                |               Lab 2, relaxed rule (1.13)
+Benchmark     | Instr   Cycles   IPC     Ld-use   Branch   | Instr   Cycles   IPC     Ld-use   Branch   Pairs        | Instr   Cycles   IPC     Ld-use   Branch   Pairs
+--------------+--------------------------------------------+--------------------------------------------------------+--------------------------------------------------------
+crc32         | 15574   16216    0.960   0        321      | 15574   13011    1.197   256      321      3782         | 15574   13011    1.197   256      321      3782
+fib           | 14409   16979    0.849   120      1225     | 14409   16582    0.869   120      1225     1622         | 14409   15710    0.917   291      1225     2665
+matmul        | 48171   64999    0.741   0        8414     | 48171   59249    0.813   0        8414     14164        | 48171   58994    0.817   28       8414     14447
+memcpy        | 3580    3774     0.949   0        97       | 3580    3546     1.010   0        97       325          | 3580    3449     1.038   0        97       422
+sieve         | 17259   20935    0.824   1000     1338     | 17259   19802    0.872   1000     1338     2471         | 17259   18022    0.958   1000     1338     4251
+sort          | 7769    8688     0.894   349      285      | 7769    8480     0.916   349      285      493          | 7769    7533     1.031   349      285      1440
+
+Speedup over Lab 1:
+              No unrolling                 With -funroll-all-loops
+Benchmark     Strict    Relaxed   Change   Strict    Relaxed   Change
+-----------   -------   -------   ------   -------   -------   ------
+crc32         1.101     1.101     0.000    1.246     1.246     0.000
+fib           1.014     1.090     +0.076   1.024     1.081     +0.057
+matmul        1.086     1.087     +0.001   1.097     1.102     +0.005
+memcpy        0.964     1.001     +0.037   1.064     1.094     +0.030
+sieve         0.977     0.977     0.000    1.057     1.162     +0.105
+sort          1.001     1.006     +0.005   1.025     1.153     +0.128
+
+Answers:
+
+1.
+
+2. unrolling is improving the Speedup (relax rule more) . Because Unrolling removes most taken branches 
+(for example crc32 2305 to 321, memcpy 768 to 97). Each taken branch costs three bubbles in the six-stage pipeline, Unrolling reduces the number of loop iterations, 
+so fewer taken branches are executed. Each taken branch costs three bubbles in the six-stage pipeline, so the wasted cycles decrease and the cycle count improves.
+
+3. crc32: 1.197 (strict and relaxed)
+memcpy: 1.010 (strict) and 1.038 (relaxed)
+sort: 1.031 (relaxed only)
