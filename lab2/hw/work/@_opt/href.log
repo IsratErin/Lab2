@@ -1,0 +1,12 @@
+BEGIN 1:riscv_top:fast:work
+    stall :  1:riscv_tb:fast:work
+    hold :  1:riscv_tb:fast:work
+    decoded1 :  1:riscv_tb:fast:work
+    redirect :  1:riscv_tb:fast:work
+    run :  1:riscv_tb:fast:work
+    decoded :  1:riscv_tb:fast:work
+END 
+BEGIN 1:predecode:fast:work
+    pair_ok :  1:riscv_tb:fast:work
+    n_issue :  1:riscv_tb:fast:work
+END 

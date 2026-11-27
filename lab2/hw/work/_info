@@ -1,13 +1,21 @@
 m255
 K4
 z2
-Z0 !s12c _opt2
+Z0 !s12c _opt1
 Z1 !s99 nomlopt
-Z2 !s12c _opt1
+Z2 !s12c _opt
 R1
-Z3 !s12c _opt
+Z3 !s12c _opt2
+R1
+R0
+R1
+R2
 R1
 R3
+R1
+R0
+R1
+R2
 R1
 R3
 R1
@@ -22,6 +30,130 @@ R1
 R2
 R1
 R3
+R1
+R0
+R1
+R2
+R1
+R3
+R1
+R0
+R1
+R2
+R1
+R3
+R1
+R0
+R1
+R2
+R1
+R3
+R1
+R0
+R1
+R2
+R1
+R3
+R1
+R0
+R1
+R2
+R1
+R3
+R1
+R0
+R1
+R2
+R1
+R3
+R1
+R0
+R1
+R2
+R1
+R3
+R1
+R0
+R1
+R2
+R1
+R3
+R1
+R0
+R1
+R2
+R1
+R3
+R1
+R0
+R1
+R2
+R1
+R3
+R1
+R0
+R1
+R2
+R1
+R3
+R1
+R0
+R1
+R2
+R1
+R3
+R1
+R0
+R1
+R2
+R1
+R3
+R1
+R0
+R1
+R2
+R1
+R3
+R1
+R0
+R1
+R2
+R1
+R3
+R1
+R0
+R1
+R2
+R1
+R3
+R1
+R0
+R1
+R2
+R1
+R3
+R1
+R0
+R1
+R2
+R1
+R3
+R1
+R0
+R1
+R2
+R1
+R3
+R1
+R0
+R1
+R2
+R1
+R2
+R1
+R2
+R1
+R2
 R1
 !s11f vlog 2025.2 2025.05, May 31 2025
 13
@@ -34,60 +166,117 @@ Z4 d/media/sf_lab2-files/lab2/hw
 T_opt
 !i145 1
 !i144 0
-!s110 1795728411
-VFgk<5g=3h]Bk[Y:MUH2E@0
-04 9 4 work hartid_tb fast 0
-=1-0800278d3e57-6b08a419-d57f9-1052
+!s110 1795810341
+VaMP<Z<fodW=]<>Zc=>?IU3
+Z5 04 8 4 work riscv_tb fast 0
+=1-0800278d3e57-6b09e423-a8070-3a43
 R1
-Z5 !s12f OEM100
-Z6 !s12b OEM100
-!s124 OEM10U3 
-Z7 !s135 nogc
-o-quiet -auto_acc_if_foreign -work work
-Z8 tCvgOpt 0
+Z6 !s12f OEM100
+Z7 !s12b OEM100
+Z8 !s124 OEM10U13 
+Z9 !s135 nogc
+o-quiet -auto_acc_if_foreign -work work -g BaseAddress=0 -g HexFile=test/build/sieve.hex -g TestMode=bench -g MemBytes=8192
+Z10 tCvgOpt 0
 n@_opt
-Z9 OL;O;2025.2;82
+Z11 OL;O;2025.2;82
 R4
 T_opt1
 !i145 1
 !i144 0
-!s110 1795728449
-VF>:nSXnRA21oF0nT6lWRc1
-Z10 04 8 4 work riscv_tb fast 0
-=1-0800278d3e57-6b08a440-8918-10f5
-R1
+!s110 1795810351
+Vk8f?KnKZ61eFoU7MjYK8S1
 R5
+=1-0800278d3e57-6b09e42d-aa54c-3ad7
+R1
 R6
-Z11 !s124 OEM10U13 
 R7
-o-quiet -auto_acc_if_foreign -work work -g HartId=0 -g BaseAddress=0 -g MemBytes=8192
 R8
-n@_opt1
 R9
-R4
+o-quiet -auto_acc_if_foreign -work work -g BaseAddress=0 -g HexFile=test/build/sort.hex -g TestMode=bench -g MemBytes=8192
+R10
+n@_opt1
+R11
 T_opt2
 !i145 1
 !i144 0
-!s110 1795728482
-VnE0ORZ3?nW5B@Cn5Ck[1j3
-R10
-=1-0800278d3e57-6b08a460-9a9cf-1193
-R1
+!s110 1795810330
+V:FH_=n3E?X_aj`@n48><W1
 R5
+=1-0800278d3e57-6b09e418-41419-39b1
+R1
 R6
-R11
 R7
-o-quiet -auto_acc_if_foreign -work work -g HartId=7 -g BaseAddress=0 -g MemBytes=8192
 R8
-n@_opt2
 R9
-vdecode
-Z12 2rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/regfile.sv|rtl/systemverilog/fetch.sv|rtl/systemverilog/predecode.sv|rtl/systemverilog/decode.sv|rtl/systemverilog/decode_simple.sv|rtl/systemverilog/execute.sv|rtl/systemverilog/memory.sv|rtl/systemverilog/writeback.sv|rtl/systemverilog/hazard.sv|rtl/systemverilog/scratchpad.sv|rtl/systemverilog/riscv_top.sv|test/riscv_tb.sv
+o-quiet -auto_acc_if_foreign -work work -g BaseAddress=0 -g HexFile=test/build/memcpy.hex -g TestMode=bench -g MemBytes=8192
+R10
+n@_opt2
+R11
+R4
+vcounters_tb
+Z12 2rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/decode.sv|test/unit/sv/unit_lib.sv|test/unit/sv/counters_tb.sv
 Z13 DXx6 sv_std 3 std 0 22 @5XbY]_OacJl=`ToSm<M^0
 Z14 DXx4 work 9 riscv_lib 0 22 [BQ:K=e<GEBS9cGK;?]lO0
+Z15 DXx4 work 8 unit_lib 0 22 j;2Jb77_z``eZeKbbN4_H2
+DXx4 work 19 counters_tb_sv_unit 0 22 0A05z[HSkE>aN]mld8S]f1
+Z16 !s110 1795810130
+Z17 VDg1SIo80bB@j0V0VzS_@n1
+r1
+!s85 0
+!i10b 1
+!s100 RffB3lEGcmm3=UmTJY11X3
+IL^;OoQW`@7UjRgmP2Jz?Y1
+!s105 counters_tb_sv_unit
+S1
+R4
+Z18 w1795087180
+Z19 8test/unit/sv/counters_tb.sv
+Z20 Ftest/unit/sv/counters_tb.sv
+!i122 25
+L0 10 100
+Z21 OL;L;2025.2;82
+31
+Z22 !s108 1795810129.000000
+Z23 !s107 test/unit/sv/counters_tb.sv|test/unit/sv/unit_lib.sv|rtl/systemverilog/decode.sv|rtl/systemverilog/riscv_lib.sv|
+Z24 !s90 -sv|-quiet|-timescale|1ns/1ps|-svinputport=net|rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/decode.sv|test/unit/sv/unit_lib.sv|test/unit/sv/counters_tb.sv|
+!i113 0
+Z25 o-quiet -sv -timescale 1ns/1ps -svinputport=net -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R10
+Xcounters_tb_sv_unit
+R12
+R13
+R14
+R15
+R16
+V0A05z[HSkE>aN]mld8S]f1
+r1
+!s85 0
+!i10b 1
+!s100 oIiLiX25@@FBY03E<QHU]1
+I0A05z[HSkE>aN]mld8S]f1
+!i103 1
+S1
+R4
+R18
+R19
+R20
+!i122 25
+Z26 L0 1 0
+R21
+31
+R22
+R23
+R24
+!i113 0
+R25
+R10
+vdecode
+Z27 2rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/regfile.sv|rtl/systemverilog/fetch.sv|rtl/systemverilog/predecode.sv|rtl/systemverilog/decode.sv|rtl/systemverilog/decode_simple.sv|rtl/systemverilog/execute.sv|rtl/systemverilog/memory.sv|rtl/systemverilog/writeback.sv|rtl/systemverilog/hazard.sv|rtl/systemverilog/scratchpad.sv|rtl/systemverilog/riscv_top.sv|test/riscv_tb.sv
+R13
+R14
 DXx4 work 14 decode_sv_unit 0 22 fHE8mYaXjkg4kcdI609g72
-Z15 !s110 1795728478
-Z16 VDg1SIo80bB@j0V0VzS_@n1
+Z28 !s110 1795810296
+R17
 r1
 !s85 0
 !i10b 1
@@ -96,26 +285,26 @@ IOecS3nIj0mTZ]OcTf0Sh?2
 !s105 decode_sv_unit
 S1
 R4
-Z17 w1795728421
-Z18 8rtl/systemverilog/decode.sv
-Z19 Frtl/systemverilog/decode.sv
-!i122 5
+Z29 w1795728421
+Z30 8rtl/systemverilog/decode.sv
+Z31 Frtl/systemverilog/decode.sv
+!i122 33
 L0 19 254
-Z20 OL;L;2025.2;82
+R21
 31
-Z21 !s108 1795728478.000000
-Z22 !s107 test/riscv_tb.sv|rtl/systemverilog/riscv_top.sv|rtl/systemverilog/scratchpad.sv|rtl/systemverilog/hazard.sv|rtl/systemverilog/writeback.sv|rtl/systemverilog/memory.sv|rtl/systemverilog/execute.sv|rtl/systemverilog/decode_simple.sv|rtl/systemverilog/decode.sv|rtl/systemverilog/predecode.sv|rtl/systemverilog/fetch.sv|rtl/systemverilog/regfile.sv|rtl/systemverilog/riscv_lib.sv|
-Z23 !s90 -sv|-quiet|-timescale|1ns/1ps|-svinputport=net|rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/regfile.sv|rtl/systemverilog/fetch.sv|rtl/systemverilog/predecode.sv|rtl/systemverilog/decode.sv|rtl/systemverilog/decode_simple.sv|rtl/systemverilog/execute.sv|rtl/systemverilog/memory.sv|rtl/systemverilog/writeback.sv|rtl/systemverilog/hazard.sv|rtl/systemverilog/scratchpad.sv|rtl/systemverilog/riscv_top.sv|test/riscv_tb.sv|
+Z32 !s108 1795810296.000000
+Z33 !s107 test/riscv_tb.sv|rtl/systemverilog/riscv_top.sv|rtl/systemverilog/scratchpad.sv|rtl/systemverilog/hazard.sv|rtl/systemverilog/writeback.sv|rtl/systemverilog/memory.sv|rtl/systemverilog/execute.sv|rtl/systemverilog/decode_simple.sv|rtl/systemverilog/decode.sv|rtl/systemverilog/predecode.sv|rtl/systemverilog/fetch.sv|rtl/systemverilog/regfile.sv|rtl/systemverilog/riscv_lib.sv|
+Z34 !s90 -sv|-quiet|-timescale|1ns/1ps|-svinputport=net|rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/regfile.sv|rtl/systemverilog/fetch.sv|rtl/systemverilog/predecode.sv|rtl/systemverilog/decode.sv|rtl/systemverilog/decode_simple.sv|rtl/systemverilog/execute.sv|rtl/systemverilog/memory.sv|rtl/systemverilog/writeback.sv|rtl/systemverilog/hazard.sv|rtl/systemverilog/scratchpad.sv|rtl/systemverilog/riscv_top.sv|test/riscv_tb.sv|
 !i113 0
-Z24 o-quiet -sv -timescale 1ns/1ps -svinputport=net -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
-R8
+R25
+R10
 vdecode_simple
-R12
+R27
 R13
 R14
 DXx4 work 21 decode_simple_sv_unit 0 22 9=J952Dg?R4KD30J8eeiY2
-R15
-R16
+R28
+R17
 r1
 !s85 0
 !i10b 1
@@ -124,24 +313,24 @@ IPOTGHcg>6cSi[1IYSZ_YM2
 !s105 decode_simple_sv_unit
 S1
 R4
-Z25 w1795541465
-Z26 8rtl/systemverilog/decode_simple.sv
-Z27 Frtl/systemverilog/decode_simple.sv
-!i122 5
+Z35 w1795541465
+Z36 8rtl/systemverilog/decode_simple.sv
+Z37 Frtl/systemverilog/decode_simple.sv
+!i122 33
 L0 19 170
-R20
-31
 R21
-R22
-R23
+31
+R32
+R33
+R34
 !i113 0
-R24
-R8
+R25
+R10
 Xdecode_simple_sv_unit
-R12
+R27
 R13
 R14
-R15
+R28
 V9=J952Dg?R4KD30J8eeiY2
 r1
 !s85 0
@@ -151,24 +340,81 @@ I9=J952Dg?R4KD30J8eeiY2
 !i103 1
 S1
 R4
-R25
+R35
+R36
+R37
+!i122 33
 R26
-R27
-!i122 5
-Z28 L0 1 0
-R20
-31
 R21
-R22
-R23
+31
+R32
+R33
+R34
 !i113 0
-R24
-R8
-Xdecode_sv_unit
-R12
+R25
+R10
+vdecode_simple_tb
+Z38 2rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/decode_simple.sv|test/unit/sv/unit_lib.sv|test/unit/sv/decode_simple_tb.sv
 R13
 R14
 R15
+DXx4 work 24 decode_simple_tb_sv_unit 0 22 TF[dgb;CD1K`JQ_371>160
+Z39 !s110 1795810123
+R17
+r1
+!s85 0
+!i10b 1
+!s100 4>E1F74IWV:<UKULn=3h71
+ILQ6hWkmoNFAaeAC?BBSNJ1
+!s105 decode_simple_tb_sv_unit
+S1
+R4
+R18
+Z40 8test/unit/sv/decode_simple_tb.sv
+Z41 Ftest/unit/sv/decode_simple_tb.sv
+!i122 24
+L0 9 174
+R21
+31
+Z42 !s108 1795810122.000000
+Z43 !s107 test/unit/sv/decode_simple_tb.sv|test/unit/sv/unit_lib.sv|rtl/systemverilog/decode_simple.sv|rtl/systemverilog/riscv_lib.sv|
+Z44 !s90 -sv|-quiet|-timescale|1ns/1ps|-svinputport=net|rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/decode_simple.sv|test/unit/sv/unit_lib.sv|test/unit/sv/decode_simple_tb.sv|
+!i113 0
+R25
+R10
+Xdecode_simple_tb_sv_unit
+R38
+R13
+R14
+R15
+R39
+VTF[dgb;CD1K`JQ_371>160
+r1
+!s85 0
+!i10b 1
+!s100 Hz^M9@Le0Cb53?Sh9R37S3
+ITF[dgb;CD1K`JQ_371>160
+!i103 1
+S1
+R4
+R18
+R40
+R41
+!i122 24
+R26
+R21
+31
+R42
+R43
+R44
+!i113 0
+R25
+R10
+Xdecode_sv_unit
+R27
+R13
+R14
+R28
 VfHE8mYaXjkg4kcdI609g72
 r1
 !s85 0
@@ -178,81 +424,195 @@ IfHE8mYaXjkg4kcdI609g72
 !i103 1
 S1
 R4
-R17
-R18
-R19
-!i122 5
-R28
-R20
-31
-R21
-R22
-R23
-!i113 0
-R24
-R8
-vexecute
-R12
-R13
-R14
-DXx4 work 15 execute_sv_unit 0 22 4E^ODk2PmAUYBI2TH;=Ee0
-R15
-R16
-r1
-!s85 0
-!i10b 1
-!s100 [cRVY8QzeVVkghD<H9be;3
-Ic7dTmPDbM6F4I<G3X[<O?3
-!s105 execute_sv_unit
-S1
-R4
-Z29 w1795542083
-Z30 8rtl/systemverilog/execute.sv
-Z31 Frtl/systemverilog/execute.sv
-!i122 5
-L0 8 122
-R20
-31
-R21
-R22
-R23
-!i113 0
-R24
-R8
-Xexecute_sv_unit
-R12
-R13
-R14
-R15
-V4E^ODk2PmAUYBI2TH;=Ee0
-r1
-!s85 0
-!i10b 1
-!s100 1_maoO<5SlL[HD?o;FmiS2
-I4E^ODk2PmAUYBI2TH;=Ee0
-!i103 1
-S1
-R4
 R29
 R30
 R31
-!i122 5
-R28
-R20
-31
+!i122 33
+R26
 R21
-R22
-R23
+31
+R32
+R33
+R34
 !i113 0
-R24
-R8
+R25
+R10
+vdecode_tb
+Z45 2rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/decode.sv|test/unit/sv/unit_lib.sv|test/unit/sv/decode_tb.sv
+R13
+R14
+R15
+DXx4 work 17 decode_tb_sv_unit 0 22 5=7DJlgUH0zz5?PE_Z`eN3
+Z46 !s110 1795810116
+R17
+r1
+!s85 0
+!i10b 1
+!s100 mHnX8X8zzEIQ[05aY>fzl1
+I`6[LOKAd6TBPOK3ABV8QZ0
+!s105 decode_tb_sv_unit
+S1
+R4
+R18
+Z47 8test/unit/sv/decode_tb.sv
+Z48 Ftest/unit/sv/decode_tb.sv
+!i122 23
+L0 12 234
+R21
+31
+Z49 !s108 1795810115.000000
+Z50 !s107 test/unit/sv/decode_tb.sv|test/unit/sv/unit_lib.sv|rtl/systemverilog/decode.sv|rtl/systemverilog/riscv_lib.sv|
+Z51 !s90 -sv|-quiet|-timescale|1ns/1ps|-svinputport=net|rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/decode.sv|test/unit/sv/unit_lib.sv|test/unit/sv/decode_tb.sv|
+!i113 0
+R25
+R10
+Xdecode_tb_sv_unit
+R45
+R13
+R14
+R15
+R46
+V5=7DJlgUH0zz5?PE_Z`eN3
+r1
+!s85 0
+!i10b 1
+!s100 h8:H1Y^Kg4XSbSQKU6l_h3
+I5=7DJlgUH0zz5?PE_Z`eN3
+!i103 1
+S1
+R4
+R18
+R47
+R48
+!i122 23
+R26
+R21
+31
+R49
+R50
+R51
+!i113 0
+R25
+R10
+vexecute
+R27
+R13
+R14
+DXx4 work 15 execute_sv_unit 0 22 iQ7d5@b8A@[:8BkPV>GcJ1
+R28
+R17
+r1
+!s85 0
+!i10b 1
+!s100 @Kfh6i2oRkkfC`l1egWHW2
+IYh>fO1bMAo[;i^GJ2`9]G3
+!s105 execute_sv_unit
+S1
+R4
+Z52 w1795810082
+Z53 8rtl/systemverilog/execute.sv
+Z54 Frtl/systemverilog/execute.sv
+!i122 33
+L0 8 117
+R21
+31
+R32
+R33
+R34
+!i113 0
+R25
+R10
+Xexecute_sv_unit
+R27
+R13
+R14
+R28
+ViQ7d5@b8A@[:8BkPV>GcJ1
+r1
+!s85 0
+!i10b 1
+!s100 >f27FF>`Y<SH05JRzOAe[3
+IiQ7d5@b8A@[:8BkPV>GcJ1
+!i103 1
+S1
+R4
+R52
+R53
+R54
+!i122 33
+R26
+R21
+31
+R32
+R33
+R34
+!i113 0
+R25
+R10
+vexecute_tb
+Z55 2rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/execute.sv|test/unit/sv/unit_lib.sv|test/unit/sv/execute_tb.sv
+R13
+R14
+R15
+DXx4 work 18 execute_tb_sv_unit 0 22 nbMA`XhWC7PNSl]_RAg]I2
+Z56 !s110 1795810146
+R17
+r1
+!s85 0
+!i10b 1
+!s100 kdSJ@KC?I^TUSzV0dz8bM3
+IfI^MaHm9k0<6TWBi:O1<>2
+!s105 execute_tb_sv_unit
+S1
+R4
+R18
+Z57 8test/unit/sv/execute_tb.sv
+Z58 Ftest/unit/sv/execute_tb.sv
+!i122 27
+L0 8 190
+R21
+31
+Z59 !s108 1795810146.000000
+Z60 !s107 test/unit/sv/execute_tb.sv|test/unit/sv/unit_lib.sv|rtl/systemverilog/execute.sv|rtl/systemverilog/riscv_lib.sv|
+Z61 !s90 -sv|-quiet|-timescale|1ns/1ps|-svinputport=net|rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/execute.sv|test/unit/sv/unit_lib.sv|test/unit/sv/execute_tb.sv|
+!i113 0
+R25
+R10
+Xexecute_tb_sv_unit
+R55
+R13
+R14
+R15
+R56
+VnbMA`XhWC7PNSl]_RAg]I2
+r1
+!s85 0
+!i10b 1
+!s100 :nU:5;8QbJ]m7`a_cQ2?W2
+InbMA`XhWC7PNSl]_RAg]I2
+!i103 1
+S1
+R4
+R18
+R57
+R58
+!i122 27
+R26
+R21
+31
+R59
+R60
+R61
+!i113 0
+R25
+R10
 vfetch
-R12
+R27
 R13
 R14
 DXx4 work 13 fetch_sv_unit 0 22 X@fGimiel3GB1d]6mbM9M3
-R15
-R16
+R28
+R17
 r1
 !s85 0
 !i10b 1
@@ -261,24 +621,24 @@ Ic[fIP7lLmEX86[MN7`Ela3
 !s105 fetch_sv_unit
 S1
 R4
-Z32 w1795388218
-Z33 8rtl/systemverilog/fetch.sv
-Z34 Frtl/systemverilog/fetch.sv
-!i122 5
+Z62 w1795388218
+Z63 8rtl/systemverilog/fetch.sv
+Z64 Frtl/systemverilog/fetch.sv
+!i122 33
 L0 8 40
-R20
-31
 R21
-R22
-R23
+31
+R32
+R33
+R34
 !i113 0
-R24
-R8
+R25
+R10
 Xfetch_sv_unit
-R12
+R27
 R13
 R14
-R15
+R28
 VX@fGimiel3GB1d]6mbM9M3
 r1
 !s85 0
@@ -288,27 +648,84 @@ IX@fGimiel3GB1d]6mbM9M3
 !i103 1
 S1
 R4
+R62
+R63
+R64
+!i122 33
+R26
+R21
+31
 R32
 R33
 R34
-!i122 5
-R28
-R20
-31
-R21
-R22
-R23
 !i113 0
-R24
-R8
-vhartid_tb
-Z35 2rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/decode.sv|test/unit/sv/unit_lib.sv|test/unit/sv/hartid_tb.sv
+R25
+R10
+vfetch_tb
+Z65 2rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/fetch.sv|test/unit/sv/unit_lib.sv|test/unit/sv/fetch_tb.sv
 R13
 R14
-Z36 DXx4 work 8 unit_lib 0 22 j;2Jb77_z``eZeKbbN4_H2
+R15
+DXx4 work 16 fetch_tb_sv_unit 0 22 @]bc:Q`2fi<aZ5gO@ejMO2
+Z66 !s110 1795810100
+R17
+r1
+!s85 0
+!i10b 1
+!s100 [Y[2Q[ZE[UGMljYNiSfYN0
+IkN^JkQIZzZg49c<`CmDIQ3
+!s105 fetch_tb_sv_unit
+S1
+R4
+Z67 w1795381827
+Z68 8test/unit/sv/fetch_tb.sv
+Z69 Ftest/unit/sv/fetch_tb.sv
+!i122 21
+L0 10 112
+R21
+31
+Z70 !s108 1795810100.000000
+Z71 !s107 test/unit/sv/fetch_tb.sv|test/unit/sv/unit_lib.sv|rtl/systemverilog/fetch.sv|rtl/systemverilog/riscv_lib.sv|
+Z72 !s90 -sv|-quiet|-timescale|1ns/1ps|-svinputport=net|rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/fetch.sv|test/unit/sv/unit_lib.sv|test/unit/sv/fetch_tb.sv|
+!i113 0
+R25
+R10
+Xfetch_tb_sv_unit
+R65
+R13
+R14
+R15
+R66
+V@]bc:Q`2fi<aZ5gO@ejMO2
+r1
+!s85 0
+!i10b 1
+!s100 PEmoYLg=hM0[@cTkJ?b7[2
+I@]bc:Q`2fi<aZ5gO@ejMO2
+!i103 1
+S1
+R4
+R67
+R68
+R69
+!i122 21
+R26
+R21
+31
+R70
+R71
+R72
+!i113 0
+R25
+R10
+vhartid_tb
+Z73 2rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/decode.sv|test/unit/sv/unit_lib.sv|test/unit/sv/hartid_tb.sv
+R13
+R14
+R15
 DXx4 work 17 hartid_tb_sv_unit 0 22 j4@e;=:ijNGlRlh1o>;jC3
-Z37 !s110 1795728408
-R16
+Z74 !s110 1795810139
+R17
 r1
 !s85 0
 !i10b 1
@@ -317,25 +734,25 @@ I88m]m[<=@`hgEJA5811l>1
 !s105 hartid_tb_sv_unit
 S1
 R4
-Z38 w1795087180
-Z39 8test/unit/sv/hartid_tb.sv
-Z40 Ftest/unit/sv/hartid_tb.sv
-!i122 3
+R18
+Z75 8test/unit/sv/hartid_tb.sv
+Z76 Ftest/unit/sv/hartid_tb.sv
+!i122 26
 L0 8 85
-R20
+R21
 31
-Z41 !s108 1795728408.000000
-Z42 !s107 test/unit/sv/hartid_tb.sv|test/unit/sv/unit_lib.sv|rtl/systemverilog/decode.sv|rtl/systemverilog/riscv_lib.sv|
-Z43 !s90 -sv|-quiet|-timescale|1ns/1ps|-svinputport=net|rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/decode.sv|test/unit/sv/unit_lib.sv|test/unit/sv/hartid_tb.sv|
+Z77 !s108 1795810138.000000
+Z78 !s107 test/unit/sv/hartid_tb.sv|test/unit/sv/unit_lib.sv|rtl/systemverilog/decode.sv|rtl/systemverilog/riscv_lib.sv|
+Z79 !s90 -sv|-quiet|-timescale|1ns/1ps|-svinputport=net|rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/decode.sv|test/unit/sv/unit_lib.sv|test/unit/sv/hartid_tb.sv|
 !i113 0
-R24
-R8
+R25
+R10
 Xhartid_tb_sv_unit
-R35
+R73
 R13
 R14
-R36
-R37
+R15
+R74
 Vj4@e;=:ijNGlRlh1o>;jC3
 r1
 !s85 0
@@ -345,81 +762,138 @@ Ij4@e;=:ijNGlRlh1o>;jC3
 !i103 1
 S1
 R4
-R38
-R39
-R40
-!i122 3
-R28
-R20
+R18
+R75
+R76
+!i122 26
+R26
+R21
 31
-R41
-R42
-R43
+R77
+R78
+R79
 !i113 0
-R24
-R8
+R25
+R10
 vhazard
-R12
+R27
 R13
 R14
-DXx4 work 14 hazard_sv_unit 0 22 C7=Yi3LJNTFc^3cQH`zLR0
-R15
-R16
+DXx4 work 14 hazard_sv_unit 0 22 _G7WROaf^lRM_0W4b=8>Q1
+R28
+R17
 r1
 !s85 0
 !i10b 1
-!s100 `a_@1GZjVOD[LcboI0U4[1
-IIc?GU1ZlYM`3Zf2<XMHBR1
+!s100 D`O75VBMlLAE<dagSh;PO3
+IaZ3N09F>FPLHZZ@PzdaRm0
 !s105 hazard_sv_unit
 S1
 R4
-Z44 w1795542037
-Z45 8rtl/systemverilog/hazard.sv
-Z46 Frtl/systemverilog/hazard.sv
-!i122 5
-L0 15 67
-R20
-31
+Z80 w1795804691
+Z81 8rtl/systemverilog/hazard.sv
+Z82 Frtl/systemverilog/hazard.sv
+!i122 33
+L0 15 57
 R21
-R22
-R23
+31
+R32
+R33
+R34
 !i113 0
-R24
-R8
+R25
+R10
 Xhazard_sv_unit
-R12
+R27
 R13
 R14
-R15
-VC7=Yi3LJNTFc^3cQH`zLR0
+R28
+V_G7WROaf^lRM_0W4b=8>Q1
 r1
 !s85 0
 !i10b 1
-!s100 2fWd]OXInERfkZB@nXl3;1
-IC7=Yi3LJNTFc^3cQH`zLR0
+!s100 1fzoE@fE8RgMUcbD2gg=l1
+I_G7WROaf^lRM_0W4b=8>Q1
 !i103 1
 S1
 R4
-R44
-R45
-R46
-!i122 5
-R28
-R20
-31
+R80
+R81
+R82
+!i122 33
+R26
 R21
-R22
-R23
+31
+R32
+R33
+R34
 !i113 0
-R24
-R8
+R25
+R10
+vhazard_tb
+Z83 2rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/hazard.sv|test/unit/sv/unit_lib.sv|test/unit/sv/hazard_tb.sv
+R13
+R14
+R15
+DXx4 work 17 hazard_tb_sv_unit 0 22 AUBzmgdKaHdLBjge[O;Pb3
+Z84 !s110 1795810168
+R17
+r1
+!s85 0
+!i10b 1
+!s100 A93nkCQ5H^TeOfd3z5W_K0
+I<ZaWF=ZN0ga?c4@c@3A;b0
+!s105 hazard_tb_sv_unit
+S1
+R4
+R18
+Z85 8test/unit/sv/hazard_tb.sv
+Z86 Ftest/unit/sv/hazard_tb.sv
+!i122 30
+L0 6 171
+R21
+31
+Z87 !s108 1795810168.000000
+Z88 !s107 test/unit/sv/hazard_tb.sv|test/unit/sv/unit_lib.sv|rtl/systemverilog/hazard.sv|rtl/systemverilog/riscv_lib.sv|
+Z89 !s90 -sv|-quiet|-timescale|1ns/1ps|-svinputport=net|rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/hazard.sv|test/unit/sv/unit_lib.sv|test/unit/sv/hazard_tb.sv|
+!i113 0
+R25
+R10
+Xhazard_tb_sv_unit
+R83
+R13
+R14
+R15
+R84
+VAUBzmgdKaHdLBjge[O;Pb3
+r1
+!s85 0
+!i10b 1
+!s100 Reg78ZF17n4<c94i1aZ6b0
+IAUBzmgdKaHdLBjge[O;Pb3
+!i103 1
+S1
+R4
+R18
+R85
+R86
+!i122 30
+R26
+R21
+31
+R87
+R88
+R89
+!i113 0
+R25
+R10
 vmemory
-R12
+R27
 R13
 R14
 DXx4 work 14 memory_sv_unit 0 22 ZGKU3h56M@1k>`SZDVoW90
-R15
-R16
+R28
+R17
 r1
 !s85 0
 !i10b 1
@@ -428,24 +902,24 @@ IgMfI>:IVCnjZ_0=ZH648c1
 !s105 memory_sv_unit
 S1
 R4
-Z47 w1795541981
-Z48 8rtl/systemverilog/memory.sv
-Z49 Frtl/systemverilog/memory.sv
-!i122 5
+Z90 w1795732830
+Z91 8rtl/systemverilog/memory.sv
+Z92 Frtl/systemverilog/memory.sv
+!i122 33
 L0 11 94
-R20
-31
 R21
-R22
-R23
+31
+R32
+R33
+R34
 !i113 0
-R24
-R8
+R25
+R10
 Xmemory_sv_unit
-R12
+R27
 R13
 R14
-R15
+R28
 VZGKU3h56M@1k>`SZDVoW90
 r1
 !s85 0
@@ -455,26 +929,83 @@ IZGKU3h56M@1k>`SZDVoW90
 !i103 1
 S1
 R4
-R47
-R48
-R49
-!i122 5
-R28
-R20
-31
+R90
+R91
+R92
+!i122 33
+R26
 R21
-R22
-R23
+31
+R32
+R33
+R34
 !i113 0
-R24
-R8
+R25
+R10
+vmemory_tb
+Z93 2rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/memory.sv|test/unit/sv/unit_lib.sv|test/unit/sv/memory_tb.sv
+R13
+R14
+R15
+DXx4 work 17 memory_tb_sv_unit 0 22 9>=DD^6CFIjCVV0NO2E[B3
+Z94 !s110 1795810155
+R17
+r1
+!s85 0
+!i10b 1
+!s100 D@RECf3B6;8kH^9HXH@EJ0
+IaUD:hBhVR;2C81GhlQI>h1
+!s105 memory_tb_sv_unit
+S1
+R4
+R18
+Z95 8test/unit/sv/memory_tb.sv
+Z96 Ftest/unit/sv/memory_tb.sv
+!i122 28
+L0 6 170
+R21
+31
+Z97 !s108 1795810154.000000
+Z98 !s107 test/unit/sv/memory_tb.sv|test/unit/sv/unit_lib.sv|rtl/systemverilog/memory.sv|rtl/systemverilog/riscv_lib.sv|
+Z99 !s90 -sv|-quiet|-timescale|1ns/1ps|-svinputport=net|rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/memory.sv|test/unit/sv/unit_lib.sv|test/unit/sv/memory_tb.sv|
+!i113 0
+R25
+R10
+Xmemory_tb_sv_unit
+R93
+R13
+R14
+R15
+R94
+V9>=DD^6CFIjCVV0NO2E[B3
+r1
+!s85 0
+!i10b 1
+!s100 GJ0<Uaf>CIT@l1ONo`JB40
+I9>=DD^6CFIjCVV0NO2E[B3
+!i103 1
+S1
+R4
+R18
+R95
+R96
+!i122 28
+R26
+R21
+31
+R97
+R98
+R99
+!i113 0
+R25
+R10
 vpredecode
-R12
+R27
 R13
 R14
 DXx4 work 17 predecode_sv_unit 0 22 7FU3i_f9Q<X6kERBbL3G93
-R15
-R16
+R28
+R17
 r1
 !s85 0
 !i10b 1
@@ -483,24 +1014,24 @@ IbZ?XUU;55:DB0:RP3J7@<1
 !s105 predecode_sv_unit
 S1
 R4
-Z50 w1795716221
-Z51 8rtl/systemverilog/predecode.sv
-Z52 Frtl/systemverilog/predecode.sv
-!i122 5
+Z100 w1795716221
+Z101 8rtl/systemverilog/predecode.sv
+Z102 Frtl/systemverilog/predecode.sv
+!i122 33
 L0 29 151
-R20
-31
 R21
-R22
-R23
+31
+R32
+R33
+R34
 !i113 0
-R24
-R8
+R25
+R10
 Xpredecode_sv_unit
-R12
+R27
 R13
 R14
-R15
+R28
 V7FU3i_f9Q<X6kERBbL3G93
 r1
 !s85 0
@@ -510,26 +1041,83 @@ I7FU3i_f9Q<X6kERBbL3G93
 !i103 1
 S1
 R4
-R50
-R51
-R52
-!i122 5
-R28
-R20
-31
+R100
+R101
+R102
+!i122 33
+R26
 R21
-R22
-R23
+31
+R32
+R33
+R34
 !i113 0
-R24
-R8
+R25
+R10
+vpredecode_tb
+Z103 2rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/predecode.sv|test/unit/sv/unit_lib.sv|test/unit/sv/predecode_tb.sv
+R13
+R14
+R15
+DXx4 work 20 predecode_tb_sv_unit 0 22 <0<zZFP0M0EaRgGNE1D592
+Z104 !s110 1795810109
+R17
+r1
+!s85 0
+!i10b 1
+!s100 @nZlZ7GW67ARhg8bhZhXo1
+I`;V`nH:P?n`afbDOCOjDW0
+!s105 predecode_tb_sv_unit
+S1
+R4
+R18
+Z105 8test/unit/sv/predecode_tb.sv
+Z106 Ftest/unit/sv/predecode_tb.sv
+!i122 22
+L0 9 237
+R21
+31
+Z107 !s108 1795810108.000000
+Z108 !s107 test/unit/sv/predecode_tb.sv|test/unit/sv/unit_lib.sv|rtl/systemverilog/predecode.sv|rtl/systemverilog/riscv_lib.sv|
+Z109 !s90 -sv|-quiet|-timescale|1ns/1ps|-svinputport=net|rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/predecode.sv|test/unit/sv/unit_lib.sv|test/unit/sv/predecode_tb.sv|
+!i113 0
+R25
+R10
+Xpredecode_tb_sv_unit
+R103
+R13
+R14
+R15
+R104
+V<0<zZFP0M0EaRgGNE1D592
+r1
+!s85 0
+!i10b 1
+!s100 FZaY^?fHeTOoG`Cfkj<7Z3
+I<0<zZFP0M0EaRgGNE1D592
+!i103 1
+S1
+R4
+R18
+R105
+R106
+!i122 22
+R26
+R21
+31
+R107
+R108
+R109
+!i113 0
+R25
+R10
 vregfile
-R12
+R27
 R13
 R14
 DXx4 work 15 regfile_sv_unit 0 22 nR3`h4hQb5zFbBXaFPL7G0
-R15
-R16
+R28
+R17
 r1
 !s85 0
 !i10b 1
@@ -538,24 +1126,24 @@ I31ZBOzBOEX38Hm`KCEZjA3
 !s105 regfile_sv_unit
 S1
 R4
-Z53 w1795263931
-Z54 8rtl/systemverilog/regfile.sv
-Z55 Frtl/systemverilog/regfile.sv
-!i122 5
+Z110 w1795263931
+Z111 8rtl/systemverilog/regfile.sv
+Z112 Frtl/systemverilog/regfile.sv
+!i122 33
 L0 13 53
-R20
-31
 R21
-R22
-R23
+31
+R32
+R33
+R34
 !i113 0
-R24
-R8
+R25
+R10
 Xregfile_sv_unit
-R12
+R27
 R13
 R14
-R15
+R28
 VnR3`h4hQb5zFbBXaFPL7G0
 r1
 !s85 0
@@ -565,23 +1153,80 @@ InR3`h4hQb5zFbBXaFPL7G0
 !i103 1
 S1
 R4
-R53
-R54
-R55
-!i122 5
-R28
-R20
-31
+R110
+R111
+R112
+!i122 33
+R26
 R21
-R22
-R23
+31
+R32
+R33
+R34
 !i113 0
-R24
-R8
-Xriscv_lib
-R12
+R25
+R10
+vregfile_tb
+Z113 2rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/regfile.sv|test/unit/sv/unit_lib.sv|test/unit/sv/regfile_tb.sv
 R13
+R14
 R15
+DXx4 work 18 regfile_tb_sv_unit 0 22 `g?GYa;WJZzdIgLWC@^LY0
+Z114 !s110 1795810094
+R17
+r1
+!s85 0
+!i10b 1
+!s100 ABjSoU9:[N3P9i92jEMk92
+I53fGe=b0D5V@l]U=NFm@=3
+!s105 regfile_tb_sv_unit
+S1
+R4
+R18
+Z115 8test/unit/sv/regfile_tb.sv
+Z116 Ftest/unit/sv/regfile_tb.sv
+!i122 20
+L0 6 107
+R21
+31
+Z117 !s108 1795810093.000000
+Z118 !s107 test/unit/sv/regfile_tb.sv|test/unit/sv/unit_lib.sv|rtl/systemverilog/regfile.sv|rtl/systemverilog/riscv_lib.sv|
+Z119 !s90 -sv|-quiet|-timescale|1ns/1ps|-svinputport=net|rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/regfile.sv|test/unit/sv/unit_lib.sv|test/unit/sv/regfile_tb.sv|
+!i113 0
+R25
+R10
+Xregfile_tb_sv_unit
+R113
+R13
+R14
+R15
+R114
+V`g?GYa;WJZzdIgLWC@^LY0
+r1
+!s85 0
+!i10b 1
+!s100 GG^dn@=]MdddL89B0^]W82
+I`g?GYa;WJZzdIgLWC@^LY0
+!i103 1
+S1
+R4
+R18
+R115
+R116
+!i122 20
+R26
+R21
+31
+R117
+R118
+R119
+!i113 0
+R25
+R10
+Xriscv_lib
+R27
+R13
+R28
 !i10b 1
 !s100 zWKhOCjIjIZ7k;>@jW]ZK1
 I[BQ:K=e<GEBS9cGK;?]lO0
@@ -590,26 +1235,26 @@ R4
 w1795087181
 8rtl/systemverilog/riscv_lib.sv
 Frtl/systemverilog/riscv_lib.sv
-!i122 5
+!i122 33
 L0 3 0
 V[BQ:K=e<GEBS9cGK;?]lO0
-R20
+R21
 r1
 !s85 0
 31
-R21
-R22
-R23
+R32
+R33
+R34
 !i113 0
-R24
-R8
+R25
+R10
 vriscv_tb
-R12
+R27
 R13
 R14
 DXx4 work 16 riscv_tb_sv_unit 0 22 Yh0<>9AaF^_T74U97;c;Y3
-Z56 !s110 1795728479
-R16
+R28
+R17
 r1
 !s85 0
 !i10b 1
@@ -618,24 +1263,24 @@ I`PU`QaZbQRW4O7b_75Xa20
 !s105 riscv_tb_sv_unit
 S1
 R4
-R38
-Z57 8test/riscv_tb.sv
-Z58 Ftest/riscv_tb.sv
-!i122 5
+R18
+Z120 8test/riscv_tb.sv
+Z121 Ftest/riscv_tb.sv
+!i122 33
 L0 13 257
-R20
-31
 R21
-R22
-R23
+31
+R32
+R33
+R34
 !i113 0
-R24
-R8
+R25
+R10
 Xriscv_tb_sv_unit
-R12
+R27
 R13
 R14
-R56
+R28
 VYh0<>9AaF^_T74U97;c;Y3
 r1
 !s85 0
@@ -645,26 +1290,26 @@ IYh0<>9AaF^_T74U97;c;Y3
 !i103 1
 S1
 R4
-R38
-R57
-R58
-!i122 5
-R28
-R20
-31
+R18
+R120
+R121
+!i122 33
+R26
 R21
-R22
-R23
+31
+R32
+R33
+R34
 !i113 0
-R24
-R8
+R25
+R10
 vriscv_top
-R12
+R27
 R13
 R14
 DXx4 work 17 riscv_top_sv_unit 0 22 G<Db9_dzA]BcdnGOU<MVl2
-R56
-R16
+R28
+R17
 r1
 !s85 0
 !i10b 1
@@ -673,24 +1318,24 @@ I0W;hie]PQMRCaS2:D@58i2
 !s105 riscv_top_sv_unit
 S1
 R4
-Z59 w1795552671
-Z60 8rtl/systemverilog/riscv_top.sv
-Z61 Frtl/systemverilog/riscv_top.sv
-!i122 5
+Z122 w1795552671
+Z123 8rtl/systemverilog/riscv_top.sv
+Z124 Frtl/systemverilog/riscv_top.sv
+!i122 33
 L0 13 182
-R20
-31
 R21
-R22
-R23
+31
+R32
+R33
+R34
 !i113 0
-R24
-R8
+R25
+R10
 Xriscv_top_sv_unit
-R12
+R27
 R13
 R14
-R56
+R28
 VG<Db9_dzA]BcdnGOU<MVl2
 r1
 !s85 0
@@ -700,26 +1345,26 @@ IG<Db9_dzA]BcdnGOU<MVl2
 !i103 1
 S1
 R4
-R59
-R60
-R61
-!i122 5
-R28
-R20
-31
+R122
+R123
+R124
+!i122 33
+R26
 R21
-R22
-R23
+31
+R32
+R33
+R34
 !i113 0
-R24
-R8
+R25
+R10
 vscratchpad
-R12
+R27
 R13
 R14
 DXx4 work 18 scratchpad_sv_unit 0 22 J_=MTK?8?X?`:ZihSf;1<3
-R56
-R16
+R28
+R17
 r1
 !s85 0
 !i10b 1
@@ -728,24 +1373,24 @@ IVc?OLQkX2=j[d2CVXeGc90
 !s105 scratchpad_sv_unit
 S1
 R4
-Z62 w1795428603
-Z63 8rtl/systemverilog/scratchpad.sv
-Z64 Frtl/systemverilog/scratchpad.sv
-!i122 5
+Z125 w1795428603
+Z126 8rtl/systemverilog/scratchpad.sv
+Z127 Frtl/systemverilog/scratchpad.sv
+!i122 33
 L0 15 140
-R20
-31
 R21
-R22
-R23
+31
+R32
+R33
+R34
 !i113 0
-R24
-R8
+R25
+R10
 Xscratchpad_sv_unit
-R12
+R27
 R13
 R14
-R15
+R28
 VJ_=MTK?8?X?`:ZihSf;1<3
 r1
 !s85 0
@@ -755,52 +1400,109 @@ IJ_=MTK?8?X?`:ZihSf;1<3
 !i103 1
 S1
 R4
-R62
-R63
-R64
-!i122 5
-R28
-R20
-31
+R125
+R126
+R127
+!i122 33
+R26
 R21
-R22
-R23
+31
+R32
+R33
+R34
 !i113 0
-R24
-R8
-Xunit_lib
-R35
+R25
+R10
+vscratchpad_tb
+Z128 2rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/scratchpad.sv|test/unit/sv/unit_lib.sv|test/unit/sv/scratchpad_tb.sv
 R13
 R14
-R37
+R15
+DXx4 work 21 scratchpad_tb_sv_unit 0 22 GZOBT1czPQcJF8jh2IWJQ1
+Z129 !s110 1795810175
+R17
+r1
+!s85 0
+!i10b 1
+!s100 7A^_M5bFJFGZkM9Yn8XZA1
+Ic>:jiD;>O@b<nF_i^42FE3
+!s105 scratchpad_tb_sv_unit
+S1
+R4
+R18
+Z130 8test/unit/sv/scratchpad_tb.sv
+Z131 Ftest/unit/sv/scratchpad_tb.sv
+!i122 31
+L0 6 152
+R21
+31
+Z132 !s108 1795810175.000000
+Z133 !s107 test/unit/sv/scratchpad_tb.sv|test/unit/sv/unit_lib.sv|rtl/systemverilog/scratchpad.sv|rtl/systemverilog/riscv_lib.sv|
+Z134 !s90 -sv|-quiet|-timescale|1ns/1ps|-svinputport=net|rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/scratchpad.sv|test/unit/sv/unit_lib.sv|test/unit/sv/scratchpad_tb.sv|
+!i113 0
+R25
+R10
+Xscratchpad_tb_sv_unit
+R128
+R13
+R14
+R15
+R129
+VGZOBT1czPQcJF8jh2IWJQ1
+r1
+!s85 0
+!i10b 1
+!s100 W`AdczNP29KRPTTeh8hm;3
+IGZOBT1czPQcJF8jh2IWJQ1
+!i103 1
+S1
+R4
+R18
+R130
+R131
+!i122 31
+R26
+R21
+31
+R132
+R133
+R134
+!i113 0
+R25
+R10
+Xunit_lib
+R128
+R13
+R14
+R129
 !i10b 1
 !s100 RBMSDj9cdkCgg^XLEO_zS2
 Ij;2Jb77_z``eZeKbbN4_H2
 S1
 R4
-R38
+R18
 8test/unit/sv/unit_lib.sv
 Ftest/unit/sv/unit_lib.sv
-!i122 3
+!i122 31
 L0 4 0
 Vj;2Jb77_z``eZeKbbN4_H2
-R20
+R21
 r1
 !s85 0
 31
-R41
-R42
-R43
+R132
+R133
+R134
 !i113 0
-R24
-R8
+R25
+R10
 vwriteback
-R12
+R27
 R13
 R14
 DXx4 work 17 writeback_sv_unit 0 22 Q3Zmb2hEbJRlnkif4cbmE3
-R15
-R16
+R28
+R17
 r1
 !s85 0
 !i10b 1
@@ -809,24 +1511,24 @@ IWi<kI=:[@K]@ma0AZ02_n2
 !s105 writeback_sv_unit
 S1
 R4
-Z65 w1795542013
-Z66 8rtl/systemverilog/writeback.sv
-Z67 Frtl/systemverilog/writeback.sv
-!i122 5
+Z135 w1795733437
+Z136 8rtl/systemverilog/writeback.sv
+Z137 Frtl/systemverilog/writeback.sv
+!i122 33
 L0 9 59
-R20
-31
 R21
-R22
-R23
+31
+R32
+R33
+R34
 !i113 0
-R24
-R8
+R25
+R10
 Xwriteback_sv_unit
-R12
+R27
 R13
 R14
-R15
+R28
 VQ3Zmb2hEbJRlnkif4cbmE3
 r1
 !s85 0
@@ -836,16 +1538,73 @@ IQ3Zmb2hEbJRlnkif4cbmE3
 !i103 1
 S1
 R4
-R65
-R66
-R67
-!i122 5
-R28
-R20
-31
+R135
+R136
+R137
+!i122 33
+R26
 R21
-R22
-R23
+31
+R32
+R33
+R34
 !i113 0
-R24
-R8
+R25
+R10
+vwriteback_tb
+Z138 2rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/writeback.sv|test/unit/sv/unit_lib.sv|test/unit/sv/writeback_tb.sv
+R13
+R14
+R15
+DXx4 work 20 writeback_tb_sv_unit 0 22 51V<A<HE8K_j<JmeaZzi`1
+Z139 !s110 1795810161
+R17
+r1
+!s85 0
+!i10b 1
+!s100 D8=7I9jEVi[0@_`cSFgFj3
+IGhk=i4Q<Y34h6=TDQcff@0
+!s105 writeback_tb_sv_unit
+S1
+R4
+R18
+Z140 8test/unit/sv/writeback_tb.sv
+Z141 Ftest/unit/sv/writeback_tb.sv
+!i122 29
+L0 6 106
+R21
+31
+Z142 !s108 1795810161.000000
+Z143 !s107 test/unit/sv/writeback_tb.sv|test/unit/sv/unit_lib.sv|rtl/systemverilog/writeback.sv|rtl/systemverilog/riscv_lib.sv|
+Z144 !s90 -sv|-quiet|-timescale|1ns/1ps|-svinputport=net|rtl/systemverilog/riscv_lib.sv|rtl/systemverilog/writeback.sv|test/unit/sv/unit_lib.sv|test/unit/sv/writeback_tb.sv|
+!i113 0
+R25
+R10
+Xwriteback_tb_sv_unit
+R138
+R13
+R14
+R15
+R139
+V51V<A<HE8K_j<JmeaZzi`1
+r1
+!s85 0
+!i10b 1
+!s100 5F7Un8l<Q:A?LDf`^j1iT1
+I51V<A<HE8K_j<JmeaZzi`1
+!i103 1
+S1
+R4
+R18
+R140
+R141
+!i122 29
+R26
+R21
+31
+R142
+R143
+R144
+!i113 0
+R25
+R10

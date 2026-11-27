@@ -16,10 +16,10 @@
 1 6 decode 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 131072 0 655 0
 1 13 decode_simple 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 0 0 348 0
 1 7 regfile 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 131072 0 194 0
-1 7 execute 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 0 0 404 0
-1 6 hazard 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 0 0 275 0
-1 6 memory 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 131072 0 267 0
+1 7 execute 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 0 0 403 0
+1 6 hazard 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 131072 0 308 0
+1 6 memory 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 0 0 267 0
 1 9 writeback 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 0 0 170 0
 1 10 scratchpad 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 0 0 625 0
-1 9 riscv_top 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 524288 0 4140 0
-1 8 riscv_tb 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 655360 0 4833 0
+1 9 riscv_top 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 524288 0 4171 0
+1 8 riscv_tb 4 fast 33 /media/sf_lab2-files/lab2/hw/work 0 0 655360 0 4864 0

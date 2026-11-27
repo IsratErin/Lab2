@@ -9,15 +9,11 @@ module execute
    ( input  logic      clk,
      input  logic      reset,
      input  ExecPacket decoded,
-
-     input  FwdValues  fwd,          // mem, mem1 (EX/MEM) and wb, wb1 (MEM/WB) results
+     input  FwdValues  fwd,
      input  Forward_t  fwd_rs1,
      input  Forward_t  fwd_rs2,
-
      input  logic      hold,         // memory wait: hold everything
-
      output MemPacket  mem,
-
      output Redirect   redirect,
      output logic      halt );
 
@@ -26,24 +22,26 @@ module execute
   Word      A, B;        // ALU operands
   Word      alu_res;
   logic     cond;        // branch condition true
-  logic     taken;       // branch/jump taken
+  logic     taken;
   Word      base;        // jump target base
+
+  assign mem = exmem;
 
   //---------------------------- Forwarding ----------------------------------
   always_comb begin
     case (fwd_rs1)
-      FWD_MEM:  rs1 = fwd.mem;
+      FWD_MEM: rs1 = fwd.mem;
+      FWD_WB:  rs1 = fwd.wb ;
       FWD_MEM1: rs1 = fwd.mem1;
-      FWD_WB:   rs1 = fwd.wb;
       FWD_WB1:  rs1 = fwd.wb1;
-      default:  rs1 = decoded.rs1;
+      default: rs1 = decoded.rs1;
     endcase
     case (fwd_rs2)
-      FWD_MEM:  rs2 = fwd.mem;
+      FWD_MEM: rs2 = fwd.mem;
+      FWD_WB:  rs2 = fwd.wb;
       FWD_MEM1: rs2 = fwd.mem1;
-      FWD_WB:   rs2 = fwd.wb;
       FWD_WB1:  rs2 = fwd.wb1;
-      default:  rs2 = decoded.rs2;
+      default: rs2 = decoded.rs2;
     endcase
     case (decoded.op1_src)
       OP1_RS1: A = rs1;
@@ -111,9 +109,8 @@ module execute
 
   //---------------------------- EX/MEM register -----------------------------
   always_ff @(posedge clk) begin
-    if (reset) begin
+    if (reset)
       exmem <= NOP_Mem;
-    end 
     else if (!hold) begin
       exmem.result <= alu_res;
       exmem.data   <= rs2;
@@ -123,7 +120,5 @@ module execute
       exmem.rd     <= decoded.rd;
     end
   end
-
-  assign mem = exmem;
 
 endmodule
