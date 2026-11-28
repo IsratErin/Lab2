@@ -1,17 +1,17 @@
-Fitter Status : Successful - Sat Nov 28 10:22:39 2026
+Fitter Status : Successful - Sat Nov 28 13:54:31 2026
 Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 Revision Name : riscv_system_top
 Top-level Entity Name : riscv_system_top
 Family : MAX 10
 Device : 10M50DAF484C7G
 Timing Models : Final
-Total logic elements : 12,377 / 49,760 ( 25 % )
-    Total combinational functions : 11,727 / 49,760 ( 24 % )
-    Dedicated logic registers : 4,942 / 49,760 ( 10 % )
-Total registers : 5011
+Total logic elements : 40,374 / 49,760 ( 81 % )
+    Total combinational functions : 39,157 / 49,760 ( 79 % )
+    Dedicated logic registers : 13,334 / 49,760 ( 27 % )
+Total registers : 13403
 Total pins : 164 / 360 ( 46 % )
 Total virtual pins : 0
-Total memory bits : 206,592 / 1,677,312 ( 12 % )
+Total memory bits : 599,808 / 1,677,312 ( 36 % )
 Embedded Multiplier 9-bit elements : 0 / 288 ( 0 % )
 Total PLLs : 1 / 4 ( 25 % )
 UFM blocks : 0 / 1 ( 0 % )

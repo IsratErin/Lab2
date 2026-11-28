@@ -1,5 +1,5 @@
 Flow report for riscv_system_top
-Sat Nov 28 10:23:41 2026
+Sat Nov 28 13:56:23 2026
 Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 
 
@@ -41,20 +41,20 @@ on the Quartus Prime software download page.
 +--------------------------------------------------------------------------------------+
 ; Flow Summary                                                                         ;
 +------------------------------------+-------------------------------------------------+
-; Flow Status                        ; Successful - Sat Nov 28 10:23:04 2026           ;
+; Flow Status                        ; Successful - Sat Nov 28 13:55:06 2026           ;
 ; Quartus Prime Version              ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
 ; Revision Name                      ; riscv_system_top                                ;
 ; Top-level Entity Name              ; riscv_system_top                                ;
 ; Family                             ; MAX 10                                          ;
 ; Device                             ; 10M50DAF484C7G                                  ;
 ; Timing Models                      ; Final                                           ;
-; Total logic elements               ; 12,377 / 49,760 ( 25 % )                        ;
-;     Total combinational functions  ; 11,727 / 49,760 ( 24 % )                        ;
-;     Dedicated logic registers      ; 4,942 / 49,760 ( 10 % )                         ;
-; Total registers                    ; 5011                                            ;
+; Total logic elements               ; 40,374 / 49,760 ( 81 % )                        ;
+;     Total combinational functions  ; 39,157 / 49,760 ( 79 % )                        ;
+;     Dedicated logic registers      ; 13,334 / 49,760 ( 27 % )                        ;
+; Total registers                    ; 13403                                           ;
 ; Total pins                         ; 164 / 360 ( 46 % )                              ;
 ; Total virtual pins                 ; 0                                               ;
-; Total memory bits                  ; 206,592 / 1,677,312 ( 12 % )                    ;
+; Total memory bits                  ; 599,808 / 1,677,312 ( 36 % )                    ;
 ; Embedded Multiplier 9-bit elements ; 0 / 288 ( 0 % )                                 ;
 ; Total PLLs                         ; 1 / 4 ( 25 % )                                  ;
 ; UFM blocks                         ; 0 / 1 ( 0 % )                                   ;
@@ -67,7 +67,7 @@ on the Quartus Prime software download page.
 +-------------------+---------------------+
 ; Option            ; Setting             ;
 +-------------------+---------------------+
-; Start date & time ; 11/28/2026 10:13:06 ;
+; Start date & time ; 11/28/2026 13:32:26 ;
 ; Main task         ; Compilation         ;
 ; Revision Name     ; riscv_system_top    ;
 +-------------------+---------------------+
@@ -78,7 +78,7 @@ on the Quartus Prime software download page.
 +--------------------------------------+----------------------------------------------------------------+---------------+--------------+------------+
 ; Assignment Name                      ; Value                                                          ; Default Value ; Entity Name  ; Section Id ;
 +--------------------------------------+----------------------------------------------------------------+---------------+--------------+------------+
-; COMPILER_SIGNATURE_ID                ; 8796756590167.179586078504816                                  ; --            ; --           ; --         ;
+; COMPILER_SIGNATURE_ID                ; 8796756590167.179587274603862                                  ; --            ; --           ; --         ;
 ; FITTER_EFFORT                        ; Standard Fit                                                   ; Auto Fit      ; --           ; --         ;
 ; MAX_CORE_JUNCTION_TEMP               ; 85                                                             ; --            ; --           ; --         ;
 ; MIN_CORE_JUNCTION_TEMP               ; 0                                                              ; --            ; --           ; --         ;
@@ -98,7 +98,7 @@ on the Quartus Prime software download page.
 ; ROUTER_TIMING_OPTIMIZATION_LEVEL     ; MAXIMUM                                                        ; Normal        ; --           ; --         ;
 ; SLD_FILE                             ; ../riscv_system/synthesis/riscv_system.regmap                  ; --            ; --           ; --         ;
 ; SLD_FILE                             ; ../riscv_system/synthesis/riscv_system.debuginfo               ; --            ; --           ; --         ;
-; SLD_INFO                             ; QSYS_NAME riscv_system HAS_SOPCINFO 1 GENERATION_ID 1795860673 ; --            ; riscv_system ; --         ;
+; SLD_INFO                             ; QSYS_NAME riscv_system HAS_SOPCINFO 1 GENERATION_ID 1795872682 ; --            ; riscv_system ; --         ;
 ; SOPCINFO_FILE                        ; ../riscv_system/synthesis/../../riscv_system.sopcinfo          ; --            ; --           ; --         ;
 ; SYNTHESIS_ONLY_QIP                   ; On                                                             ; --            ; --           ; --         ;
 ; VHDL_INPUT_VERSION                   ; VHDL_2008                                                      ; VHDL_1993     ; --           ; --         ;
@@ -110,11 +110,11 @@ on the Quartus Prime software download page.
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 ; Module Name          ; Elapsed Time ; Average Processors Used ; Peak Virtual Memory ; Total CPU Time (on all processors) ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
-; Analysis & Synthesis ; 00:04:35     ; 1.0                     ; 965 MB              ; 00:03:28                           ;
-; Fitter               ; 00:04:46     ; 1.1                     ; 993 MB              ; 00:06:00                           ;
-; Assembler            ; 00:00:13     ; 1.0                     ; 429 MB              ; 00:00:08                           ;
-; Timing Analyzer      ; 00:00:34     ; 1.4                     ; 639 MB              ; 00:00:34                           ;
-; Total                ; 00:10:08     ; --                      ; --                  ; 00:10:10                           ;
+; Analysis & Synthesis ; 00:05:43     ; 1.0                     ; 1259 MB             ; 00:05:04                           ;
+; Fitter               ; 00:15:49     ; 1.1                     ; 1389 MB             ; 00:24:36                           ;
+; Assembler            ; 00:00:15     ; 1.0                     ; 500 MB              ; 00:00:10                           ;
+; Timing Analyzer      ; 00:01:15     ; 1.7                     ; 869 MB              ; 00:01:43                           ;
+; Total                ; 00:23:02     ; --                      ; --                  ; 00:31:33                           ;
 +----------------------+--------------+-------------------------+---------------------+------------------------------------+
 
 

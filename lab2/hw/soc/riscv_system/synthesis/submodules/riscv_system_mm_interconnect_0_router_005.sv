@@ -47,23 +47,23 @@ module riscv_system_mm_interconnect_0_router_005_default_decode
      parameter DEFAULT_CHANNEL = 0,
                DEFAULT_WR_CHANNEL = -1,
                DEFAULT_RD_CHANNEL = -1,
-               DEFAULT_DESTID = 2 
+               DEFAULT_DESTID = 15 
    )
-  (output [94 - 91 : 0] default_destination_id,
-   output [16-1 : 0] default_wr_channel,
-   output [16-1 : 0] default_rd_channel,
-   output [16-1 : 0] default_src_channel
+  (output [96 - 92 : 0] default_destination_id,
+   output [19-1 : 0] default_wr_channel,
+   output [19-1 : 0] default_rd_channel,
+   output [19-1 : 0] default_src_channel
   );
 
   assign default_destination_id = 
-    DEFAULT_DESTID[94 - 91 : 0];
+    DEFAULT_DESTID[96 - 92 : 0];
 
   generate
     if (DEFAULT_CHANNEL == -1) begin : no_default_channel_assignment
       assign default_src_channel = '0;
     end
     else begin : default_channel_assignment
-      assign default_src_channel = 16'b1 << DEFAULT_CHANNEL;
+      assign default_src_channel = 19'b1 << DEFAULT_CHANNEL;
     end
   endgenerate
 
@@ -73,8 +73,8 @@ module riscv_system_mm_interconnect_0_router_005_default_decode
       assign default_rd_channel = '0;
     end
     else begin : default_rw_channel_assignment
-      assign default_wr_channel = 16'b1 << DEFAULT_WR_CHANNEL;
-      assign default_rd_channel = 16'b1 << DEFAULT_RD_CHANNEL;
+      assign default_wr_channel = 19'b1 << DEFAULT_WR_CHANNEL;
+      assign default_rd_channel = 19'b1 << DEFAULT_RD_CHANNEL;
     end
   endgenerate
 
@@ -93,7 +93,7 @@ module riscv_system_mm_interconnect_0_router_005
     // Command Sink (Input)
     // -------------------
     input                       sink_valid,
-    input  [108-1 : 0]    sink_data,
+    input  [110-1 : 0]    sink_data,
     input                       sink_startofpacket,
     input                       sink_endofpacket,
     output                      sink_ready,
@@ -102,8 +102,8 @@ module riscv_system_mm_interconnect_0_router_005
     // Command Source (Output)
     // -------------------
     output                          src_valid,
-    output reg [108-1    : 0] src_data,
-    output reg [16-1 : 0] src_channel,
+    output reg [110-1    : 0] src_data,
+    output reg [19-1 : 0] src_channel,
     output                          src_startofpacket,
     output                          src_endofpacket,
     input                           src_ready
@@ -114,13 +114,13 @@ module riscv_system_mm_interconnect_0_router_005
     // -------------------------------------------------------
     localparam PKT_ADDR_H = 67;
     localparam PKT_ADDR_L = 36;
-    localparam PKT_DEST_ID_H = 94;
-    localparam PKT_DEST_ID_L = 91;
-    localparam PKT_PROTECTION_H = 98;
-    localparam PKT_PROTECTION_L = 96;
-    localparam ST_DATA_W = 108;
-    localparam ST_CHANNEL_W = 16;
-    localparam DECODER_TYPE = 1;
+    localparam PKT_DEST_ID_H = 96;
+    localparam PKT_DEST_ID_L = 92;
+    localparam PKT_PROTECTION_H = 100;
+    localparam PKT_PROTECTION_L = 98;
+    localparam ST_DATA_W = 110;
+    localparam ST_CHANNEL_W = 19;
+    localparam DECODER_TYPE = 0;
 
     localparam PKT_TRANS_WRITE = 70;
     localparam PKT_TRANS_READ  = 71;
@@ -134,22 +134,32 @@ module riscv_system_mm_interconnect_0_router_005
     // Figure out the number of bits to mask off for each slave span
     // during address decoding
     // -------------------------------------------------------
+    localparam PAD0 = log2ceil(64'h4000000 - 64'h0); 
+    localparam PAD1 = log2ceil(64'h4000048 - 64'h4000040); 
+    localparam PAD2 = log2ceil(64'hc004000 - 64'hc000000); 
+    localparam PAD3 = log2ceil(64'hc008000 - 64'hc004000); 
+    localparam PAD4 = log2ceil(64'hc00c000 - 64'hc008000); 
+    localparam PAD5 = log2ceil(64'hc010000 - 64'hc00c000); 
     // -------------------------------------------------------
     // Work out which address bits are significant based on the
     // address range of the slaves. If the required width is too
     // large or too small, we use the address field width instead.
     // -------------------------------------------------------
-    localparam ADDR_RANGE = 64'h0;
+    localparam ADDR_RANGE = 64'hc010000;
     localparam RANGE_ADDR_WIDTH = log2ceil(ADDR_RANGE);
     localparam OPTIMIZED_ADDR_H = (RANGE_ADDR_WIDTH > PKT_ADDR_W) ||
                                   (RANGE_ADDR_WIDTH == 0) ?
                                         PKT_ADDR_H :
                                         PKT_ADDR_L + RANGE_ADDR_WIDTH - 1;
 
-    localparam RG = RANGE_ADDR_WIDTH;
+    localparam RG = RANGE_ADDR_WIDTH-1;
     localparam REAL_ADDRESS_RANGE = OPTIMIZED_ADDR_H - PKT_ADDR_L;
 
-    reg [PKT_DEST_ID_W-1 : 0] destid;
+      reg [PKT_ADDR_W-1 : 0] address;
+      always @* begin
+        address = {PKT_ADDR_W{1'b0}};
+        address [REAL_ADDRESS_RANGE:0] = sink_data[OPTIMIZED_ADDR_H : PKT_ADDR_L];
+      end   
 
     // -------------------------------------------------------
     // Pass almost everything through, untouched
@@ -158,22 +168,16 @@ module riscv_system_mm_interconnect_0_router_005
     assign src_valid         = sink_valid;
     assign src_startofpacket = sink_startofpacket;
     assign src_endofpacket   = sink_endofpacket;
-    wire [16-1 : 0] default_src_channel;
+    wire [PKT_DEST_ID_W-1:0] default_destid;
+    wire [19-1 : 0] default_src_channel;
 
 
 
 
-    // -------------------------------------------------------
-    // Write and read transaction signals
-    // -------------------------------------------------------
-    wire write_transaction;
-    assign write_transaction = sink_data[PKT_TRANS_WRITE];
-    wire read_transaction;
-    assign read_transaction  = sink_data[PKT_TRANS_READ];
 
 
     riscv_system_mm_interconnect_0_router_005_default_decode the_default_decode(
-      .default_destination_id (),
+      .default_destination_id (default_destid),
       .default_wr_channel   (),
       .default_rd_channel   (),
       .default_src_channel  (default_src_channel)
@@ -182,27 +186,48 @@ module riscv_system_mm_interconnect_0_router_005
     always @* begin
         src_data    = sink_data;
         src_channel = default_src_channel;
+        src_data[PKT_DEST_ID_H:PKT_DEST_ID_L] = default_destid;
 
         // --------------------------------------------------
-        // DestinationID Decoder
-        // Sets the channel based on the destination ID.
+        // Address Decoder
+        // Sets the channel and destination ID based on the address
         // --------------------------------------------------
-        destid      = sink_data[PKT_DEST_ID_H : PKT_DEST_ID_L];
 
+    // ( 0x0 .. 0x4000000 )
+    if ( {address[RG:PAD0],{PAD0{1'b0}}} == 28'h0   ) begin
+            src_channel = 19'b000001;
+            src_data[PKT_DEST_ID_H:PKT_DEST_ID_L] = 15;
+    end
 
+    // ( 0x4000040 .. 0x4000048 )
+    if ( {address[RG:PAD1],{PAD1{1'b0}}} == 28'h4000040   ) begin
+            src_channel = 19'b000010;
+            src_data[PKT_DEST_ID_H:PKT_DEST_ID_L] = 8;
+    end
 
-        if (destid == 2 ) begin
-            src_channel = 16'b001;
-        end
+    // ( 0xc000000 .. 0xc004000 )
+    if ( {address[RG:PAD2],{PAD2{1'b0}}} == 28'hc000000   ) begin
+            src_channel = 19'b000100;
+            src_data[PKT_DEST_ID_H:PKT_DEST_ID_L] = 11;
+    end
 
-        if (destid == 0  && read_transaction) begin
-            src_channel = 16'b010;
-        end
+    // ( 0xc004000 .. 0xc008000 )
+    if ( {address[RG:PAD3],{PAD3{1'b0}}} == 28'hc004000   ) begin
+            src_channel = 19'b001000;
+            src_data[PKT_DEST_ID_H:PKT_DEST_ID_L] = 12;
+    end
 
-        if (destid == 1  && write_transaction) begin
-            src_channel = 16'b100;
-        end
+    // ( 0xc008000 .. 0xc00c000 )
+    if ( {address[RG:PAD4],{PAD4{1'b0}}} == 28'hc008000   ) begin
+            src_channel = 19'b010000;
+            src_data[PKT_DEST_ID_H:PKT_DEST_ID_L] = 13;
+    end
 
+    // ( 0xc00c000 .. 0xc010000 )
+    if ( {address[RG:PAD5],{PAD5{1'b0}}} == 28'hc00c000   ) begin
+            src_channel = 19'b100000;
+            src_data[PKT_DEST_ID_H:PKT_DEST_ID_L] = 14;
+    end
 
 end
 

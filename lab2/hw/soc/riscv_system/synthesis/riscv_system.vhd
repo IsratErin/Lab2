@@ -85,32 +85,6 @@ architecture rtl of riscv_system is
 		);
 	end component riscv_system_button;
 
-	component riscv_top is
-		generic (
-			BaseAddress : natural := 0;
-			HartId      : natural := 0;
-			MemBytes    : natural := 8192
-		);
-		port (
-			clk             : in  std_logic                     := 'X';             -- clk
-			reset           : in  std_logic                     := 'X';             -- reset
-			avs_address     : in  std_logic_vector(11 downto 0) := (others => 'X'); -- address
-			avs_read        : in  std_logic                     := 'X';             -- read
-			avs_write       : in  std_logic                     := 'X';             -- write
-			avs_writedata   : in  std_logic_vector(31 downto 0) := (others => 'X'); -- writedata
-			avs_byteenable  : in  std_logic_vector(3 downto 0)  := (others => 'X'); -- byteenable
-			avs_readdata    : out std_logic_vector(31 downto 0);                    -- readdata
-			avs_waitrequest : out std_logic;                                        -- waitrequest
-			avm_address     : out std_logic_vector(31 downto 0);                    -- address
-			avm_read        : out std_logic;                                        -- read
-			avm_write       : out std_logic;                                        -- write
-			avm_writedata   : out std_logic_vector(31 downto 0);                    -- writedata
-			avm_byteenable  : out std_logic_vector(3 downto 0);                     -- byteenable
-			avm_readdata    : in  std_logic_vector(31 downto 0) := (others => 'X'); -- readdata
-			avm_waitrequest : in  std_logic                     := 'X'              -- waitrequest
-		);
-	end component riscv_top;
-
 	component riscv_system_hex0 is
 		port (
 			clk        : in  std_logic                     := 'X';             -- clk
@@ -197,6 +171,32 @@ architecture rtl of riscv_system is
 			address       : in  std_logic                     := 'X'              -- address
 		);
 	end component riscv_system_mutex_0;
+
+	component riscv_top is
+		generic (
+			BaseAddress : natural := 0;
+			HartId      : natural := 0;
+			MemBytes    : natural := 8192
+		);
+		port (
+			clk             : in  std_logic                     := 'X';             -- clk
+			reset           : in  std_logic                     := 'X';             -- reset
+			avs_address     : in  std_logic_vector(11 downto 0) := (others => 'X'); -- address
+			avs_read        : in  std_logic                     := 'X';             -- read
+			avs_write       : in  std_logic                     := 'X';             -- write
+			avs_writedata   : in  std_logic_vector(31 downto 0) := (others => 'X'); -- writedata
+			avs_byteenable  : in  std_logic_vector(3 downto 0)  := (others => 'X'); -- byteenable
+			avs_readdata    : out std_logic_vector(31 downto 0);                    -- readdata
+			avs_waitrequest : out std_logic;                                        -- waitrequest
+			avm_address     : out std_logic_vector(31 downto 0);                    -- address
+			avm_read        : out std_logic;                                        -- read
+			avm_write       : out std_logic;                                        -- write
+			avm_writedata   : out std_logic_vector(31 downto 0);                    -- writedata
+			avm_byteenable  : out std_logic_vector(3 downto 0);                     -- byteenable
+			avm_readdata    : in  std_logic_vector(31 downto 0) := (others => 'X'); -- readdata
+			avm_waitrequest : in  std_logic                     := 'X'              -- waitrequest
+		);
+	end component riscv_top;
 
 	component sdram_controller is
 		port (
@@ -353,7 +353,7 @@ architecture rtl of riscv_system is
 		port (
 			altpll_0_c0_clk                                                : in  std_logic                     := 'X';             -- clk
 			clk_50_clk_clk                                                 : in  std_logic                     := 'X';             -- clk
-			riscv_0_reset_reset_bridge_in_reset_reset                      : in  std_logic                     := 'X';             -- reset
+			altpll_0_inclk_interface_reset_reset_bridge_in_reset_reset     : in  std_logic                     := 'X';             -- reset
 			video_pixel_buffer_dma_0_reset_reset_bridge_in_reset_reset     : in  std_logic                     := 'X';             -- reset
 			jtag_controller_dtekv_0_read_master_address                    : in  std_logic_vector(31 downto 0) := (others => 'X'); -- address
 			jtag_controller_dtekv_0_read_master_waitrequest                : out std_logic;                                        -- waitrequest
@@ -371,6 +371,27 @@ architecture rtl of riscv_system is
 			riscv_0_data_readdata                                          : out std_logic_vector(31 downto 0);                    -- readdata
 			riscv_0_data_write                                             : in  std_logic                     := 'X';             -- write
 			riscv_0_data_writedata                                         : in  std_logic_vector(31 downto 0) := (others => 'X'); -- writedata
+			riscv_1_data_address                                           : in  std_logic_vector(31 downto 0) := (others => 'X'); -- address
+			riscv_1_data_waitrequest                                       : out std_logic;                                        -- waitrequest
+			riscv_1_data_byteenable                                        : in  std_logic_vector(3 downto 0)  := (others => 'X'); -- byteenable
+			riscv_1_data_read                                              : in  std_logic                     := 'X';             -- read
+			riscv_1_data_readdata                                          : out std_logic_vector(31 downto 0);                    -- readdata
+			riscv_1_data_write                                             : in  std_logic                     := 'X';             -- write
+			riscv_1_data_writedata                                         : in  std_logic_vector(31 downto 0) := (others => 'X'); -- writedata
+			riscv_2_data_address                                           : in  std_logic_vector(31 downto 0) := (others => 'X'); -- address
+			riscv_2_data_waitrequest                                       : out std_logic;                                        -- waitrequest
+			riscv_2_data_byteenable                                        : in  std_logic_vector(3 downto 0)  := (others => 'X'); -- byteenable
+			riscv_2_data_read                                              : in  std_logic                     := 'X';             -- read
+			riscv_2_data_readdata                                          : out std_logic_vector(31 downto 0);                    -- readdata
+			riscv_2_data_write                                             : in  std_logic                     := 'X';             -- write
+			riscv_2_data_writedata                                         : in  std_logic_vector(31 downto 0) := (others => 'X'); -- writedata
+			riscv_3_data_address                                           : in  std_logic_vector(31 downto 0) := (others => 'X'); -- address
+			riscv_3_data_waitrequest                                       : out std_logic;                                        -- waitrequest
+			riscv_3_data_byteenable                                        : in  std_logic_vector(3 downto 0)  := (others => 'X'); -- byteenable
+			riscv_3_data_read                                              : in  std_logic                     := 'X';             -- read
+			riscv_3_data_readdata                                          : out std_logic_vector(31 downto 0);                    -- readdata
+			riscv_3_data_write                                             : in  std_logic                     := 'X';             -- write
+			riscv_3_data_writedata                                         : in  std_logic_vector(31 downto 0) := (others => 'X'); -- writedata
 			video_pixel_buffer_dma_0_avalon_pixel_dma_master_address       : in  std_logic_vector(31 downto 0) := (others => 'X'); -- address
 			video_pixel_buffer_dma_0_avalon_pixel_dma_master_waitrequest   : out std_logic;                                        -- waitrequest
 			video_pixel_buffer_dma_0_avalon_pixel_dma_master_read          : in  std_logic                     := 'X';             -- read
@@ -442,6 +463,27 @@ architecture rtl of riscv_system is
 			riscv_0_control_writedata                                      : out std_logic_vector(31 downto 0);                    -- writedata
 			riscv_0_control_byteenable                                     : out std_logic_vector(3 downto 0);                     -- byteenable
 			riscv_0_control_waitrequest                                    : in  std_logic                     := 'X';             -- waitrequest
+			riscv_1_control_address                                        : out std_logic_vector(11 downto 0);                    -- address
+			riscv_1_control_write                                          : out std_logic;                                        -- write
+			riscv_1_control_read                                           : out std_logic;                                        -- read
+			riscv_1_control_readdata                                       : in  std_logic_vector(31 downto 0) := (others => 'X'); -- readdata
+			riscv_1_control_writedata                                      : out std_logic_vector(31 downto 0);                    -- writedata
+			riscv_1_control_byteenable                                     : out std_logic_vector(3 downto 0);                     -- byteenable
+			riscv_1_control_waitrequest                                    : in  std_logic                     := 'X';             -- waitrequest
+			riscv_2_control_address                                        : out std_logic_vector(11 downto 0);                    -- address
+			riscv_2_control_write                                          : out std_logic;                                        -- write
+			riscv_2_control_read                                           : out std_logic;                                        -- read
+			riscv_2_control_readdata                                       : in  std_logic_vector(31 downto 0) := (others => 'X'); -- readdata
+			riscv_2_control_writedata                                      : out std_logic_vector(31 downto 0);                    -- writedata
+			riscv_2_control_byteenable                                     : out std_logic_vector(3 downto 0);                     -- byteenable
+			riscv_2_control_waitrequest                                    : in  std_logic                     := 'X';             -- waitrequest
+			riscv_3_control_address                                        : out std_logic_vector(11 downto 0);                    -- address
+			riscv_3_control_write                                          : out std_logic;                                        -- write
+			riscv_3_control_read                                           : out std_logic;                                        -- read
+			riscv_3_control_readdata                                       : in  std_logic_vector(31 downto 0) := (others => 'X'); -- readdata
+			riscv_3_control_writedata                                      : out std_logic_vector(31 downto 0);                    -- writedata
+			riscv_3_control_byteenable                                     : out std_logic_vector(3 downto 0);                     -- byteenable
+			riscv_3_control_waitrequest                                    : in  std_logic                     := 'X';             -- waitrequest
 			sdram_memory_s1_address                                        : out std_logic_vector(24 downto 0);                    -- address
 			sdram_memory_s1_write                                          : out std_logic;                                        -- write
 			sdram_memory_s1_read                                           : out std_logic;                                        -- read
@@ -589,6 +631,12 @@ architecture rtl of riscv_system is
 	signal video_rgb_resampler_0_avalon_rgb_source_endofpacket                        : std_logic;                     -- video_rgb_resampler_0:stream_out_endofpacket -> video_scaler_0:stream_in_endofpacket
 	signal altpll_0_c0_clk                                                            : std_logic;                     -- altpll_0:c0 -> [avalon_st_adapter:in_clk_0_clk, mm_interconnect_0:altpll_0_c0_clk, rst_controller_001:clk, sdram_memory:clk, video_dual_clock_buffer_0:clk_stream_in, video_pixel_buffer_dma_0:clk, video_rgb_resampler_0:clk, video_scaler_0:clk]
 	signal altpll_0_c2_clk                                                            : std_logic;                     -- altpll_0:c2 -> [rst_controller_002:clk, video_dual_clock_buffer_0:clk_stream_out, video_vga_controller_0:clk]
+	signal video_pixel_buffer_dma_0_avalon_pixel_dma_master_waitrequest               : std_logic;                     -- mm_interconnect_0:video_pixel_buffer_dma_0_avalon_pixel_dma_master_waitrequest -> video_pixel_buffer_dma_0:master_waitrequest
+	signal video_pixel_buffer_dma_0_avalon_pixel_dma_master_readdata                  : std_logic_vector(7 downto 0);  -- mm_interconnect_0:video_pixel_buffer_dma_0_avalon_pixel_dma_master_readdata -> video_pixel_buffer_dma_0:master_readdata
+	signal video_pixel_buffer_dma_0_avalon_pixel_dma_master_address                   : std_logic_vector(31 downto 0); -- video_pixel_buffer_dma_0:master_address -> mm_interconnect_0:video_pixel_buffer_dma_0_avalon_pixel_dma_master_address
+	signal video_pixel_buffer_dma_0_avalon_pixel_dma_master_read                      : std_logic;                     -- video_pixel_buffer_dma_0:master_read -> mm_interconnect_0:video_pixel_buffer_dma_0_avalon_pixel_dma_master_read
+	signal video_pixel_buffer_dma_0_avalon_pixel_dma_master_readdatavalid             : std_logic;                     -- mm_interconnect_0:video_pixel_buffer_dma_0_avalon_pixel_dma_master_readdatavalid -> video_pixel_buffer_dma_0:master_readdatavalid
+	signal video_pixel_buffer_dma_0_avalon_pixel_dma_master_lock                      : std_logic;                     -- video_pixel_buffer_dma_0:master_arbiterlock -> mm_interconnect_0:video_pixel_buffer_dma_0_avalon_pixel_dma_master_lock
 	signal riscv_0_data_readdata                                                      : std_logic_vector(31 downto 0); -- mm_interconnect_0:riscv_0_data_readdata -> riscv_0:avm_readdata
 	signal riscv_0_data_waitrequest                                                   : std_logic;                     -- mm_interconnect_0:riscv_0_data_waitrequest -> riscv_0:avm_waitrequest
 	signal riscv_0_data_address                                                       : std_logic_vector(31 downto 0); -- riscv_0:avm_address -> mm_interconnect_0:riscv_0_data_address
@@ -596,12 +644,27 @@ architecture rtl of riscv_system is
 	signal riscv_0_data_byteenable                                                    : std_logic_vector(3 downto 0);  -- riscv_0:avm_byteenable -> mm_interconnect_0:riscv_0_data_byteenable
 	signal riscv_0_data_write                                                         : std_logic;                     -- riscv_0:avm_write -> mm_interconnect_0:riscv_0_data_write
 	signal riscv_0_data_writedata                                                     : std_logic_vector(31 downto 0); -- riscv_0:avm_writedata -> mm_interconnect_0:riscv_0_data_writedata
-	signal video_pixel_buffer_dma_0_avalon_pixel_dma_master_waitrequest               : std_logic;                     -- mm_interconnect_0:video_pixel_buffer_dma_0_avalon_pixel_dma_master_waitrequest -> video_pixel_buffer_dma_0:master_waitrequest
-	signal video_pixel_buffer_dma_0_avalon_pixel_dma_master_readdata                  : std_logic_vector(7 downto 0);  -- mm_interconnect_0:video_pixel_buffer_dma_0_avalon_pixel_dma_master_readdata -> video_pixel_buffer_dma_0:master_readdata
-	signal video_pixel_buffer_dma_0_avalon_pixel_dma_master_address                   : std_logic_vector(31 downto 0); -- video_pixel_buffer_dma_0:master_address -> mm_interconnect_0:video_pixel_buffer_dma_0_avalon_pixel_dma_master_address
-	signal video_pixel_buffer_dma_0_avalon_pixel_dma_master_read                      : std_logic;                     -- video_pixel_buffer_dma_0:master_read -> mm_interconnect_0:video_pixel_buffer_dma_0_avalon_pixel_dma_master_read
-	signal video_pixel_buffer_dma_0_avalon_pixel_dma_master_readdatavalid             : std_logic;                     -- mm_interconnect_0:video_pixel_buffer_dma_0_avalon_pixel_dma_master_readdatavalid -> video_pixel_buffer_dma_0:master_readdatavalid
-	signal video_pixel_buffer_dma_0_avalon_pixel_dma_master_lock                      : std_logic;                     -- video_pixel_buffer_dma_0:master_arbiterlock -> mm_interconnect_0:video_pixel_buffer_dma_0_avalon_pixel_dma_master_lock
+	signal riscv_1_data_readdata                                                      : std_logic_vector(31 downto 0); -- mm_interconnect_0:riscv_1_data_readdata -> riscv_1:avm_readdata
+	signal riscv_1_data_waitrequest                                                   : std_logic;                     -- mm_interconnect_0:riscv_1_data_waitrequest -> riscv_1:avm_waitrequest
+	signal riscv_1_data_address                                                       : std_logic_vector(31 downto 0); -- riscv_1:avm_address -> mm_interconnect_0:riscv_1_data_address
+	signal riscv_1_data_read                                                          : std_logic;                     -- riscv_1:avm_read -> mm_interconnect_0:riscv_1_data_read
+	signal riscv_1_data_byteenable                                                    : std_logic_vector(3 downto 0);  -- riscv_1:avm_byteenable -> mm_interconnect_0:riscv_1_data_byteenable
+	signal riscv_1_data_write                                                         : std_logic;                     -- riscv_1:avm_write -> mm_interconnect_0:riscv_1_data_write
+	signal riscv_1_data_writedata                                                     : std_logic_vector(31 downto 0); -- riscv_1:avm_writedata -> mm_interconnect_0:riscv_1_data_writedata
+	signal riscv_2_data_readdata                                                      : std_logic_vector(31 downto 0); -- mm_interconnect_0:riscv_2_data_readdata -> riscv_2:avm_readdata
+	signal riscv_2_data_waitrequest                                                   : std_logic;                     -- mm_interconnect_0:riscv_2_data_waitrequest -> riscv_2:avm_waitrequest
+	signal riscv_2_data_address                                                       : std_logic_vector(31 downto 0); -- riscv_2:avm_address -> mm_interconnect_0:riscv_2_data_address
+	signal riscv_2_data_read                                                          : std_logic;                     -- riscv_2:avm_read -> mm_interconnect_0:riscv_2_data_read
+	signal riscv_2_data_byteenable                                                    : std_logic_vector(3 downto 0);  -- riscv_2:avm_byteenable -> mm_interconnect_0:riscv_2_data_byteenable
+	signal riscv_2_data_write                                                         : std_logic;                     -- riscv_2:avm_write -> mm_interconnect_0:riscv_2_data_write
+	signal riscv_2_data_writedata                                                     : std_logic_vector(31 downto 0); -- riscv_2:avm_writedata -> mm_interconnect_0:riscv_2_data_writedata
+	signal riscv_3_data_readdata                                                      : std_logic_vector(31 downto 0); -- mm_interconnect_0:riscv_3_data_readdata -> riscv_3:avm_readdata
+	signal riscv_3_data_waitrequest                                                   : std_logic;                     -- mm_interconnect_0:riscv_3_data_waitrequest -> riscv_3:avm_waitrequest
+	signal riscv_3_data_address                                                       : std_logic_vector(31 downto 0); -- riscv_3:avm_address -> mm_interconnect_0:riscv_3_data_address
+	signal riscv_3_data_read                                                          : std_logic;                     -- riscv_3:avm_read -> mm_interconnect_0:riscv_3_data_read
+	signal riscv_3_data_byteenable                                                    : std_logic_vector(3 downto 0);  -- riscv_3:avm_byteenable -> mm_interconnect_0:riscv_3_data_byteenable
+	signal riscv_3_data_write                                                         : std_logic;                     -- riscv_3:avm_write -> mm_interconnect_0:riscv_3_data_write
+	signal riscv_3_data_writedata                                                     : std_logic_vector(31 downto 0); -- riscv_3:avm_writedata -> mm_interconnect_0:riscv_3_data_writedata
 	signal jtag_controller_dtekv_0_read_master_readdata                               : std_logic_vector(31 downto 0); -- mm_interconnect_0:jtag_controller_dtekv_0_read_master_readdata -> jtag_controller_dtekv_0:avm_read_master_readdata
 	signal jtag_controller_dtekv_0_read_master_waitrequest                            : std_logic;                     -- mm_interconnect_0:jtag_controller_dtekv_0_read_master_waitrequest -> jtag_controller_dtekv_0:avm_read_master_waitrequest
 	signal jtag_controller_dtekv_0_read_master_read                                   : std_logic;                     -- jtag_controller_dtekv_0:avm_read_master_read -> mm_interconnect_0:jtag_controller_dtekv_0_read_master_read
@@ -611,12 +674,15 @@ architecture rtl of riscv_system is
 	signal jtag_controller_dtekv_0_write_master_byteenable                            : std_logic_vector(3 downto 0);  -- jtag_controller_dtekv_0:write_master_byteenable -> mm_interconnect_0:jtag_controller_dtekv_0_write_master_byteenable
 	signal jtag_controller_dtekv_0_write_master_write                                 : std_logic;                     -- jtag_controller_dtekv_0:avm_write_master_write -> mm_interconnect_0:jtag_controller_dtekv_0_write_master_write
 	signal jtag_controller_dtekv_0_write_master_writedata                             : std_logic_vector(31 downto 0); -- jtag_controller_dtekv_0:avm_write_master_data -> mm_interconnect_0:jtag_controller_dtekv_0_write_master_writedata
-	signal mm_interconnect_0_video_pixel_buffer_dma_0_avalon_control_slave_readdata   : std_logic_vector(31 downto 0); -- video_pixel_buffer_dma_0:slave_readdata -> mm_interconnect_0:video_pixel_buffer_dma_0_avalon_control_slave_readdata
-	signal mm_interconnect_0_video_pixel_buffer_dma_0_avalon_control_slave_address    : std_logic_vector(1 downto 0);  -- mm_interconnect_0:video_pixel_buffer_dma_0_avalon_control_slave_address -> video_pixel_buffer_dma_0:slave_address
-	signal mm_interconnect_0_video_pixel_buffer_dma_0_avalon_control_slave_read       : std_logic;                     -- mm_interconnect_0:video_pixel_buffer_dma_0_avalon_control_slave_read -> video_pixel_buffer_dma_0:slave_read
-	signal mm_interconnect_0_video_pixel_buffer_dma_0_avalon_control_slave_byteenable : std_logic_vector(3 downto 0);  -- mm_interconnect_0:video_pixel_buffer_dma_0_avalon_control_slave_byteenable -> video_pixel_buffer_dma_0:slave_byteenable
-	signal mm_interconnect_0_video_pixel_buffer_dma_0_avalon_control_slave_write      : std_logic;                     -- mm_interconnect_0:video_pixel_buffer_dma_0_avalon_control_slave_write -> video_pixel_buffer_dma_0:slave_write
-	signal mm_interconnect_0_video_pixel_buffer_dma_0_avalon_control_slave_writedata  : std_logic_vector(31 downto 0); -- mm_interconnect_0:video_pixel_buffer_dma_0_avalon_control_slave_writedata -> video_pixel_buffer_dma_0:slave_writedata
+	signal mm_interconnect_0_sdram_memory_s1_chipselect                               : std_logic;                     -- mm_interconnect_0:sdram_memory_s1_chipselect -> sdram_memory:az_cs
+	signal mm_interconnect_0_sdram_memory_s1_readdata                                 : std_logic_vector(15 downto 0); -- sdram_memory:za_data -> mm_interconnect_0:sdram_memory_s1_readdata
+	signal mm_interconnect_0_sdram_memory_s1_waitrequest                              : std_logic;                     -- sdram_memory:za_waitrequest -> mm_interconnect_0:sdram_memory_s1_waitrequest
+	signal mm_interconnect_0_sdram_memory_s1_address                                  : std_logic_vector(24 downto 0); -- mm_interconnect_0:sdram_memory_s1_address -> sdram_memory:az_addr
+	signal mm_interconnect_0_sdram_memory_s1_read                                     : std_logic;                     -- mm_interconnect_0:sdram_memory_s1_read -> mm_interconnect_0_sdram_memory_s1_read:in
+	signal mm_interconnect_0_sdram_memory_s1_byteenable                               : std_logic_vector(1 downto 0);  -- mm_interconnect_0:sdram_memory_s1_byteenable -> mm_interconnect_0_sdram_memory_s1_byteenable:in
+	signal mm_interconnect_0_sdram_memory_s1_readdatavalid                            : std_logic;                     -- sdram_memory:za_valid -> mm_interconnect_0:sdram_memory_s1_readdatavalid
+	signal mm_interconnect_0_sdram_memory_s1_write                                    : std_logic;                     -- mm_interconnect_0:sdram_memory_s1_write -> mm_interconnect_0_sdram_memory_s1_write:in
+	signal mm_interconnect_0_sdram_memory_s1_writedata                                : std_logic_vector(15 downto 0); -- mm_interconnect_0:sdram_memory_s1_writedata -> sdram_memory:az_data
 	signal mm_interconnect_0_jtag_uart_0_avalon_jtag_slave_chipselect                 : std_logic;                     -- mm_interconnect_0:jtag_uart_0_avalon_jtag_slave_chipselect -> jtag_uart_0:av_chipselect
 	signal mm_interconnect_0_jtag_uart_0_avalon_jtag_slave_readdata                   : std_logic_vector(31 downto 0); -- jtag_uart_0:av_readdata -> mm_interconnect_0:jtag_uart_0_avalon_jtag_slave_readdata
 	signal mm_interconnect_0_jtag_uart_0_avalon_jtag_slave_waitrequest                : std_logic;                     -- jtag_uart_0:av_waitrequest -> mm_interconnect_0:jtag_uart_0_avalon_jtag_slave_waitrequest
@@ -624,11 +690,55 @@ architecture rtl of riscv_system is
 	signal mm_interconnect_0_jtag_uart_0_avalon_jtag_slave_read                       : std_logic;                     -- mm_interconnect_0:jtag_uart_0_avalon_jtag_slave_read -> mm_interconnect_0_jtag_uart_0_avalon_jtag_slave_read:in
 	signal mm_interconnect_0_jtag_uart_0_avalon_jtag_slave_write                      : std_logic;                     -- mm_interconnect_0:jtag_uart_0_avalon_jtag_slave_write -> mm_interconnect_0_jtag_uart_0_avalon_jtag_slave_write:in
 	signal mm_interconnect_0_jtag_uart_0_avalon_jtag_slave_writedata                  : std_logic_vector(31 downto 0); -- mm_interconnect_0:jtag_uart_0_avalon_jtag_slave_writedata -> jtag_uart_0:av_writedata
+	signal mm_interconnect_0_riscv_0_control_readdata                                 : std_logic_vector(31 downto 0); -- riscv_0:avs_readdata -> mm_interconnect_0:riscv_0_control_readdata
+	signal mm_interconnect_0_riscv_0_control_waitrequest                              : std_logic;                     -- riscv_0:avs_waitrequest -> mm_interconnect_0:riscv_0_control_waitrequest
+	signal mm_interconnect_0_riscv_0_control_address                                  : std_logic_vector(11 downto 0); -- mm_interconnect_0:riscv_0_control_address -> riscv_0:avs_address
+	signal mm_interconnect_0_riscv_0_control_read                                     : std_logic;                     -- mm_interconnect_0:riscv_0_control_read -> riscv_0:avs_read
+	signal mm_interconnect_0_riscv_0_control_byteenable                               : std_logic_vector(3 downto 0);  -- mm_interconnect_0:riscv_0_control_byteenable -> riscv_0:avs_byteenable
+	signal mm_interconnect_0_riscv_0_control_write                                    : std_logic;                     -- mm_interconnect_0:riscv_0_control_write -> riscv_0:avs_write
+	signal mm_interconnect_0_riscv_0_control_writedata                                : std_logic_vector(31 downto 0); -- mm_interconnect_0:riscv_0_control_writedata -> riscv_0:avs_writedata
+	signal mm_interconnect_0_riscv_1_control_readdata                                 : std_logic_vector(31 downto 0); -- riscv_1:avs_readdata -> mm_interconnect_0:riscv_1_control_readdata
+	signal mm_interconnect_0_riscv_1_control_waitrequest                              : std_logic;                     -- riscv_1:avs_waitrequest -> mm_interconnect_0:riscv_1_control_waitrequest
+	signal mm_interconnect_0_riscv_1_control_address                                  : std_logic_vector(11 downto 0); -- mm_interconnect_0:riscv_1_control_address -> riscv_1:avs_address
+	signal mm_interconnect_0_riscv_1_control_read                                     : std_logic;                     -- mm_interconnect_0:riscv_1_control_read -> riscv_1:avs_read
+	signal mm_interconnect_0_riscv_1_control_byteenable                               : std_logic_vector(3 downto 0);  -- mm_interconnect_0:riscv_1_control_byteenable -> riscv_1:avs_byteenable
+	signal mm_interconnect_0_riscv_1_control_write                                    : std_logic;                     -- mm_interconnect_0:riscv_1_control_write -> riscv_1:avs_write
+	signal mm_interconnect_0_riscv_1_control_writedata                                : std_logic_vector(31 downto 0); -- mm_interconnect_0:riscv_1_control_writedata -> riscv_1:avs_writedata
+	signal mm_interconnect_0_riscv_2_control_readdata                                 : std_logic_vector(31 downto 0); -- riscv_2:avs_readdata -> mm_interconnect_0:riscv_2_control_readdata
+	signal mm_interconnect_0_riscv_2_control_waitrequest                              : std_logic;                     -- riscv_2:avs_waitrequest -> mm_interconnect_0:riscv_2_control_waitrequest
+	signal mm_interconnect_0_riscv_2_control_address                                  : std_logic_vector(11 downto 0); -- mm_interconnect_0:riscv_2_control_address -> riscv_2:avs_address
+	signal mm_interconnect_0_riscv_2_control_read                                     : std_logic;                     -- mm_interconnect_0:riscv_2_control_read -> riscv_2:avs_read
+	signal mm_interconnect_0_riscv_2_control_byteenable                               : std_logic_vector(3 downto 0);  -- mm_interconnect_0:riscv_2_control_byteenable -> riscv_2:avs_byteenable
+	signal mm_interconnect_0_riscv_2_control_write                                    : std_logic;                     -- mm_interconnect_0:riscv_2_control_write -> riscv_2:avs_write
+	signal mm_interconnect_0_riscv_2_control_writedata                                : std_logic_vector(31 downto 0); -- mm_interconnect_0:riscv_2_control_writedata -> riscv_2:avs_writedata
+	signal mm_interconnect_0_riscv_3_control_readdata                                 : std_logic_vector(31 downto 0); -- riscv_3:avs_readdata -> mm_interconnect_0:riscv_3_control_readdata
+	signal mm_interconnect_0_riscv_3_control_waitrequest                              : std_logic;                     -- riscv_3:avs_waitrequest -> mm_interconnect_0:riscv_3_control_waitrequest
+	signal mm_interconnect_0_riscv_3_control_address                                  : std_logic_vector(11 downto 0); -- mm_interconnect_0:riscv_3_control_address -> riscv_3:avs_address
+	signal mm_interconnect_0_riscv_3_control_read                                     : std_logic;                     -- mm_interconnect_0:riscv_3_control_read -> riscv_3:avs_read
+	signal mm_interconnect_0_riscv_3_control_byteenable                               : std_logic_vector(3 downto 0);  -- mm_interconnect_0:riscv_3_control_byteenable -> riscv_3:avs_byteenable
+	signal mm_interconnect_0_riscv_3_control_write                                    : std_logic;                     -- mm_interconnect_0:riscv_3_control_write -> riscv_3:avs_write
+	signal mm_interconnect_0_riscv_3_control_writedata                                : std_logic_vector(31 downto 0); -- mm_interconnect_0:riscv_3_control_writedata -> riscv_3:avs_writedata
+	signal mm_interconnect_0_video_pixel_buffer_dma_0_avalon_control_slave_readdata   : std_logic_vector(31 downto 0); -- video_pixel_buffer_dma_0:slave_readdata -> mm_interconnect_0:video_pixel_buffer_dma_0_avalon_control_slave_readdata
+	signal mm_interconnect_0_video_pixel_buffer_dma_0_avalon_control_slave_address    : std_logic_vector(1 downto 0);  -- mm_interconnect_0:video_pixel_buffer_dma_0_avalon_control_slave_address -> video_pixel_buffer_dma_0:slave_address
+	signal mm_interconnect_0_video_pixel_buffer_dma_0_avalon_control_slave_read       : std_logic;                     -- mm_interconnect_0:video_pixel_buffer_dma_0_avalon_control_slave_read -> video_pixel_buffer_dma_0:slave_read
+	signal mm_interconnect_0_video_pixel_buffer_dma_0_avalon_control_slave_byteenable : std_logic_vector(3 downto 0);  -- mm_interconnect_0:video_pixel_buffer_dma_0_avalon_control_slave_byteenable -> video_pixel_buffer_dma_0:slave_byteenable
+	signal mm_interconnect_0_video_pixel_buffer_dma_0_avalon_control_slave_write      : std_logic;                     -- mm_interconnect_0:video_pixel_buffer_dma_0_avalon_control_slave_write -> video_pixel_buffer_dma_0:slave_write
+	signal mm_interconnect_0_video_pixel_buffer_dma_0_avalon_control_slave_writedata  : std_logic_vector(31 downto 0); -- mm_interconnect_0:video_pixel_buffer_dma_0_avalon_control_slave_writedata -> video_pixel_buffer_dma_0:slave_writedata
 	signal mm_interconnect_0_altpll_0_pll_slave_readdata                              : std_logic_vector(31 downto 0); -- altpll_0:readdata -> mm_interconnect_0:altpll_0_pll_slave_readdata
 	signal mm_interconnect_0_altpll_0_pll_slave_address                               : std_logic_vector(1 downto 0);  -- mm_interconnect_0:altpll_0_pll_slave_address -> altpll_0:address
 	signal mm_interconnect_0_altpll_0_pll_slave_read                                  : std_logic;                     -- mm_interconnect_0:altpll_0_pll_slave_read -> altpll_0:read
 	signal mm_interconnect_0_altpll_0_pll_slave_write                                 : std_logic;                     -- mm_interconnect_0:altpll_0_pll_slave_write -> altpll_0:write
 	signal mm_interconnect_0_altpll_0_pll_slave_writedata                             : std_logic_vector(31 downto 0); -- mm_interconnect_0:altpll_0_pll_slave_writedata -> altpll_0:writedata
+	signal mm_interconnect_0_button_s1_chipselect                                     : std_logic;                     -- mm_interconnect_0:button_s1_chipselect -> button:chipselect
+	signal mm_interconnect_0_button_s1_readdata                                       : std_logic_vector(31 downto 0); -- button:readdata -> mm_interconnect_0:button_s1_readdata
+	signal mm_interconnect_0_button_s1_address                                        : std_logic_vector(1 downto 0);  -- mm_interconnect_0:button_s1_address -> button:address
+	signal mm_interconnect_0_button_s1_write                                          : std_logic;                     -- mm_interconnect_0:button_s1_write -> mm_interconnect_0_button_s1_write:in
+	signal mm_interconnect_0_button_s1_writedata                                      : std_logic_vector(31 downto 0); -- mm_interconnect_0:button_s1_writedata -> button:writedata
+	signal mm_interconnect_0_leds_s1_chipselect                                       : std_logic;                     -- mm_interconnect_0:leds_s1_chipselect -> leds:chipselect
+	signal mm_interconnect_0_leds_s1_readdata                                         : std_logic_vector(31 downto 0); -- leds:readdata -> mm_interconnect_0:leds_s1_readdata
+	signal mm_interconnect_0_leds_s1_address                                          : std_logic_vector(1 downto 0);  -- mm_interconnect_0:leds_s1_address -> leds:address
+	signal mm_interconnect_0_leds_s1_write                                            : std_logic;                     -- mm_interconnect_0:leds_s1_write -> mm_interconnect_0_leds_s1_write:in
+	signal mm_interconnect_0_leds_s1_writedata                                        : std_logic_vector(31 downto 0); -- mm_interconnect_0:leds_s1_writedata -> leds:writedata
 	signal mm_interconnect_0_switches_s1_chipselect                                   : std_logic;                     -- mm_interconnect_0:switches_s1_chipselect -> switches:chipselect
 	signal mm_interconnect_0_switches_s1_readdata                                     : std_logic_vector(31 downto 0); -- switches:readdata -> mm_interconnect_0:switches_s1_readdata
 	signal mm_interconnect_0_switches_s1_address                                      : std_logic_vector(1 downto 0);  -- mm_interconnect_0:switches_s1_address -> switches:address
@@ -654,53 +764,27 @@ architecture rtl of riscv_system is
 	signal mm_interconnect_0_hex3_s1_address                                          : std_logic_vector(1 downto 0);  -- mm_interconnect_0:hex3_s1_address -> hex3:address
 	signal mm_interconnect_0_hex3_s1_write                                            : std_logic;                     -- mm_interconnect_0:hex3_s1_write -> mm_interconnect_0_hex3_s1_write:in
 	signal mm_interconnect_0_hex3_s1_writedata                                        : std_logic_vector(31 downto 0); -- mm_interconnect_0:hex3_s1_writedata -> hex3:writedata
-	signal mm_interconnect_0_hex4_s1_chipselect                                       : std_logic;                     -- mm_interconnect_0:hex4_s1_chipselect -> hex4:chipselect
-	signal mm_interconnect_0_hex4_s1_readdata                                         : std_logic_vector(31 downto 0); -- hex4:readdata -> mm_interconnect_0:hex4_s1_readdata
-	signal mm_interconnect_0_hex4_s1_address                                          : std_logic_vector(1 downto 0);  -- mm_interconnect_0:hex4_s1_address -> hex4:address
-	signal mm_interconnect_0_hex4_s1_write                                            : std_logic;                     -- mm_interconnect_0:hex4_s1_write -> mm_interconnect_0_hex4_s1_write:in
-	signal mm_interconnect_0_hex4_s1_writedata                                        : std_logic_vector(31 downto 0); -- mm_interconnect_0:hex4_s1_writedata -> hex4:writedata
 	signal mm_interconnect_0_hex5_s1_chipselect                                       : std_logic;                     -- mm_interconnect_0:hex5_s1_chipselect -> hex5:chipselect
 	signal mm_interconnect_0_hex5_s1_readdata                                         : std_logic_vector(31 downto 0); -- hex5:readdata -> mm_interconnect_0:hex5_s1_readdata
 	signal mm_interconnect_0_hex5_s1_address                                          : std_logic_vector(1 downto 0);  -- mm_interconnect_0:hex5_s1_address -> hex5:address
 	signal mm_interconnect_0_hex5_s1_write                                            : std_logic;                     -- mm_interconnect_0:hex5_s1_write -> mm_interconnect_0_hex5_s1_write:in
 	signal mm_interconnect_0_hex5_s1_writedata                                        : std_logic_vector(31 downto 0); -- mm_interconnect_0:hex5_s1_writedata -> hex5:writedata
+	signal mm_interconnect_0_hex4_s1_chipselect                                       : std_logic;                     -- mm_interconnect_0:hex4_s1_chipselect -> hex4:chipselect
+	signal mm_interconnect_0_hex4_s1_readdata                                         : std_logic_vector(31 downto 0); -- hex4:readdata -> mm_interconnect_0:hex4_s1_readdata
+	signal mm_interconnect_0_hex4_s1_address                                          : std_logic_vector(1 downto 0);  -- mm_interconnect_0:hex4_s1_address -> hex4:address
+	signal mm_interconnect_0_hex4_s1_write                                            : std_logic;                     -- mm_interconnect_0:hex4_s1_write -> mm_interconnect_0_hex4_s1_write:in
+	signal mm_interconnect_0_hex4_s1_writedata                                        : std_logic_vector(31 downto 0); -- mm_interconnect_0:hex4_s1_writedata -> hex4:writedata
 	signal mm_interconnect_0_timer_0_s1_chipselect                                    : std_logic;                     -- mm_interconnect_0:timer_0_s1_chipselect -> timer_0:chipselect
 	signal mm_interconnect_0_timer_0_s1_readdata                                      : std_logic_vector(15 downto 0); -- timer_0:readdata -> mm_interconnect_0:timer_0_s1_readdata
 	signal mm_interconnect_0_timer_0_s1_address                                       : std_logic_vector(2 downto 0);  -- mm_interconnect_0:timer_0_s1_address -> timer_0:address
 	signal mm_interconnect_0_timer_0_s1_write                                         : std_logic;                     -- mm_interconnect_0:timer_0_s1_write -> mm_interconnect_0_timer_0_s1_write:in
 	signal mm_interconnect_0_timer_0_s1_writedata                                     : std_logic_vector(15 downto 0); -- mm_interconnect_0:timer_0_s1_writedata -> timer_0:writedata
-	signal mm_interconnect_0_leds_s1_chipselect                                       : std_logic;                     -- mm_interconnect_0:leds_s1_chipselect -> leds:chipselect
-	signal mm_interconnect_0_leds_s1_readdata                                         : std_logic_vector(31 downto 0); -- leds:readdata -> mm_interconnect_0:leds_s1_readdata
-	signal mm_interconnect_0_leds_s1_address                                          : std_logic_vector(1 downto 0);  -- mm_interconnect_0:leds_s1_address -> leds:address
-	signal mm_interconnect_0_leds_s1_write                                            : std_logic;                     -- mm_interconnect_0:leds_s1_write -> mm_interconnect_0_leds_s1_write:in
-	signal mm_interconnect_0_leds_s1_writedata                                        : std_logic_vector(31 downto 0); -- mm_interconnect_0:leds_s1_writedata -> leds:writedata
-	signal mm_interconnect_0_button_s1_chipselect                                     : std_logic;                     -- mm_interconnect_0:button_s1_chipselect -> button:chipselect
-	signal mm_interconnect_0_button_s1_readdata                                       : std_logic_vector(31 downto 0); -- button:readdata -> mm_interconnect_0:button_s1_readdata
-	signal mm_interconnect_0_button_s1_address                                        : std_logic_vector(1 downto 0);  -- mm_interconnect_0:button_s1_address -> button:address
-	signal mm_interconnect_0_button_s1_write                                          : std_logic;                     -- mm_interconnect_0:button_s1_write -> mm_interconnect_0_button_s1_write:in
-	signal mm_interconnect_0_button_s1_writedata                                      : std_logic_vector(31 downto 0); -- mm_interconnect_0:button_s1_writedata -> button:writedata
-	signal mm_interconnect_0_sdram_memory_s1_chipselect                               : std_logic;                     -- mm_interconnect_0:sdram_memory_s1_chipselect -> sdram_memory:az_cs
-	signal mm_interconnect_0_sdram_memory_s1_readdata                                 : std_logic_vector(15 downto 0); -- sdram_memory:za_data -> mm_interconnect_0:sdram_memory_s1_readdata
-	signal mm_interconnect_0_sdram_memory_s1_waitrequest                              : std_logic;                     -- sdram_memory:za_waitrequest -> mm_interconnect_0:sdram_memory_s1_waitrequest
-	signal mm_interconnect_0_sdram_memory_s1_address                                  : std_logic_vector(24 downto 0); -- mm_interconnect_0:sdram_memory_s1_address -> sdram_memory:az_addr
-	signal mm_interconnect_0_sdram_memory_s1_read                                     : std_logic;                     -- mm_interconnect_0:sdram_memory_s1_read -> mm_interconnect_0_sdram_memory_s1_read:in
-	signal mm_interconnect_0_sdram_memory_s1_byteenable                               : std_logic_vector(1 downto 0);  -- mm_interconnect_0:sdram_memory_s1_byteenable -> mm_interconnect_0_sdram_memory_s1_byteenable:in
-	signal mm_interconnect_0_sdram_memory_s1_readdatavalid                            : std_logic;                     -- sdram_memory:za_valid -> mm_interconnect_0:sdram_memory_s1_readdatavalid
-	signal mm_interconnect_0_sdram_memory_s1_write                                    : std_logic;                     -- mm_interconnect_0:sdram_memory_s1_write -> mm_interconnect_0_sdram_memory_s1_write:in
-	signal mm_interconnect_0_sdram_memory_s1_writedata                                : std_logic_vector(15 downto 0); -- mm_interconnect_0:sdram_memory_s1_writedata -> sdram_memory:az_data
 	signal mm_interconnect_0_mutex_0_s1_chipselect                                    : std_logic;                     -- mm_interconnect_0:mutex_0_s1_chipselect -> mutex_0:chipselect
 	signal mm_interconnect_0_mutex_0_s1_readdata                                      : std_logic_vector(31 downto 0); -- mutex_0:data_to_cpu -> mm_interconnect_0:mutex_0_s1_readdata
 	signal mm_interconnect_0_mutex_0_s1_address                                       : std_logic_vector(0 downto 0);  -- mm_interconnect_0:mutex_0_s1_address -> mutex_0:address
 	signal mm_interconnect_0_mutex_0_s1_read                                          : std_logic;                     -- mm_interconnect_0:mutex_0_s1_read -> mutex_0:read
 	signal mm_interconnect_0_mutex_0_s1_write                                         : std_logic;                     -- mm_interconnect_0:mutex_0_s1_write -> mutex_0:write
 	signal mm_interconnect_0_mutex_0_s1_writedata                                     : std_logic_vector(31 downto 0); -- mm_interconnect_0:mutex_0_s1_writedata -> mutex_0:data_from_cpu
-	signal mm_interconnect_0_riscv_0_control_readdata                                 : std_logic_vector(31 downto 0); -- riscv_0:avs_readdata -> mm_interconnect_0:riscv_0_control_readdata
-	signal mm_interconnect_0_riscv_0_control_waitrequest                              : std_logic;                     -- riscv_0:avs_waitrequest -> mm_interconnect_0:riscv_0_control_waitrequest
-	signal mm_interconnect_0_riscv_0_control_address                                  : std_logic_vector(11 downto 0); -- mm_interconnect_0:riscv_0_control_address -> riscv_0:avs_address
-	signal mm_interconnect_0_riscv_0_control_read                                     : std_logic;                     -- mm_interconnect_0:riscv_0_control_read -> riscv_0:avs_read
-	signal mm_interconnect_0_riscv_0_control_byteenable                               : std_logic_vector(3 downto 0);  -- mm_interconnect_0:riscv_0_control_byteenable -> riscv_0:avs_byteenable
-	signal mm_interconnect_0_riscv_0_control_write                                    : std_logic;                     -- mm_interconnect_0:riscv_0_control_write -> riscv_0:avs_write
-	signal mm_interconnect_0_riscv_0_control_writedata                                : std_logic_vector(31 downto 0); -- mm_interconnect_0:riscv_0_control_writedata -> riscv_0:avs_writedata
 	signal video_scaler_0_avalon_scaler_source_valid                                  : std_logic;                     -- video_scaler_0:stream_out_valid -> avalon_st_adapter:in_0_valid
 	signal video_scaler_0_avalon_scaler_source_data                                   : std_logic_vector(29 downto 0); -- video_scaler_0:stream_out_data -> avalon_st_adapter:in_0_data
 	signal video_scaler_0_avalon_scaler_source_ready                                  : std_logic;                     -- avalon_st_adapter:in_0_ready -> video_scaler_0:stream_out_ready
@@ -712,25 +796,25 @@ architecture rtl of riscv_system is
 	signal avalon_st_adapter_out_0_ready                                              : std_logic;                     -- video_dual_clock_buffer_0:stream_in_ready -> avalon_st_adapter:out_0_ready
 	signal avalon_st_adapter_out_0_startofpacket                                      : std_logic;                     -- avalon_st_adapter:out_0_startofpacket -> video_dual_clock_buffer_0:stream_in_startofpacket
 	signal avalon_st_adapter_out_0_endofpacket                                        : std_logic;                     -- avalon_st_adapter:out_0_endofpacket -> video_dual_clock_buffer_0:stream_in_endofpacket
-	signal rst_controller_reset_out_reset                                             : std_logic;                     -- rst_controller:reset_out -> [altpll_0:reset, jtag_controller_dtekv_0:reset, mm_interconnect_0:riscv_0_reset_reset_bridge_in_reset_reset, riscv_0:reset, rst_controller_reset_out_reset:in]
+	signal rst_controller_reset_out_reset                                             : std_logic;                     -- rst_controller:reset_out -> [altpll_0:reset, jtag_controller_dtekv_0:reset, mm_interconnect_0:altpll_0_inclk_interface_reset_reset_bridge_in_reset_reset, riscv_0:reset, riscv_1:reset, riscv_2:reset, riscv_3:reset, rst_controller_reset_out_reset:in]
 	signal rst_controller_001_reset_out_reset                                         : std_logic;                     -- rst_controller_001:reset_out -> [avalon_st_adapter:in_rst_0_reset, mm_interconnect_0:video_pixel_buffer_dma_0_reset_reset_bridge_in_reset_reset, rst_controller_001_reset_out_reset:in, video_dual_clock_buffer_0:reset_stream_in, video_pixel_buffer_dma_0:reset, video_rgb_resampler_0:reset, video_scaler_0:reset]
 	signal rst_controller_002_reset_out_reset                                         : std_logic;                     -- rst_controller_002:reset_out -> [video_dual_clock_buffer_0:reset_stream_out, video_vga_controller_0:reset]
 	signal reset_reset_n_ports_inv                                                    : std_logic;                     -- reset_reset_n:inv -> [rst_controller:reset_in0, rst_controller_001:reset_in0, rst_controller_002:reset_in0]
+	signal mm_interconnect_0_sdram_memory_s1_read_ports_inv                           : std_logic;                     -- mm_interconnect_0_sdram_memory_s1_read:inv -> sdram_memory:az_rd_n
+	signal mm_interconnect_0_sdram_memory_s1_byteenable_ports_inv                     : std_logic_vector(1 downto 0);  -- mm_interconnect_0_sdram_memory_s1_byteenable:inv -> sdram_memory:az_be_n
+	signal mm_interconnect_0_sdram_memory_s1_write_ports_inv                          : std_logic;                     -- mm_interconnect_0_sdram_memory_s1_write:inv -> sdram_memory:az_wr_n
 	signal mm_interconnect_0_jtag_uart_0_avalon_jtag_slave_read_ports_inv             : std_logic;                     -- mm_interconnect_0_jtag_uart_0_avalon_jtag_slave_read:inv -> jtag_uart_0:av_read_n
 	signal mm_interconnect_0_jtag_uart_0_avalon_jtag_slave_write_ports_inv            : std_logic;                     -- mm_interconnect_0_jtag_uart_0_avalon_jtag_slave_write:inv -> jtag_uart_0:av_write_n
+	signal mm_interconnect_0_button_s1_write_ports_inv                                : std_logic;                     -- mm_interconnect_0_button_s1_write:inv -> button:write_n
+	signal mm_interconnect_0_leds_s1_write_ports_inv                                  : std_logic;                     -- mm_interconnect_0_leds_s1_write:inv -> leds:write_n
 	signal mm_interconnect_0_switches_s1_write_ports_inv                              : std_logic;                     -- mm_interconnect_0_switches_s1_write:inv -> switches:write_n
 	signal mm_interconnect_0_hex0_s1_write_ports_inv                                  : std_logic;                     -- mm_interconnect_0_hex0_s1_write:inv -> hex0:write_n
 	signal mm_interconnect_0_hex1_s1_write_ports_inv                                  : std_logic;                     -- mm_interconnect_0_hex1_s1_write:inv -> hex1:write_n
 	signal mm_interconnect_0_hex2_s1_write_ports_inv                                  : std_logic;                     -- mm_interconnect_0_hex2_s1_write:inv -> hex2:write_n
 	signal mm_interconnect_0_hex3_s1_write_ports_inv                                  : std_logic;                     -- mm_interconnect_0_hex3_s1_write:inv -> hex3:write_n
-	signal mm_interconnect_0_hex4_s1_write_ports_inv                                  : std_logic;                     -- mm_interconnect_0_hex4_s1_write:inv -> hex4:write_n
 	signal mm_interconnect_0_hex5_s1_write_ports_inv                                  : std_logic;                     -- mm_interconnect_0_hex5_s1_write:inv -> hex5:write_n
+	signal mm_interconnect_0_hex4_s1_write_ports_inv                                  : std_logic;                     -- mm_interconnect_0_hex4_s1_write:inv -> hex4:write_n
 	signal mm_interconnect_0_timer_0_s1_write_ports_inv                               : std_logic;                     -- mm_interconnect_0_timer_0_s1_write:inv -> timer_0:write_n
-	signal mm_interconnect_0_leds_s1_write_ports_inv                                  : std_logic;                     -- mm_interconnect_0_leds_s1_write:inv -> leds:write_n
-	signal mm_interconnect_0_button_s1_write_ports_inv                                : std_logic;                     -- mm_interconnect_0_button_s1_write:inv -> button:write_n
-	signal mm_interconnect_0_sdram_memory_s1_read_ports_inv                           : std_logic;                     -- mm_interconnect_0_sdram_memory_s1_read:inv -> sdram_memory:az_rd_n
-	signal mm_interconnect_0_sdram_memory_s1_byteenable_ports_inv                     : std_logic_vector(1 downto 0);  -- mm_interconnect_0_sdram_memory_s1_byteenable:inv -> sdram_memory:az_be_n
-	signal mm_interconnect_0_sdram_memory_s1_write_ports_inv                          : std_logic;                     -- mm_interconnect_0_sdram_memory_s1_write:inv -> sdram_memory:az_wr_n
 	signal rst_controller_reset_out_reset_ports_inv                                   : std_logic;                     -- rst_controller_reset_out_reset:inv -> [button:reset_n, hex0:reset_n, hex1:reset_n, hex2:reset_n, hex3:reset_n, hex4:reset_n, hex5:reset_n, jtag_uart_0:rst_n, leds:reset_n, mutex_0:reset_n, switches:reset_n, timer_0:reset_n]
 	signal rst_controller_001_reset_out_reset_ports_inv                               : std_logic;                     -- rst_controller_001_reset_out_reset:inv -> sdram_memory:reset_n
 
@@ -774,31 +858,6 @@ begin
 			chipselect => mm_interconnect_0_button_s1_chipselect,      --                    .chipselect
 			readdata   => mm_interconnect_0_button_s1_readdata,        --                    .readdata
 			in_port    => button1_export                               -- external_connection.export
-		);
-
-	riscv_0 : component riscv_top
-		generic map (
-			BaseAddress => 0,
-			HartId      => 0,
-			MemBytes    => 8192
-		)
-		port map (
-			clk             => clk_clk,                                       --   clock.clk
-			reset           => rst_controller_reset_out_reset,                --   reset.reset
-			avs_address     => mm_interconnect_0_riscv_0_control_address,     -- control.address
-			avs_read        => mm_interconnect_0_riscv_0_control_read,        --        .read
-			avs_write       => mm_interconnect_0_riscv_0_control_write,       --        .write
-			avs_writedata   => mm_interconnect_0_riscv_0_control_writedata,   --        .writedata
-			avs_byteenable  => mm_interconnect_0_riscv_0_control_byteenable,  --        .byteenable
-			avs_readdata    => mm_interconnect_0_riscv_0_control_readdata,    --        .readdata
-			avs_waitrequest => mm_interconnect_0_riscv_0_control_waitrequest, --        .waitrequest
-			avm_address     => riscv_0_data_address,                          --    data.address
-			avm_read        => riscv_0_data_read,                             --        .read
-			avm_write       => riscv_0_data_write,                            --        .write
-			avm_writedata   => riscv_0_data_writedata,                        --        .writedata
-			avm_byteenable  => riscv_0_data_byteenable,                       --        .byteenable
-			avm_readdata    => riscv_0_data_readdata,                         --        .readdata
-			avm_waitrequest => riscv_0_data_waitrequest                       --        .waitrequest
 		);
 
 	hex0 : component riscv_system_hex0
@@ -941,6 +1000,106 @@ begin
 			write         => mm_interconnect_0_mutex_0_s1_write,       --      .write
 			data_to_cpu   => mm_interconnect_0_mutex_0_s1_readdata,    --      .readdata
 			address       => mm_interconnect_0_mutex_0_s1_address(0)   --      .address
+		);
+
+	riscv_0 : component riscv_top
+		generic map (
+			BaseAddress => 0,
+			HartId      => 0,
+			MemBytes    => 8192
+		)
+		port map (
+			clk             => clk_clk,                                       --   clock.clk
+			reset           => rst_controller_reset_out_reset,                --   reset.reset
+			avs_address     => mm_interconnect_0_riscv_0_control_address,     -- control.address
+			avs_read        => mm_interconnect_0_riscv_0_control_read,        --        .read
+			avs_write       => mm_interconnect_0_riscv_0_control_write,       --        .write
+			avs_writedata   => mm_interconnect_0_riscv_0_control_writedata,   --        .writedata
+			avs_byteenable  => mm_interconnect_0_riscv_0_control_byteenable,  --        .byteenable
+			avs_readdata    => mm_interconnect_0_riscv_0_control_readdata,    --        .readdata
+			avs_waitrequest => mm_interconnect_0_riscv_0_control_waitrequest, --        .waitrequest
+			avm_address     => riscv_0_data_address,                          --    data.address
+			avm_read        => riscv_0_data_read,                             --        .read
+			avm_write       => riscv_0_data_write,                            --        .write
+			avm_writedata   => riscv_0_data_writedata,                        --        .writedata
+			avm_byteenable  => riscv_0_data_byteenable,                       --        .byteenable
+			avm_readdata    => riscv_0_data_readdata,                         --        .readdata
+			avm_waitrequest => riscv_0_data_waitrequest                       --        .waitrequest
+		);
+
+	riscv_1 : component riscv_top
+		generic map (
+			BaseAddress => 0,
+			HartId      => 1,
+			MemBytes    => 8192
+		)
+		port map (
+			clk             => clk_clk,                                       --   clock.clk
+			reset           => rst_controller_reset_out_reset,                --   reset.reset
+			avs_address     => mm_interconnect_0_riscv_1_control_address,     -- control.address
+			avs_read        => mm_interconnect_0_riscv_1_control_read,        --        .read
+			avs_write       => mm_interconnect_0_riscv_1_control_write,       --        .write
+			avs_writedata   => mm_interconnect_0_riscv_1_control_writedata,   --        .writedata
+			avs_byteenable  => mm_interconnect_0_riscv_1_control_byteenable,  --        .byteenable
+			avs_readdata    => mm_interconnect_0_riscv_1_control_readdata,    --        .readdata
+			avs_waitrequest => mm_interconnect_0_riscv_1_control_waitrequest, --        .waitrequest
+			avm_address     => riscv_1_data_address,                          --    data.address
+			avm_read        => riscv_1_data_read,                             --        .read
+			avm_write       => riscv_1_data_write,                            --        .write
+			avm_writedata   => riscv_1_data_writedata,                        --        .writedata
+			avm_byteenable  => riscv_1_data_byteenable,                       --        .byteenable
+			avm_readdata    => riscv_1_data_readdata,                         --        .readdata
+			avm_waitrequest => riscv_1_data_waitrequest                       --        .waitrequest
+		);
+
+	riscv_2 : component riscv_top
+		generic map (
+			BaseAddress => 0,
+			HartId      => 2,
+			MemBytes    => 8192
+		)
+		port map (
+			clk             => clk_clk,                                       --   clock.clk
+			reset           => rst_controller_reset_out_reset,                --   reset.reset
+			avs_address     => mm_interconnect_0_riscv_2_control_address,     -- control.address
+			avs_read        => mm_interconnect_0_riscv_2_control_read,        --        .read
+			avs_write       => mm_interconnect_0_riscv_2_control_write,       --        .write
+			avs_writedata   => mm_interconnect_0_riscv_2_control_writedata,   --        .writedata
+			avs_byteenable  => mm_interconnect_0_riscv_2_control_byteenable,  --        .byteenable
+			avs_readdata    => mm_interconnect_0_riscv_2_control_readdata,    --        .readdata
+			avs_waitrequest => mm_interconnect_0_riscv_2_control_waitrequest, --        .waitrequest
+			avm_address     => riscv_2_data_address,                          --    data.address
+			avm_read        => riscv_2_data_read,                             --        .read
+			avm_write       => riscv_2_data_write,                            --        .write
+			avm_writedata   => riscv_2_data_writedata,                        --        .writedata
+			avm_byteenable  => riscv_2_data_byteenable,                       --        .byteenable
+			avm_readdata    => riscv_2_data_readdata,                         --        .readdata
+			avm_waitrequest => riscv_2_data_waitrequest                       --        .waitrequest
+		);
+
+	riscv_3 : component riscv_top
+		generic map (
+			BaseAddress => 0,
+			HartId      => 3,
+			MemBytes    => 8192
+		)
+		port map (
+			clk             => clk_clk,                                       --   clock.clk
+			reset           => rst_controller_reset_out_reset,                --   reset.reset
+			avs_address     => mm_interconnect_0_riscv_3_control_address,     -- control.address
+			avs_read        => mm_interconnect_0_riscv_3_control_read,        --        .read
+			avs_write       => mm_interconnect_0_riscv_3_control_write,       --        .write
+			avs_writedata   => mm_interconnect_0_riscv_3_control_writedata,   --        .writedata
+			avs_byteenable  => mm_interconnect_0_riscv_3_control_byteenable,  --        .byteenable
+			avs_readdata    => mm_interconnect_0_riscv_3_control_readdata,    --        .readdata
+			avs_waitrequest => mm_interconnect_0_riscv_3_control_waitrequest, --        .waitrequest
+			avm_address     => riscv_3_data_address,                          --    data.address
+			avm_read        => riscv_3_data_read,                             --        .read
+			avm_write       => riscv_3_data_write,                            --        .write
+			avm_writedata   => riscv_3_data_writedata,                        --        .writedata
+			avm_byteenable  => riscv_3_data_byteenable,                       --        .byteenable
+			avm_readdata    => riscv_3_data_readdata,                         --        .readdata
+			avm_waitrequest => riscv_3_data_waitrequest                       --        .waitrequest
 		);
 
 	sdram_memory : component sdram_controller
@@ -1090,7 +1249,7 @@ begin
 		port map (
 			altpll_0_c0_clk                                                => altpll_0_c0_clk,                                                            --                                          altpll_0_c0.clk
 			clk_50_clk_clk                                                 => clk_clk,                                                                    --                                           clk_50_clk.clk
-			riscv_0_reset_reset_bridge_in_reset_reset                      => rst_controller_reset_out_reset,                                             --                  riscv_0_reset_reset_bridge_in_reset.reset
+			altpll_0_inclk_interface_reset_reset_bridge_in_reset_reset     => rst_controller_reset_out_reset,                                             -- altpll_0_inclk_interface_reset_reset_bridge_in_reset.reset
 			video_pixel_buffer_dma_0_reset_reset_bridge_in_reset_reset     => rst_controller_001_reset_out_reset,                                         -- video_pixel_buffer_dma_0_reset_reset_bridge_in_reset.reset
 			jtag_controller_dtekv_0_read_master_address                    => jtag_controller_dtekv_0_read_master_address,                                --                  jtag_controller_dtekv_0_read_master.address
 			jtag_controller_dtekv_0_read_master_waitrequest                => jtag_controller_dtekv_0_read_master_waitrequest,                            --                                                     .waitrequest
@@ -1108,6 +1267,27 @@ begin
 			riscv_0_data_readdata                                          => riscv_0_data_readdata,                                                      --                                                     .readdata
 			riscv_0_data_write                                             => riscv_0_data_write,                                                         --                                                     .write
 			riscv_0_data_writedata                                         => riscv_0_data_writedata,                                                     --                                                     .writedata
+			riscv_1_data_address                                           => riscv_1_data_address,                                                       --                                         riscv_1_data.address
+			riscv_1_data_waitrequest                                       => riscv_1_data_waitrequest,                                                   --                                                     .waitrequest
+			riscv_1_data_byteenable                                        => riscv_1_data_byteenable,                                                    --                                                     .byteenable
+			riscv_1_data_read                                              => riscv_1_data_read,                                                          --                                                     .read
+			riscv_1_data_readdata                                          => riscv_1_data_readdata,                                                      --                                                     .readdata
+			riscv_1_data_write                                             => riscv_1_data_write,                                                         --                                                     .write
+			riscv_1_data_writedata                                         => riscv_1_data_writedata,                                                     --                                                     .writedata
+			riscv_2_data_address                                           => riscv_2_data_address,                                                       --                                         riscv_2_data.address
+			riscv_2_data_waitrequest                                       => riscv_2_data_waitrequest,                                                   --                                                     .waitrequest
+			riscv_2_data_byteenable                                        => riscv_2_data_byteenable,                                                    --                                                     .byteenable
+			riscv_2_data_read                                              => riscv_2_data_read,                                                          --                                                     .read
+			riscv_2_data_readdata                                          => riscv_2_data_readdata,                                                      --                                                     .readdata
+			riscv_2_data_write                                             => riscv_2_data_write,                                                         --                                                     .write
+			riscv_2_data_writedata                                         => riscv_2_data_writedata,                                                     --                                                     .writedata
+			riscv_3_data_address                                           => riscv_3_data_address,                                                       --                                         riscv_3_data.address
+			riscv_3_data_waitrequest                                       => riscv_3_data_waitrequest,                                                   --                                                     .waitrequest
+			riscv_3_data_byteenable                                        => riscv_3_data_byteenable,                                                    --                                                     .byteenable
+			riscv_3_data_read                                              => riscv_3_data_read,                                                          --                                                     .read
+			riscv_3_data_readdata                                          => riscv_3_data_readdata,                                                      --                                                     .readdata
+			riscv_3_data_write                                             => riscv_3_data_write,                                                         --                                                     .write
+			riscv_3_data_writedata                                         => riscv_3_data_writedata,                                                     --                                                     .writedata
 			video_pixel_buffer_dma_0_avalon_pixel_dma_master_address       => video_pixel_buffer_dma_0_avalon_pixel_dma_master_address,                   --     video_pixel_buffer_dma_0_avalon_pixel_dma_master.address
 			video_pixel_buffer_dma_0_avalon_pixel_dma_master_waitrequest   => video_pixel_buffer_dma_0_avalon_pixel_dma_master_waitrequest,               --                                                     .waitrequest
 			video_pixel_buffer_dma_0_avalon_pixel_dma_master_read          => video_pixel_buffer_dma_0_avalon_pixel_dma_master_read,                      --                                                     .read
@@ -1179,6 +1359,27 @@ begin
 			riscv_0_control_writedata                                      => mm_interconnect_0_riscv_0_control_writedata,                                --                                                     .writedata
 			riscv_0_control_byteenable                                     => mm_interconnect_0_riscv_0_control_byteenable,                               --                                                     .byteenable
 			riscv_0_control_waitrequest                                    => mm_interconnect_0_riscv_0_control_waitrequest,                              --                                                     .waitrequest
+			riscv_1_control_address                                        => mm_interconnect_0_riscv_1_control_address,                                  --                                      riscv_1_control.address
+			riscv_1_control_write                                          => mm_interconnect_0_riscv_1_control_write,                                    --                                                     .write
+			riscv_1_control_read                                           => mm_interconnect_0_riscv_1_control_read,                                     --                                                     .read
+			riscv_1_control_readdata                                       => mm_interconnect_0_riscv_1_control_readdata,                                 --                                                     .readdata
+			riscv_1_control_writedata                                      => mm_interconnect_0_riscv_1_control_writedata,                                --                                                     .writedata
+			riscv_1_control_byteenable                                     => mm_interconnect_0_riscv_1_control_byteenable,                               --                                                     .byteenable
+			riscv_1_control_waitrequest                                    => mm_interconnect_0_riscv_1_control_waitrequest,                              --                                                     .waitrequest
+			riscv_2_control_address                                        => mm_interconnect_0_riscv_2_control_address,                                  --                                      riscv_2_control.address
+			riscv_2_control_write                                          => mm_interconnect_0_riscv_2_control_write,                                    --                                                     .write
+			riscv_2_control_read                                           => mm_interconnect_0_riscv_2_control_read,                                     --                                                     .read
+			riscv_2_control_readdata                                       => mm_interconnect_0_riscv_2_control_readdata,                                 --                                                     .readdata
+			riscv_2_control_writedata                                      => mm_interconnect_0_riscv_2_control_writedata,                                --                                                     .writedata
+			riscv_2_control_byteenable                                     => mm_interconnect_0_riscv_2_control_byteenable,                               --                                                     .byteenable
+			riscv_2_control_waitrequest                                    => mm_interconnect_0_riscv_2_control_waitrequest,                              --                                                     .waitrequest
+			riscv_3_control_address                                        => mm_interconnect_0_riscv_3_control_address,                                  --                                      riscv_3_control.address
+			riscv_3_control_write                                          => mm_interconnect_0_riscv_3_control_write,                                    --                                                     .write
+			riscv_3_control_read                                           => mm_interconnect_0_riscv_3_control_read,                                     --                                                     .read
+			riscv_3_control_readdata                                       => mm_interconnect_0_riscv_3_control_readdata,                                 --                                                     .readdata
+			riscv_3_control_writedata                                      => mm_interconnect_0_riscv_3_control_writedata,                                --                                                     .writedata
+			riscv_3_control_byteenable                                     => mm_interconnect_0_riscv_3_control_byteenable,                               --                                                     .byteenable
+			riscv_3_control_waitrequest                                    => mm_interconnect_0_riscv_3_control_waitrequest,                              --                                                     .waitrequest
 			sdram_memory_s1_address                                        => mm_interconnect_0_sdram_memory_s1_address,                                  --                                      sdram_memory_s1.address
 			sdram_memory_s1_write                                          => mm_interconnect_0_sdram_memory_s1_write,                                    --                                                     .write
 			sdram_memory_s1_read                                           => mm_interconnect_0_sdram_memory_s1_read,                                     --                                                     .read
@@ -1438,9 +1639,19 @@ begin
 
 	reset_reset_n_ports_inv <= not reset_reset_n;
 
+	mm_interconnect_0_sdram_memory_s1_read_ports_inv <= not mm_interconnect_0_sdram_memory_s1_read;
+
+	mm_interconnect_0_sdram_memory_s1_byteenable_ports_inv <= not mm_interconnect_0_sdram_memory_s1_byteenable;
+
+	mm_interconnect_0_sdram_memory_s1_write_ports_inv <= not mm_interconnect_0_sdram_memory_s1_write;
+
 	mm_interconnect_0_jtag_uart_0_avalon_jtag_slave_read_ports_inv <= not mm_interconnect_0_jtag_uart_0_avalon_jtag_slave_read;
 
 	mm_interconnect_0_jtag_uart_0_avalon_jtag_slave_write_ports_inv <= not mm_interconnect_0_jtag_uart_0_avalon_jtag_slave_write;
+
+	mm_interconnect_0_button_s1_write_ports_inv <= not mm_interconnect_0_button_s1_write;
+
+	mm_interconnect_0_leds_s1_write_ports_inv <= not mm_interconnect_0_leds_s1_write;
 
 	mm_interconnect_0_switches_s1_write_ports_inv <= not mm_interconnect_0_switches_s1_write;
 
@@ -1452,21 +1663,11 @@ begin
 
 	mm_interconnect_0_hex3_s1_write_ports_inv <= not mm_interconnect_0_hex3_s1_write;
 
-	mm_interconnect_0_hex4_s1_write_ports_inv <= not mm_interconnect_0_hex4_s1_write;
-
 	mm_interconnect_0_hex5_s1_write_ports_inv <= not mm_interconnect_0_hex5_s1_write;
 
+	mm_interconnect_0_hex4_s1_write_ports_inv <= not mm_interconnect_0_hex4_s1_write;
+
 	mm_interconnect_0_timer_0_s1_write_ports_inv <= not mm_interconnect_0_timer_0_s1_write;
-
-	mm_interconnect_0_leds_s1_write_ports_inv <= not mm_interconnect_0_leds_s1_write;
-
-	mm_interconnect_0_button_s1_write_ports_inv <= not mm_interconnect_0_button_s1_write;
-
-	mm_interconnect_0_sdram_memory_s1_read_ports_inv <= not mm_interconnect_0_sdram_memory_s1_read;
-
-	mm_interconnect_0_sdram_memory_s1_byteenable_ports_inv <= not mm_interconnect_0_sdram_memory_s1_byteenable;
-
-	mm_interconnect_0_sdram_memory_s1_write_ports_inv <= not mm_interconnect_0_sdram_memory_s1_write;
 
 	rst_controller_reset_out_reset_ports_inv <= not rst_controller_reset_out_reset;
 

@@ -153,3 +153,121 @@ Answers:
 
 2. The paring rule in predecode do not support opSystem, also decode_simple has ex packet as Nop. 
 It would be safe to pair as it's a ALU type add with no memory interaction. chnage: adding the opcode in pairing rule in predecode.
+
+3.1
+Before 4 core:
+ make reports HDL=sv
+Total logic elements : 12,377 / 49,760 ( 25 % )
+Total registers : 5011
+Total pins : 164 / 360 ( 46 % )
+Total memory bits : 206,592 / 1,677,312 ( 12 % )
+; M9Ks                                        ; 28 / 182 ( 15 % )            ;
+--- resources of the core and its stages (logic cells ; registers ; memory bits ; M9Ks):
+ |riscv_top:riscv_0| ; 8525 (1) ; 2321 (0) ; 131072 ; 16 
+ |decode:ID0| ; 1035 (1035) ; 373 (373) ; 0 ; 0 
+ |decode_simple:ID1| ; 370 (370) ; 181 (181) ; 0 ; 0 
+ |execute:EX0| ; 1177 (1108) ; 173 (173) ; 0 ; 0 
+ |execute:EX1| ; 977 (911) ; 145 (145) ; 0 ; 0 
+ |fetch:IF0| ; 172 (172) ; 115 (115) ; 0 ; 0 
+ |hazard:HAZ0| ; 122 (122) ; 0 (0) ; 0 ; 0 
+ |memory:MEM0| ; 205 (205) ; 111 (111) ; 0 ; 0 
+ |predecode:PD0| ; 476 (476) ; 161 (161) ; 0 ; 0 
+ |regfile:RF0| ; 3698 (3698) ; 1024 (1024) ; 0 ; 0 
+ |scratchpad:RAM0| ; 175 (175) ; 5 (5) ; 131072 ; 16 
+ |writeback:WB0| ; 175 (175) ; 33 (33) ; 0 ; 0 
+--- Fmax per clock:
+; 58.7 MHz   ; 58.7 MHz        ; MAX10_CLK1_50               ;      ;
+; 82.41 MHz  ; 82.41 MHz       ; u0|altpll_0|sd1|pll7|clk[0] ;      ;
+; 130.65 MHz ; 130.65 MHz      ; altera_reserved_tck         ;      ;
+; 169.55 MHz ; 169.55 MHz      ; u0|altpll_0|sd1|pll7|clk[2] ;      ;
+--- worst setup slack per clock (positive = timing met):
+; Slow 1200mV 85C Model Setup Summary                  ;
+; MAX10_CLK1_50               ; 2.965  ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[0] ; 21.198 ; 0.000         ;
+; clk_dram_ext                ; 26.902 ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[2] ; 34.102 ; 0.000         ;
+; altera_reserved_tck         ; 46.173 ; 0.000         ;
+--- critical path: cd soc/quartus && quartus_sta -t ../../test/critical_path.tcl
+
+
+After 4 core:
+
+media/sf_lab2-files/lab2/hw$ make reports HDL=sv
+Total logic elements : 40,374 / 49,760 ( 81 % )
+Total registers : 13403
+Total pins : 164 / 360 ( 46 % )
+Total memory bits : 599,808 / 1,677,312 ( 36 % )
+; M9Ks                                        ; 76 / 182 ( 42 % )            ;
+--- resources of the core and its stages (logic cells ; registers ; memory bits ; M9Ks):
+ |riscv_top:riscv_0| ; 8492 (1) ; 2351 (0) ; 131072 ; 16   // core 0
+ |decode:ID0| ; 1028 (1028) ; 380 (380) ; 0 ; 0 
+ |decode_simple:ID1| ; 360 (360) ; 174 (174) ; 0 ; 0 
+ |execute:EX0| ; 1170 (1103) ; 178 (178) ; 0 ; 0 
+ |execute:EX1| ; 985 (919) ; 178 (178) ; 0 ; 0 
+ |fetch:IF0| ; 166 (166) ; 107 (107) ; 0 ; 0 
+ |hazard:HAZ0| ; 118 (118) ; 0 (0) ; 0 ; 0 
+ |memory:MEM0| ; 208 (208) ; 111 (111) ; 0 ; 0 
+ |predecode:PD0| ; 476 (476) ; 161 (161) ; 0 ; 0 
+ |regfile:RF0| ; 3696 (3696) ; 1024 (1024) ; 0 ; 0 
+ |scratchpad:RAM0| ; 167 (167) ; 5 (5) ; 131072 ; 16 
+ |writeback:WB0| ; 169 (169) ; 33 (33) ; 0 ; 0 
+ |riscv_top:riscv_1| ; 8378 (1) ; 2214 (0) ; 131072 ; 16 
+ |decode:ID0| ; 873 (873) ; 260 (260) ; 0 ; 0 
+ |decode_simple:ID1| ; 388 (388) ; 191 (191) ; 0 ; 0 
+ |execute:EX0| ; 1163 (1096) ; 159 (159) ; 0 ; 0 
+ |execute:EX1| ; 971 (906) ; 155 (155) ; 0 ; 0 
+ |fetch:IF0| ; 169 (169) ; 115 (115) ; 0 ; 0 
+ |hazard:HAZ0| ; 114 (114) ; 0 (0) ; 0 ; 0 
+ |memory:MEM0| ; 208 (208) ; 111 (111) ; 0 ; 0 
+ |predecode:PD0| ; 475 (475) ; 161 (161) ; 0 ; 0 
+ |regfile:RF0| ; 3741 (3741) ; 1024 (1024) ; 0 ; 0 
+ |scratchpad:RAM0| ; 167 (167) ; 5 (5) ; 131072 ; 16 
+ |writeback:WB0| ; 176 (176) ; 33 (33) ; 0 ; 0 
+ |riscv_top:riscv_2| ; 8399 (1) ; 2206 (0) ; 131072 ; 16 
+ |decode:ID0| ; 873 (873) ; 265 (265) ; 0 ; 0 
+ |decode_simple:ID1| ; 393 (393) ; 192 (192) ; 0 ; 0 
+ |execute:EX0| ; 1162 (1093) ; 161 (161) ; 0 ; 0 
+ |execute:EX1| ; 975 (907) ; 152 (152) ; 0 ; 0 
+ |fetch:IF0| ; 168 (168) ; 102 (102) ; 0 ; 0 
+ |hazard:HAZ0| ; 115 (115) ; 0 (0) ; 0 ; 0 
+ |memory:MEM0| ; 209 (209) ; 111 (111) ; 0 ; 0 
+ |predecode:PD0| ; 478 (478) ; 161 (161) ; 0 ; 0 
+ |regfile:RF0| ; 3741 (3741) ; 1024 (1024) ; 0 ; 0 
+ |scratchpad:RAM0| ; 167 (167) ; 5 (5) ; 131072 ; 16 
+ |writeback:WB0| ; 174 (174) ; 33 (33) ; 0 ; 0 
+ |riscv_top:riscv_3| ; 8378 (1) ; 2255 (0) ; 131072 ; 16 
+ |decode:ID0| ; 886 (886) ; 284 (284) ; 0 ; 0 
+ |decode_simple:ID1| ; 390 (390) ; 187 (187) ; 0 ; 0 
+ |execute:EX0| ; 1176 (1108) ; 176 (176) ; 0 ; 0 
+ |execute:EX1| ; 981 (915) ; 170 (170) ; 0 ; 0 
+ |fetch:IF0| ; 172 (172) ; 104 (104) ; 0 ; 0 
+ |hazard:HAZ0| ; 116 (116) ; 0 (0) ; 0 ; 0 
+ |memory:MEM0| ; 208 (208) ; 111 (111) ; 0 ; 0 
+ |predecode:PD0| ; 478 (478) ; 161 (161) ; 0 ; 0 
+ |regfile:RF0| ; 3709 (3709) ; 1024 (1024) ; 0 ; 0 
+ |scratchpad:RAM0| ; 168 (168) ; 5 (5) ; 131072 ; 16 
+ |writeback:WB0| ; 169 (169) ; 33 (33) ; 0 ; 0 
+--- Fmax per clock:
+; 57.86 MHz  ; 57.86 MHz       ; MAX10_CLK1_50               ;      ;
+; 74.87 MHz  ; 74.87 MHz       ; u0|altpll_0|sd1|pll7|clk[0] ;      ;
+; 110.6 MHz  ; 110.6 MHz       ; altera_reserved_tck         ;      ;
+; 177.87 MHz ; 177.87 MHz      ; u0|altpll_0|sd1|pll7|clk[2] ;      ;
+--- worst setup slack per clock (positive = timing met):
+; Slow 1200mV 85C Model Setup Summary                  ;
+; MAX10_CLK1_50               ; 2.718  ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[0] ; 19.976 ; 0.000         ;
+; clk_dram_ext                ; 26.917 ; 0.000         ;
+; u0|altpll_0|sd1|pll7|clk[2] ; 34.378 ; 0.000         ;
+; altera_reserved_tck         ; 45.479 ; 0.000         ;
+--- critical path: cd soc/quartus && quartus_sta -t ../../test/critical_path.tcl
+
+Answers:
+1.One core uses about 8,400 logic elements, about 2,250 registers and 16 M9K blocks (the scratchpad). 
+The four-core system uses 40,374 of 49,760 logic elements (81 %), 76 of 182 M9K blocks (42 %) and 
+36 % of the memory bits.
+
+About 5 cores would fit at most, and logic elements run out first as 81% used already for 4 cores.
+
+2. One core:    Fmax 58.70 MHz : slowest path = 1 / 58.70 MHz = 17.04 ns
+Four cores:  Fmax 57.86 MHz :  slowest path = 1 / 57.86 MHz = 17.28 ns
+The reason maybe AValon interconnect arbitates between masters

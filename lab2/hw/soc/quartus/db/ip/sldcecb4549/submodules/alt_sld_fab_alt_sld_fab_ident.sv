@@ -20,7 +20,7 @@
 // Altera Identification hub
 //
 // Parameters
-//   DESIGN_HASH   : 3045e22bc43f630befa0
+//   DESIGN_HASH   : efec03edd396154fc0fd
 //   COUNT         : 1
 //   ROM_WIDTHS    : 4
 //   LATENCIES     : 0
@@ -39,7 +39,7 @@ module alt_sld_fab_alt_sld_fab_ident
 );
 
 
-wire [127:0] data_0 = { mixed, 12'h0, 32'h0, 80'h3045e22bc43f630befa0 };
+wire [127:0] data_0 = { mixed, 12'h0, 32'h0, 80'hefec03edd396154fc0fd };
 
 reg [3:0] result_0;
 always @(address_0 or data_0) begin

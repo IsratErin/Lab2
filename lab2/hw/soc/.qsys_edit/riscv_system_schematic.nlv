@@ -1,0 +1,53 @@
+# # File gsaved with Nlview version 6.3.8  2013-12-19 bk=1.2992 VDI=34 GEI=35
+# 
+preplace inst riscv_system.video_pixel_buffer_dma_0 -pg 1 -lvl 3 -y 570
+preplace inst riscv_system.switches -pg 1 -lvl 7 -y 1550
+preplace inst riscv_system.mutex_0 -pg 1 -lvl 7 -y 890
+preplace inst riscv_system.jtag_controller_dtekv_0 -pg 1 -lvl 6 -y 500
+preplace inst riscv_system.timer_0 -pg 1 -lvl 7 -y 970
+preplace inst riscv_system.hex0 -pg 1 -lvl 7 -y 130
+preplace inst riscv_system.altpll_0 -pg 1 -lvl 2 -y 430
+preplace inst riscv_system.hex1 -pg 1 -lvl 7 -y 230
+preplace inst riscv_system.riscv_0 -pg 1 -lvl 1 -y 1450
+preplace inst riscv_system.hex2 -pg 1 -lvl 7 -y 330
+preplace inst riscv_system.riscv_1 -pg 1 -lvl 7 -y 1470
+preplace inst riscv_system.hex3 -pg 1 -lvl 7 -y 1070
+preplace inst riscv_system.hex4 -pg 1 -lvl 7 -y 1170
+preplace inst riscv_system -pg 1 -lvl 1 -y 40 -regy -20
+preplace inst riscv_system.video_scaler_0 -pg 1 -lvl 5 -y 580
+preplace inst riscv_system.sdram_memory -pg 1 -lvl 7 -y 690
+preplace inst riscv_system.hex5 -pg 1 -lvl 7 -y 1270
+preplace inst riscv_system.video_rgb_resampler_0 -pg 1 -lvl 4 -y 450
+preplace inst riscv_system.video_dual_clock_buffer_0 -pg 1 -lvl 6 -y 600
+preplace inst riscv_system.jtag_uart_0 -pg 1 -lvl 7 -y 510
+preplace inst riscv_system.button -pg 1 -lvl 7 -y 30
+preplace inst riscv_system.video_vga_controller_0 -pg 1 -lvl 7 -y 790
+preplace inst riscv_system.clk_50 -pg 1 -lvl 1 -y 530
+preplace inst riscv_system.leds -pg 1 -lvl 7 -y 1370
+preplace netloc EXPORT<net_container>riscv_system</net_container>(SLAVE)hex3.external_connection,(SLAVE)riscv_system.hex3_ext) 1 0 7 NJ 1100 NJ 1100 NJ 1100 NJ 1100 NJ 1100 NJ 1100 NJ
+preplace netloc EXPORT<net_container>riscv_system</net_container>(SLAVE)riscv_system.clk,(SLAVE)clk_50.clk_in) 1 0 1 NJ
+preplace netloc EXPORT<net_container>riscv_system</net_container>(SLAVE)riscv_system.hex5_ext,(SLAVE)hex5.external_connection) 1 0 7 NJ 1300 NJ 1300 NJ 1300 NJ 1300 NJ 1300 NJ 1300 NJ
+preplace netloc FAN_OUT<net_container>riscv_system</net_container>(SLAVE)leds.reset,(SLAVE)video_vga_controller_0.reset,(SLAVE)riscv_1.reset,(SLAVE)sdram_memory.reset,(SLAVE)hex3.reset,(SLAVE)video_dual_clock_buffer_0.reset_stream_out,(SLAVE)jtag_uart_0.reset,(SLAVE)video_dual_clock_buffer_0.reset_stream_in,(SLAVE)switches.reset,(SLAVE)video_pixel_buffer_dma_0.reset,(SLAVE)hex4.reset,(SLAVE)video_scaler_0.reset,(SLAVE)button.reset,(SLAVE)hex1.reset,(SLAVE)riscv_0.reset,(SLAVE)video_rgb_resampler_0.reset,(MASTER)clk_50.clk_reset,(SLAVE)altpll_0.inclk_interface_reset,(SLAVE)jtag_controller_dtekv_0.reset,(SLAVE)hex5.reset,(SLAVE)timer_0.reset,(SLAVE)hex2.reset,(SLAVE)mutex_0.reset,(SLAVE)hex0.reset) 1 0 7 140 1440 360 580 660 560 1100 600 1420 570 1720 570 2140
+preplace netloc EXPORT<net_container>riscv_system</net_container>(SLAVE)riscv_system.vga_output,(SLAVE)video_vga_controller_0.external_interface) 1 0 7 NJ 840 NJ 840 NJ 840 NJ 840 NJ 840 NJ 840 NJ
+preplace netloc EXPORT<net_container>riscv_system</net_container>(SLAVE)hex4.external_connection,(SLAVE)riscv_system.hex4_ext) 1 0 7 NJ 1200 NJ 1200 NJ 1200 NJ 1200 NJ 1200 NJ 1200 NJ
+preplace netloc EXPORT<net_container>riscv_system</net_container>(SLAVE)riscv_system.reset,(SLAVE)clk_50.clk_in_reset) 1 0 1 NJ
+preplace netloc EXPORT<net_container>riscv_system</net_container>(SLAVE)altpll_0.locked_conduit,(SLAVE)riscv_system.pll_lock) 1 0 2 NJ 500 NJ
+preplace netloc EXPORT<net_container>riscv_system</net_container>(SLAVE)riscv_system.hex2_ext,(SLAVE)hex2.external_connection) 1 0 7 NJ 360 NJ 360 NJ 360 NJ 360 NJ 360 NJ 360 NJ
+preplace netloc EXPORT<net_container>riscv_system</net_container>(MASTER)altpll_0.c1,(MASTER)riscv_system.clk_sdram) 1 2 6 NJ 480 NJ 440 NJ 440 NJ 440 NJ 440 NJ
+preplace netloc FAN_OUT<net_container>riscv_system</net_container>(SLAVE)button.clk,(SLAVE)hex0.clk,(SLAVE)hex2.clk,(SLAVE)hex3.clk,(SLAVE)leds.clk,(SLAVE)hex5.clk,(SLAVE)riscv_0.clock,(MASTER)clk_50.clk,(SLAVE)jtag_uart_0.clk,(SLAVE)riscv_1.clock,(SLAVE)switches.clk,(SLAVE)hex1.clk,(SLAVE)hex4.clk,(SLAVE)altpll_0.inclk_interface,(SLAVE)jtag_controller_dtekv_0.clock,(SLAVE)mutex_0.clk,(SLAVE)timer_0.clk) 1 0 7 120 1420 380 560 NJ 540 NJ 560 NJ 510 1680 490 2120
+preplace netloc EXPORT<net_container>riscv_system</net_container>(SLAVE)switches.external_connection,(SLAVE)riscv_system.switches_out) 1 0 7 NJ 1580 NJ 1580 NJ 1580 NJ 1580 NJ 1580 NJ 1580 NJ
+preplace netloc POINT_TO_POINT<net_container>riscv_system</net_container>(MASTER)video_rgb_resampler_0.avalon_rgb_source,(SLAVE)video_scaler_0.avalon_scaler_sink) 1 4 1 1440
+preplace netloc FAN_OUT<net_container>riscv_system</net_container>(SLAVE)video_vga_controller_0.clk,(SLAVE)video_dual_clock_buffer_0.clock_stream_out,(MASTER)altpll_0.c2) 1 2 5 620 710 NJ 710 NJ 710 1740 820 NJ
+preplace netloc POINT_TO_POINT<net_container>riscv_system</net_container>(SLAVE)video_dual_clock_buffer_0.avalon_dc_buffer_sink,(MASTER)video_scaler_0.avalon_scaler_source) 1 5 1 N
+preplace netloc POINT_TO_POINT<net_container>riscv_system</net_container>(MASTER)video_pixel_buffer_dma_0.avalon_pixel_source,(SLAVE)video_rgb_resampler_0.avalon_rgb_sink) 1 3 1 1080
+preplace netloc EXPORT<net_container>riscv_system</net_container>(SLAVE)sdram_memory.wire,(SLAVE)riscv_system.sdram_wire) 1 0 7 NJ 760 NJ 760 NJ 760 NJ 760 NJ 760 NJ 760 NJ
+preplace netloc EXPORT<net_container>riscv_system</net_container>(SLAVE)riscv_system.hex1_ext,(SLAVE)hex1.external_connection) 1 0 7 NJ 260 NJ 260 NJ 260 NJ 260 NJ 260 NJ 260 NJ
+preplace netloc EXPORT<net_container>riscv_system</net_container>(SLAVE)riscv_system.hex0_ext,(SLAVE)hex0.external_connection) 1 0 7 NJ 160 NJ 160 NJ 160 NJ 160 NJ 160 NJ 160 NJ
+preplace netloc EXPORT<net_container>riscv_system</net_container>(SLAVE)riscv_system.button1,(SLAVE)button.external_connection) 1 0 7 NJ 60 NJ 60 NJ 60 NJ 60 NJ 60 NJ 60 NJ
+preplace netloc FAN_OUT<net_container>riscv_system</net_container>(SLAVE)sdram_memory.clk,(SLAVE)video_dual_clock_buffer_0.clock_stream_in,(MASTER)altpll_0.c0,(SLAVE)video_scaler_0.clk,(SLAVE)video_rgb_resampler_0.clk,(SLAVE)video_pixel_buffer_dma_0.clk) 1 2 5 700 460 1060 580 1400 690 1700 730 NJ
+preplace netloc INTERCONNECT<net_container>riscv_system</net_container>(SLAVE)hex1.s1,(SLAVE)hex5.s1,(SLAVE)riscv_0.control,(SLAVE)hex3.s1,(MASTER)jtag_controller_dtekv_0.write_master,(MASTER)video_pixel_buffer_dma_0.avalon_pixel_dma_master,(SLAVE)switches.s1,(SLAVE)video_pixel_buffer_dma_0.avalon_control_slave,(SLAVE)timer_0.s1,(SLAVE)riscv_1.control,(SLAVE)mutex_0.s1,(SLAVE)leds.s1,(SLAVE)hex4.s1,(MASTER)jtag_controller_dtekv_0.read_master,(SLAVE)altpll_0.pll_slave,(SLAVE)jtag_uart_0.avalon_jtag_slave,(SLAVE)sdram_memory.s1,(SLAVE)hex2.s1,(SLAVE)hex0.s1,(MASTER)riscv_0.data,(SLAVE)button.s1) 1 0 7 160 1540 400 600 680 660 1040 670 NJ 670 NJ 590 2100
+preplace netloc EXPORT<net_container>riscv_system</net_container>(SLAVE)riscv_system.pll_areset,(SLAVE)altpll_0.areset_conduit) 1 0 2 NJ 440 NJ
+preplace netloc EXPORT<net_container>riscv_system</net_container>(SLAVE)leds.external_connection,(SLAVE)riscv_system.led_out) 1 0 7 NJ 1400 NJ 1400 NJ 1400 NJ 1400 NJ 1400 NJ 1400 NJ
+preplace netloc POINT_TO_POINT<net_container>riscv_system</net_container>(MASTER)video_dual_clock_buffer_0.avalon_dc_buffer_source,(SLAVE)video_vga_controller_0.avalon_vga_sink) 1 6 1 2060
+levelinfo -pg 1 0 90 2430
+levelinfo -hier riscv_system 100 190 430 730 1150 1490 1780 2180 2340
