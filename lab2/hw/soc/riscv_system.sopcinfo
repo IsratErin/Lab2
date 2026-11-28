@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <EnsembleReport name="riscv_system" kind="riscv_system" version="1.0" fabric="QSYS">
  <!-- Format version 25.1 1129 (Future versions may contain additional information.) -->
- <!-- 2026.11.25.19:15:11 -->
+ <!-- 2026.11.28.10:11:13 -->
  <!-- A collection of modules and connections -->
  <parameter name="AUTO_GENERATION_ID">
   <type>java.lang.Integer</type>
-  <value>1795634110</value>
+  <value>1795860673</value>
   <derived>false</derived>
   <enabled>true</enabled>
   <visible>false</visible>

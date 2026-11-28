@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <deploy
- date="2026.11.25.19:15:47"
+ date="2026.11.28.10:12:35"
  outputDirectory="/media/sf_lab2-files/lab2/hw/soc/riscv_system/">
  <perimeter>
   <parameter
@@ -153,13 +153,13 @@
  </perimeter>
  <entity
    path=""
-   parameterizationKey="riscv_system:1.0:AUTO_CLK_CLOCK_DOMAIN=-1,AUTO_CLK_CLOCK_RATE=-1,AUTO_CLK_RESET_DOMAIN=-1,AUTO_DEVICE=10M50DAF484C7G,AUTO_DEVICE_FAMILY=MAX 10,AUTO_DEVICE_SPEEDGRADE=7,AUTO_GENERATION_ID=1795634110,AUTO_UNIQUE_ID=(altpll:25.1:AUTO_DEVICE_FAMILY=MAX 10,AUTO_INCLK_INTERFACE_CLOCK_RATE=50000000,AVALON_USE_SEPARATE_SYSCLK=NO,BANDWIDTH=,BANDWIDTH_TYPE=AUTO,CLK0_DIVIDE_BY=5,CLK0_DUTY_CYCLE=50,CLK0_MULTIPLY_BY=3,CLK0_PHASE_SHIFT=0,CLK1_DIVIDE_BY=5,CLK1_DUTY_CYCLE=50,CLK1_MULTIPLY_BY=3,CLK1_PHASE_SHIFT=-3000,CLK2_DIVIDE_BY=2,CLK2_DUTY_CYCLE=50,CLK2_MULTIPLY_BY=1,CLK2_PHASE_SHIFT=0,CLK3_DIVIDE_BY=,CLK3_DUTY_CYCLE=,CLK3_MULTIPLY_BY=,CLK3_PHASE_SHIFT=,CLK4_DIVIDE_BY=,CLK4_DUTY_CYCLE=,CLK4_MULTIPLY_BY=,CLK4_PHASE_SHIFT=,CLK5_DIVIDE_BY=,CLK5_DUTY_CYCLE=,CLK5_MULTIPLY_BY=,CLK5_PHASE_SHIFT=,CLK6_DIVIDE_BY=,CLK6_DUTY_CYCLE=,CLK6_MULTIPLY_BY=,CLK6_PHASE_SHIFT=,CLK7_DIVIDE_BY=,CLK7_DUTY_CYCLE=,CLK7_MULTIPLY_BY=,CLK7_PHASE_SHIFT=,CLK8_DIVIDE_BY=,CLK8_DUTY_CYCLE=,CLK8_MULTIPLY_BY=,CLK8_PHASE_SHIFT=,CLK9_DIVIDE_BY=,CLK9_DUTY_CYCLE=,CLK9_MULTIPLY_BY=,CLK9_PHASE_SHIFT=,COMPENSATE_CLOCK=CLK0,DOWN_SPREAD=,DPA_DIVIDER=,DPA_DIVIDE_BY=,DPA_MULTIPLY_BY=,ENABLE_SWITCH_OVER_COUNTER=,EXTCLK0_DIVIDE_BY=,EXTCLK0_DUTY_CYCLE=,EXTCLK0_MULTIPLY_BY=,EXTCLK0_PHASE_SHIFT=,EXTCLK1_DIVIDE_BY=,EXTCLK1_DUTY_CYCLE=,EXTCLK1_MULTIPLY_BY=,EXTCLK1_PHASE_SHIFT=,EXTCLK2_DIVIDE_BY=,EXTCLK2_DUTY_CYCLE=,EXTCLK2_MULTIPLY_BY=,EXTCLK2_PHASE_SHIFT=,EXTCLK3_DIVIDE_BY=,EXTCLK3_DUTY_CYCLE=,EXTCLK3_MULTIPLY_BY=,EXTCLK3_PHASE_SHIFT=,FEEDBACK_SOURCE=,GATE_LOCK_COUNTER=,GATE_LOCK_SIGNAL=,HIDDEN_CONSTANTS=CT#CLK2_DIVIDE_BY 2 CT#PORT_clk5 PORT_UNUSED CT#PORT_clk4 PORT_UNUSED CT#PORT_clk3 PORT_UNUSED CT#PORT_clk2 PORT_USED CT#PORT_clk1 PORT_USED CT#PORT_clk0 PORT_USED CT#CLK0_MULTIPLY_BY 3 CT#PORT_SCANWRITE PORT_UNUSED CT#PORT_SCANACLR PORT_UNUSED CT#PORT_PFDENA PORT_UNUSED CT#PORT_PLLENA PORT_UNUSED CT#PORT_SCANDATA PORT_UNUSED CT#PORT_SCANCLKENA PORT_UNUSED CT#WIDTH_CLOCK 5 CT#PORT_SCANDATAOUT PORT_UNUSED CT#LPM_TYPE altpll CT#PLL_TYPE AUTO CT#CLK0_PHASE_SHIFT 0 CT#CLK1_DUTY_CYCLE 50 CT#PORT_PHASEDONE PORT_UNUSED CT#OPERATION_MODE NORMAL CT#PORT_CONFIGUPDATE PORT_UNUSED CT#CLK1_MULTIPLY_BY 3 CT#COMPENSATE_CLOCK CLK0 CT#PORT_CLKSWITCH PORT_UNUSED CT#INCLK0_INPUT_FREQUENCY 20000 CT#PORT_SCANDONE PORT_UNUSED CT#PORT_CLKLOSS PORT_UNUSED CT#PORT_INCLK1 PORT_UNUSED CT#AVALON_USE_SEPARATE_SYSCLK NO CT#PORT_INCLK0 PORT_USED CT#PORT_clkena5 PORT_UNUSED CT#PORT_clkena4 PORT_UNUSED CT#PORT_clkena3 PORT_UNUSED CT#PORT_clkena2 PORT_UNUSED CT#PORT_clkena1 PORT_UNUSED CT#PORT_clkena0 PORT_UNUSED CT#CLK1_PHASE_SHIFT -3000 CT#PORT_ARESET PORT_USED CT#BANDWIDTH_TYPE AUTO CT#CLK2_MULTIPLY_BY 1 CT#INTENDED_DEVICE_FAMILY {MAX 10} CT#PORT_SCANREAD PORT_UNUSED CT#CLK2_DUTY_CYCLE 50 CT#PORT_PHASESTEP PORT_UNUSED CT#PORT_SCANCLK PORT_UNUSED CT#PORT_CLKBAD1 PORT_UNUSED CT#PORT_CLKBAD0 PORT_UNUSED CT#PORT_FBIN PORT_UNUSED CT#PORT_PHASEUPDOWN PORT_UNUSED CT#PORT_extclk3 PORT_UNUSED CT#PORT_extclk2 PORT_UNUSED CT#PORT_extclk1 PORT_UNUSED CT#PORT_PHASECOUNTERSELECT PORT_UNUSED CT#PORT_extclk0 PORT_UNUSED CT#PORT_ACTIVECLOCK PORT_UNUSED CT#CLK2_PHASE_SHIFT 0 CT#CLK0_DUTY_CYCLE 50 CT#CLK0_DIVIDE_BY 5 CT#CLK1_DIVIDE_BY 5 CT#PORT_LOCKED PORT_USED,HIDDEN_CUSTOM_ELABORATION=altpll_avalon_elaboration,HIDDEN_CUSTOM_POST_EDIT=altpll_avalon_post_edit,HIDDEN_IF_PORTS=IF#phasecounterselect {input 3} IF#locked {output 0} IF#reset {input 0} IF#clk {input 0} IF#phaseupdown {input 0} IF#scandone {output 0} IF#readdata {output 32} IF#write {input 0} IF#scanclk {input 0} IF#phasedone {output 0} IF#c4 {output 0} IF#c3 {output 0} IF#c2 {output 0} IF#address {input 2} IF#c1 {output 0} IF#c0 {output 0} IF#writedata {input 32} IF#read {input 0} IF#areset {input 0} IF#scanclkena {input 0} IF#scandataout {output 0} IF#configupdate {input 0} IF#phasestep {input 0} IF#scandata {input 0},HIDDEN_IS_FIRST_EDIT=0,HIDDEN_IS_NUMERIC=IN#WIDTH_CLOCK 1 IN#CLK0_DUTY_CYCLE 1 IN#CLK2_DIVIDE_BY 1 IN#PLL_TARGET_HARCOPY_CHECK 1 IN#CLK1_MULTIPLY_BY 1 IN#SWITCHOVER_COUNT_EDIT 1 IN#INCLK0_INPUT_FREQUENCY 1 IN#PLL_LVDS_PLL_CHECK 1 IN#PLL_AUTOPLL_CHECK 1 IN#PLL_FASTPLL_CHECK 1 IN#CLK1_DUTY_CYCLE 1 IN#PLL_ENHPLL_CHECK 1 IN#CLK2_MULTIPLY_BY 1 IN#DIV_FACTOR2 1 IN#DIV_FACTOR1 1 IN#DIV_FACTOR0 1 IN#LVDS_MODE_DATA_RATE_DIRTY 1 IN#GLOCK_COUNTER_EDIT 1 IN#CLK2_DUTY_CYCLE 1 IN#CLK0_DIVIDE_BY 1 IN#MULT_FACTOR2 1 IN#MULT_FACTOR1 1 IN#MULT_FACTOR0 1 IN#CLK0_MULTIPLY_BY 1 IN#USE_MIL_SPEED_GRADE 1 IN#CLK1_DIVIDE_BY 1,HIDDEN_MF_PORTS=MF#areset 1 MF#clk 1 MF#locked 1 MF#inclk 1,HIDDEN_PRIVATES=PT#GLOCKED_FEATURE_ENABLED 0 PT#SPREAD_FEATURE_ENABLED 0 PT#BANDWIDTH_FREQ_UNIT MHz PT#CUR_DEDICATED_CLK c0 PT#INCLK0_FREQ_EDIT 50.000 PT#BANDWIDTH_PRESET Low PT#PLL_LVDS_PLL_CHECK 0 PT#BANDWIDTH_USE_PRESET 0 PT#AVALON_USE_SEPARATE_SYSCLK NO PT#PLL_ENHPLL_CHECK 0 PT#OUTPUT_FREQ_UNIT2 MHz PT#OUTPUT_FREQ_UNIT1 MHz PT#OUTPUT_FREQ_UNIT0 MHz PT#PHASE_RECONFIG_FEATURE_ENABLED 1 PT#CREATE_CLKBAD_CHECK 0 PT#CLKSWITCH_CHECK 0 PT#INCLK1_FREQ_EDIT 100.000 PT#NORMAL_MODE_RADIO 1 PT#SRC_SYNCH_COMP_RADIO 0 PT#PLL_ARESET_CHECK 1 PT#LONG_SCAN_RADIO 1 PT#SCAN_FEATURE_ENABLED 1 PT#USE_CLK2 1 PT#PHASE_RECONFIG_INPUTS_CHECK 0 PT#USE_CLK1 1 PT#USE_CLK0 1 PT#PRIMARY_CLK_COMBO inclk0 PT#BANDWIDTH 1.000 PT#GLOCKED_COUNTER_EDIT_CHANGED 1 PT#PLL_FASTPLL_CHECK 0 PT#SPREAD_FREQ_UNIT KHz PT#PLL_AUTOPLL_CHECK 1 PT#LVDS_PHASE_SHIFT_UNIT2 deg PT#LVDS_PHASE_SHIFT_UNIT1 deg PT#OUTPUT_FREQ_MODE2 1 PT#LVDS_PHASE_SHIFT_UNIT0 deg PT#OUTPUT_FREQ_MODE1 1 PT#SWITCHOVER_FEATURE_ENABLED 0 PT#MIG_DEVICE_SPEED_GRADE Any PT#OUTPUT_FREQ_MODE0 1 PT#BANDWIDTH_FEATURE_ENABLED 1 PT#INCLK0_FREQ_UNIT_COMBO MHz PT#ZERO_DELAY_RADIO 0 PT#OUTPUT_FREQ2 25.00000000 PT#OUTPUT_FREQ1 30.00000000 PT#OUTPUT_FREQ0 30.00000000 PT#SHORT_SCAN_RADIO 0 PT#LVDS_MODE_DATA_RATE_DIRTY 0 PT#CUR_FBIN_CLK c0 PT#PLL_ADVANCED_PARAM_CHECK 0 PT#CLKBAD_SWITCHOVER_CHECK 0 PT#PHASE_SHIFT_STEP_ENABLED_CHECK 0 PT#DEVICE_SPEED_GRADE Any PT#PLL_FBMIMIC_CHECK 0 PT#LVDS_MODE_DATA_RATE {Not Available} PT#LOCKED_OUTPUT_CHECK 1 PT#SPREAD_PERCENT 0.000 PT#PHASE_SHIFT2 0.00000000 PT#PHASE_SHIFT1 -3.00000000 PT#DIV_FACTOR2 1 PT#PHASE_SHIFT0 0.00000000 PT#DIV_FACTOR1 1 PT#DIV_FACTOR0 1 PT#CNX_NO_COMPENSATE_RADIO 0 PT#USE_CLKENA2 0 PT#USE_CLKENA1 0 PT#USE_CLKENA0 0 PT#CREATE_INCLK1_CHECK 0 PT#GLOCK_COUNTER_EDIT 1048575 PT#INCLK1_FREQ_UNIT_COMBO MHz PT#EFF_OUTPUT_FREQ_VALUE2 25.000000 PT#EFF_OUTPUT_FREQ_VALUE1 30.000000 PT#EFF_OUTPUT_FREQ_VALUE0 30.000000 PT#SPREAD_FREQ 50.000 PT#USE_MIL_SPEED_GRADE 0 PT#EXPLICIT_SWITCHOVER_COUNTER 0 PT#STICKY_CLK4 0 PT#STICKY_CLK3 0 PT#STICKY_CLK2 1 PT#STICKY_CLK1 1 PT#STICKY_CLK0 1 PT#EXT_FEEDBACK_RADIO 0 PT#MIRROR_CLK2 0 PT#MIRROR_CLK1 0 PT#SWITCHOVER_COUNT_EDIT 1 PT#MIRROR_CLK0 0 PT#SELF_RESET_LOCK_LOSS 0 PT#PLL_PFDENA_CHECK 0 PT#INT_FEEDBACK__MODE_RADIO 1 PT#INCLK1_FREQ_EDIT_CHANGED 1 PT#SYNTH_WRAPPER_GEN_POSTFIX 0 PT#CLKLOSS_CHECK 0 PT#PHASE_SHIFT_UNIT2 deg PT#PHASE_SHIFT_UNIT1 ns PT#PHASE_SHIFT_UNIT0 deg PT#BANDWIDTH_USE_AUTO 1 PT#HAS_MANUAL_SWITCHOVER 1 PT#MULT_FACTOR2 1 PT#MULT_FACTOR1 1 PT#MULT_FACTOR0 1 PT#SPREAD_USE 0 PT#GLOCKED_MODE_CHECK 0 PT#DUTY_CYCLE2 50.00000000 PT#SACN_INPUTS_CHECK 0 PT#DUTY_CYCLE1 50.00000000 PT#INTENDED_DEVICE_FAMILY {MAX 10} PT#DUTY_CYCLE0 50.00000000 PT#PLL_TARGET_HARCOPY_CHECK 0 PT#INCLK1_FREQ_UNIT_CHANGED 1 PT#RECONFIG_FILE ALTPLL1706706006474040.mif PT#ACTIVECLK_CHECK 0,HIDDEN_USED_PORTS=UP#locked used UP#c2 used UP#c1 used UP#c0 used UP#areset used UP#inclk0 used,INCLK0_INPUT_FREQUENCY=20000,INCLK1_INPUT_FREQUENCY=,INTENDED_DEVICE_FAMILY=MAX 10,INVALID_LOCK_MULTIPLIER=,LOCK_HIGH=,LOCK_LOW=,OPERATION_MODE=NORMAL,PLL_TYPE=AUTO,PORT_ACTIVECLOCK=PORT_UNUSED,PORT_ARESET=PORT_USED,PORT_CLKBAD0=PORT_UNUSED,PORT_CLKBAD1=PORT_UNUSED,PORT_CLKLOSS=PORT_UNUSED,PORT_CLKSWITCH=PORT_UNUSED,PORT_CONFIGUPDATE=PORT_UNUSED,PORT_ENABLE0=,PORT_ENABLE1=,PORT_FBIN=PORT_UNUSED,PORT_FBOUT=,PORT_INCLK0=PORT_USED,PORT_INCLK1=PORT_UNUSED,PORT_LOCKED=PORT_USED,PORT_PFDENA=PORT_UNUSED,PORT_PHASECOUNTERSELECT=PORT_UNUSED,PORT_PHASEDONE=PORT_UNUSED,PORT_PHASESTEP=PORT_UNUSED,PORT_PHASEUPDOWN=PORT_UNUSED,PORT_PLLENA=PORT_UNUSED,PORT_SCANACLR=PORT_UNUSED,PORT_SCANCLK=PORT_UNUSED,PORT_SCANCLKENA=PORT_UNUSED,PORT_SCANDATA=PORT_UNUSED,PORT_SCANDATAOUT=PORT_UNUSED,PORT_SCANDONE=PORT_UNUSED,PORT_SCANREAD=PORT_UNUSED,PORT_SCANWRITE=PORT_UNUSED,PORT_SCLKOUT0=,PORT_SCLKOUT1=,PORT_VCOOVERRANGE=,PORT_VCOUNDERRANGE=,PORT_clk0=PORT_USED,PORT_clk1=PORT_USED,PORT_clk2=PORT_USED,PORT_clk3=PORT_UNUSED,PORT_clk4=PORT_UNUSED,PORT_clk5=PORT_UNUSED,PORT_clk6=,PORT_clk7=,PORT_clk8=,PORT_clk9=,PORT_clkena0=PORT_UNUSED,PORT_clkena1=PORT_UNUSED,PORT_clkena2=PORT_UNUSED,PORT_clkena3=PORT_UNUSED,PORT_clkena4=PORT_UNUSED,PORT_clkena5=PORT_UNUSED,PORT_extclk0=PORT_UNUSED,PORT_extclk1=PORT_UNUSED,PORT_extclk2=PORT_UNUSED,PORT_extclk3=PORT_UNUSED,PORT_extclkena0=,PORT_extclkena1=,PORT_extclkena2=,PORT_extclkena3=,PRIMARY_CLOCK=,QUALIFY_CONF_DONE=,SCAN_CHAIN=,SCAN_CHAIN_MIF_FILE=,SCLKOUT0_PHASE_SHIFT=,SCLKOUT1_PHASE_SHIFT=,SELF_RESET_ON_GATED_LOSS_LOCK=,SELF_RESET_ON_LOSS_LOCK=,SKIP_VCO=,SPREAD_FREQUENCY=,SWITCH_OVER_COUNTER=,SWITCH_OVER_ON_GATED_LOCK=,SWITCH_OVER_ON_LOSSCLK=,SWITCH_OVER_TYPE=,USING_FBMIMICBIDIR_PORT=,VALID_LOCK_MULTIPLIER=,VCO_DIVIDE_BY=,VCO_FREQUENCY_CONTROL=,VCO_MULTIPLY_BY=,VCO_PHASE_SHIFT_STEP=,WIDTH_CLOCK=5,WIDTH_PHASECOUNTERSELECT=)(altera_avalon_pio:25.1:bitClearingEdgeCapReg=false,bitModifyingOutReg=false,captureEdge=true,clockRate=50000000,derived_capture=true,derived_do_test_bench_wiring=false,derived_edge_type=ANY,derived_has_in=true,derived_has_irq=false,derived_has_out=false,derived_has_tri=false,derived_irq_type=NONE,direction=Input,edgeType=ANY,generateIRQ=false,irqType=EDGE,resetValue=0,simDoTestBenchWiring=false,simDrivenValue=0,width=8)(clock_source:25.1:clockFrequency=50000000,clockFrequencyKnown=true,inputClockFrequency=0,resetSynchronousEdges=NONE)(riscv_core:1.0:BaseAddress=0,HartId=0,MemBytes=8192)(altera_avalon_pio:25.1:bitClearingEdgeCapReg=false,bitModifyingOutReg=false,captureEdge=false,clockRate=50000000,derived_capture=false,derived_do_test_bench_wiring=false,derived_edge_type=NONE,derived_has_in=false,derived_has_irq=false,derived_has_out=true,derived_has_tri=false,derived_irq_type=NONE,direction=Output,edgeType=RISING,generateIRQ=false,irqType=LEVEL,resetValue=0,simDoTestBenchWiring=false,simDrivenValue=0,width=8)(altera_avalon_pio:25.1:bitClearingEdgeCapReg=false,bitModifyingOutReg=false,captureEdge=false,clockRate=50000000,derived_capture=false,derived_do_test_bench_wiring=false,derived_edge_type=NONE,derived_has_in=false,derived_has_irq=false,derived_has_out=true,derived_has_tri=false,derived_irq_type=NONE,direction=Output,edgeType=RISING,generateIRQ=false,irqType=LEVEL,resetValue=0,simDoTestBenchWiring=false,simDrivenValue=0,width=8)(altera_avalon_pio:25.1:bitClearingEdgeCapReg=false,bitModifyingOutReg=false,captureEdge=false,clockRate=50000000,derived_capture=false,derived_do_test_bench_wiring=false,derived_edge_type=NONE,derived_has_in=false,derived_has_irq=false,derived_has_out=true,derived_has_tri=false,derived_irq_type=NONE,direction=Output,edgeType=RISING,generateIRQ=false,irqType=LEVEL,resetValue=0,simDoTestBenchWiring=false,simDrivenValue=0,width=8)(altera_avalon_pio:25.1:bitClearingEdgeCapReg=false,bitModifyingOutReg=false,captureEdge=false,clockRate=50000000,derived_capture=false,derived_do_test_bench_wiring=false,derived_edge_type=NONE,derived_has_in=false,derived_has_irq=false,derived_has_out=true,derived_has_tri=false,derived_irq_type=NONE,direction=Output,edgeType=RISING,generateIRQ=false,irqType=LEVEL,resetValue=0,simDoTestBenchWiring=false,simDrivenValue=0,width=8)(altera_avalon_pio:25.1:bitClearingEdgeCapReg=false,bitModifyingOutReg=false,captureEdge=false,clockRate=50000000,derived_capture=false,derived_do_test_bench_wiring=false,derived_edge_type=NONE,derived_has_in=false,derived_has_irq=false,derived_has_out=true,derived_has_tri=false,derived_irq_type=NONE,direction=Output,edgeType=RISING,generateIRQ=false,irqType=LEVEL,resetValue=0,simDoTestBenchWiring=false,simDrivenValue=0,width=8)(altera_avalon_pio:25.1:bitClearingEdgeCapReg=false,bitModifyingOutReg=false,captureEdge=false,clockRate=50000000,derived_capture=false,derived_do_test_bench_wiring=false,derived_edge_type=NONE,derived_has_in=false,derived_has_irq=false,derived_has_out=true,derived_has_tri=false,derived_irq_type=NONE,direction=Output,edgeType=RISING,generateIRQ=false,irqType=LEVEL,resetValue=0,simDoTestBenchWiring=false,simDrivenValue=0,width=8)(jtag_controller_dtekv:1.0:)(altera_avalon_jtag_uart:25.1:FIFO_WIDTH=8,HEX_READ_DEPTH_STR=64,HEX_WRITE_DEPTH_STR=8192,RD_WIDTHU=6,WR_WIDTHU=13,allowMultipleConnections=false,avalonSpec=2.0,clkFreq=50000000,enableInteractiveInput=false,enableInteractiveOutput=false,hubInstanceID=0,legacySignalAllow=false,printingMethod=false,readBufferDepth=64,readIRQThreshold=8,read_le=ON,simInputCharacterStream=,simInteractiveOptions=NO_INTERACTIVE_WINDOWS,useRegistersForReadBuffer=false,useRegistersForWriteBuffer=false,useRelativePathForSimFile=false,writeBufferDepth=8192,writeIRQThreshold=8,write_le=ON)(altera_avalon_pio:25.1:bitClearingEdgeCapReg=false,bitModifyingOutReg=false,captureEdge=false,clockRate=50000000,derived_capture=false,derived_do_test_bench_wiring=false,derived_edge_type=NONE,derived_has_in=false,derived_has_irq=false,derived_has_out=true,derived_has_tri=false,derived_irq_type=NONE,direction=Output,edgeType=RISING,generateIRQ=false,irqType=LEVEL,resetValue=0,simDoTestBenchWiring=false,simDrivenValue=0,width=10)(altera_avalon_mutex:25.1:initialOwner=0,initialValue=0)(sdram_controller:1.0:)(altera_avalon_pio:25.1:bitClearingEdgeCapReg=false,bitModifyingOutReg=false,captureEdge=true,clockRate=50000000,derived_capture=true,derived_do_test_bench_wiring=false,derived_edge_type=ANY,derived_has_in=true,derived_has_irq=false,derived_has_out=false,derived_has_tri=false,derived_irq_type=NONE,direction=Input,edgeType=ANY,generateIRQ=false,irqType=EDGE,resetValue=0,simDoTestBenchWiring=false,simDrivenValue=0,width=10)(altera_avalon_timer:25.1:alwaysRun=false,counterSize=32,fixedPeriod=false,loadValue=999999,mult=2.0E-8,period=1000000,periodUnits=CLOCKS,periodUnitsString=clocks,resetOutput=false,slave_address_width=3,snapshot=true,systemFrequency=50000000,ticksPerSec=50.0,timeoutPulseOutput=false,timerPreset=FULL_FEATURED,valueInSecond=0.0,watchdogPulse=2)(altera_up_avalon_video_dual_clock_buffer:18.0:AUTO_CLOCK_STREAM_IN_CLOCK_RATE=30000000,AUTO_CLOCK_STREAM_OUT_CLOCK_RATE=25000000,AUTO_DEVICE_FAMILY=MAX 10,color_bits=10,color_planes=3)(altera_up_avalon_video_pixel_buffer_dma:18.0:AUTO_CLK_CLOCK_RATE=30000000,AUTO_DEVICE_FAMILY=MAX 10,addr_mode=Consecutive,back_start_address=33816576,color_space=8-bit RGB,image_height=240,image_width=320,start_address=33554432)(altera_up_avalon_video_rgb_resampler:18.0:AUTO_CLK_CLOCK_RATE=30000000,AUTO_DEVICE_FAMILY=MAX 10,alpha=1023,input_bits=8,input_planes=1,input_type=8-bit RGB,output_bits=10,output_planes=3,output_type=30-bit RGB)(altera_up_avalon_video_scaler:18.0:AUTO_CLK_CLOCK_RATE=30000000,AUTO_DEVICE_FAMILY=MAX 10,channel_size=2,color_bits=10,color_planes=3,height_in=240,height_out=480,height_scaling=2,include_channel=false,width_in=320,width_out=640,width_scaling=2)(altera_up_avalon_video_vga_controller:18.0:AUTO_CLK_CLOCK_RATE=25000000,AUTO_DEVICE_FAMILY=MAX 10,board=DE10-Lite,device=VGA Connector,resolution=VGA 640x480,underflow_flag=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x04000100,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x04000040,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x040000b0,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x04000010,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x04000050,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x04000060,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x04000070,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x04000080,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x04000090,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x040000a0,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x04000020,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x04000000,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x040000d0,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x0000,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x0000,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x040000c0,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x04000040,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x0000,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x04000040,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x0c000000,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x0c000000,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x0000,defaultConnection=false)(avalon_streaming:25.1:)(avalon_streaming:25.1:)(avalon_streaming:25.1:)(avalon_streaming:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)"
+   parameterizationKey="riscv_system:1.0:AUTO_CLK_CLOCK_DOMAIN=-1,AUTO_CLK_CLOCK_RATE=-1,AUTO_CLK_RESET_DOMAIN=-1,AUTO_DEVICE=10M50DAF484C7G,AUTO_DEVICE_FAMILY=MAX 10,AUTO_DEVICE_SPEEDGRADE=7,AUTO_GENERATION_ID=1795860673,AUTO_UNIQUE_ID=(altpll:25.1:AUTO_DEVICE_FAMILY=MAX 10,AUTO_INCLK_INTERFACE_CLOCK_RATE=50000000,AVALON_USE_SEPARATE_SYSCLK=NO,BANDWIDTH=,BANDWIDTH_TYPE=AUTO,CLK0_DIVIDE_BY=5,CLK0_DUTY_CYCLE=50,CLK0_MULTIPLY_BY=3,CLK0_PHASE_SHIFT=0,CLK1_DIVIDE_BY=5,CLK1_DUTY_CYCLE=50,CLK1_MULTIPLY_BY=3,CLK1_PHASE_SHIFT=-3000,CLK2_DIVIDE_BY=2,CLK2_DUTY_CYCLE=50,CLK2_MULTIPLY_BY=1,CLK2_PHASE_SHIFT=0,CLK3_DIVIDE_BY=,CLK3_DUTY_CYCLE=,CLK3_MULTIPLY_BY=,CLK3_PHASE_SHIFT=,CLK4_DIVIDE_BY=,CLK4_DUTY_CYCLE=,CLK4_MULTIPLY_BY=,CLK4_PHASE_SHIFT=,CLK5_DIVIDE_BY=,CLK5_DUTY_CYCLE=,CLK5_MULTIPLY_BY=,CLK5_PHASE_SHIFT=,CLK6_DIVIDE_BY=,CLK6_DUTY_CYCLE=,CLK6_MULTIPLY_BY=,CLK6_PHASE_SHIFT=,CLK7_DIVIDE_BY=,CLK7_DUTY_CYCLE=,CLK7_MULTIPLY_BY=,CLK7_PHASE_SHIFT=,CLK8_DIVIDE_BY=,CLK8_DUTY_CYCLE=,CLK8_MULTIPLY_BY=,CLK8_PHASE_SHIFT=,CLK9_DIVIDE_BY=,CLK9_DUTY_CYCLE=,CLK9_MULTIPLY_BY=,CLK9_PHASE_SHIFT=,COMPENSATE_CLOCK=CLK0,DOWN_SPREAD=,DPA_DIVIDER=,DPA_DIVIDE_BY=,DPA_MULTIPLY_BY=,ENABLE_SWITCH_OVER_COUNTER=,EXTCLK0_DIVIDE_BY=,EXTCLK0_DUTY_CYCLE=,EXTCLK0_MULTIPLY_BY=,EXTCLK0_PHASE_SHIFT=,EXTCLK1_DIVIDE_BY=,EXTCLK1_DUTY_CYCLE=,EXTCLK1_MULTIPLY_BY=,EXTCLK1_PHASE_SHIFT=,EXTCLK2_DIVIDE_BY=,EXTCLK2_DUTY_CYCLE=,EXTCLK2_MULTIPLY_BY=,EXTCLK2_PHASE_SHIFT=,EXTCLK3_DIVIDE_BY=,EXTCLK3_DUTY_CYCLE=,EXTCLK3_MULTIPLY_BY=,EXTCLK3_PHASE_SHIFT=,FEEDBACK_SOURCE=,GATE_LOCK_COUNTER=,GATE_LOCK_SIGNAL=,HIDDEN_CONSTANTS=CT#CLK2_DIVIDE_BY 2 CT#PORT_clk5 PORT_UNUSED CT#PORT_clk4 PORT_UNUSED CT#PORT_clk3 PORT_UNUSED CT#PORT_clk2 PORT_USED CT#PORT_clk1 PORT_USED CT#PORT_clk0 PORT_USED CT#CLK0_MULTIPLY_BY 3 CT#PORT_SCANWRITE PORT_UNUSED CT#PORT_SCANACLR PORT_UNUSED CT#PORT_PFDENA PORT_UNUSED CT#PORT_PLLENA PORT_UNUSED CT#PORT_SCANDATA PORT_UNUSED CT#PORT_SCANCLKENA PORT_UNUSED CT#WIDTH_CLOCK 5 CT#PORT_SCANDATAOUT PORT_UNUSED CT#LPM_TYPE altpll CT#PLL_TYPE AUTO CT#CLK0_PHASE_SHIFT 0 CT#CLK1_DUTY_CYCLE 50 CT#PORT_PHASEDONE PORT_UNUSED CT#OPERATION_MODE NORMAL CT#PORT_CONFIGUPDATE PORT_UNUSED CT#CLK1_MULTIPLY_BY 3 CT#COMPENSATE_CLOCK CLK0 CT#PORT_CLKSWITCH PORT_UNUSED CT#INCLK0_INPUT_FREQUENCY 20000 CT#PORT_SCANDONE PORT_UNUSED CT#PORT_CLKLOSS PORT_UNUSED CT#PORT_INCLK1 PORT_UNUSED CT#AVALON_USE_SEPARATE_SYSCLK NO CT#PORT_INCLK0 PORT_USED CT#PORT_clkena5 PORT_UNUSED CT#PORT_clkena4 PORT_UNUSED CT#PORT_clkena3 PORT_UNUSED CT#PORT_clkena2 PORT_UNUSED CT#PORT_clkena1 PORT_UNUSED CT#PORT_clkena0 PORT_UNUSED CT#CLK1_PHASE_SHIFT -3000 CT#PORT_ARESET PORT_USED CT#BANDWIDTH_TYPE AUTO CT#CLK2_MULTIPLY_BY 1 CT#INTENDED_DEVICE_FAMILY {MAX 10} CT#PORT_SCANREAD PORT_UNUSED CT#CLK2_DUTY_CYCLE 50 CT#PORT_PHASESTEP PORT_UNUSED CT#PORT_SCANCLK PORT_UNUSED CT#PORT_CLKBAD1 PORT_UNUSED CT#PORT_CLKBAD0 PORT_UNUSED CT#PORT_FBIN PORT_UNUSED CT#PORT_PHASEUPDOWN PORT_UNUSED CT#PORT_extclk3 PORT_UNUSED CT#PORT_extclk2 PORT_UNUSED CT#PORT_extclk1 PORT_UNUSED CT#PORT_PHASECOUNTERSELECT PORT_UNUSED CT#PORT_extclk0 PORT_UNUSED CT#PORT_ACTIVECLOCK PORT_UNUSED CT#CLK2_PHASE_SHIFT 0 CT#CLK0_DUTY_CYCLE 50 CT#CLK0_DIVIDE_BY 5 CT#CLK1_DIVIDE_BY 5 CT#PORT_LOCKED PORT_USED,HIDDEN_CUSTOM_ELABORATION=altpll_avalon_elaboration,HIDDEN_CUSTOM_POST_EDIT=altpll_avalon_post_edit,HIDDEN_IF_PORTS=IF#phasecounterselect {input 3} IF#locked {output 0} IF#reset {input 0} IF#clk {input 0} IF#phaseupdown {input 0} IF#scandone {output 0} IF#readdata {output 32} IF#write {input 0} IF#scanclk {input 0} IF#phasedone {output 0} IF#c4 {output 0} IF#c3 {output 0} IF#c2 {output 0} IF#address {input 2} IF#c1 {output 0} IF#c0 {output 0} IF#writedata {input 32} IF#read {input 0} IF#areset {input 0} IF#scanclkena {input 0} IF#scandataout {output 0} IF#configupdate {input 0} IF#phasestep {input 0} IF#scandata {input 0},HIDDEN_IS_FIRST_EDIT=0,HIDDEN_IS_NUMERIC=IN#WIDTH_CLOCK 1 IN#CLK0_DUTY_CYCLE 1 IN#CLK2_DIVIDE_BY 1 IN#PLL_TARGET_HARCOPY_CHECK 1 IN#CLK1_MULTIPLY_BY 1 IN#SWITCHOVER_COUNT_EDIT 1 IN#INCLK0_INPUT_FREQUENCY 1 IN#PLL_LVDS_PLL_CHECK 1 IN#PLL_AUTOPLL_CHECK 1 IN#PLL_FASTPLL_CHECK 1 IN#CLK1_DUTY_CYCLE 1 IN#PLL_ENHPLL_CHECK 1 IN#CLK2_MULTIPLY_BY 1 IN#DIV_FACTOR2 1 IN#DIV_FACTOR1 1 IN#DIV_FACTOR0 1 IN#LVDS_MODE_DATA_RATE_DIRTY 1 IN#GLOCK_COUNTER_EDIT 1 IN#CLK2_DUTY_CYCLE 1 IN#CLK0_DIVIDE_BY 1 IN#MULT_FACTOR2 1 IN#MULT_FACTOR1 1 IN#MULT_FACTOR0 1 IN#CLK0_MULTIPLY_BY 1 IN#USE_MIL_SPEED_GRADE 1 IN#CLK1_DIVIDE_BY 1,HIDDEN_MF_PORTS=MF#areset 1 MF#clk 1 MF#locked 1 MF#inclk 1,HIDDEN_PRIVATES=PT#GLOCKED_FEATURE_ENABLED 0 PT#SPREAD_FEATURE_ENABLED 0 PT#BANDWIDTH_FREQ_UNIT MHz PT#CUR_DEDICATED_CLK c0 PT#INCLK0_FREQ_EDIT 50.000 PT#BANDWIDTH_PRESET Low PT#PLL_LVDS_PLL_CHECK 0 PT#BANDWIDTH_USE_PRESET 0 PT#AVALON_USE_SEPARATE_SYSCLK NO PT#PLL_ENHPLL_CHECK 0 PT#OUTPUT_FREQ_UNIT2 MHz PT#OUTPUT_FREQ_UNIT1 MHz PT#OUTPUT_FREQ_UNIT0 MHz PT#PHASE_RECONFIG_FEATURE_ENABLED 1 PT#CREATE_CLKBAD_CHECK 0 PT#CLKSWITCH_CHECK 0 PT#INCLK1_FREQ_EDIT 100.000 PT#NORMAL_MODE_RADIO 1 PT#SRC_SYNCH_COMP_RADIO 0 PT#PLL_ARESET_CHECK 1 PT#LONG_SCAN_RADIO 1 PT#SCAN_FEATURE_ENABLED 1 PT#USE_CLK2 1 PT#PHASE_RECONFIG_INPUTS_CHECK 0 PT#USE_CLK1 1 PT#USE_CLK0 1 PT#PRIMARY_CLK_COMBO inclk0 PT#BANDWIDTH 1.000 PT#GLOCKED_COUNTER_EDIT_CHANGED 1 PT#PLL_FASTPLL_CHECK 0 PT#SPREAD_FREQ_UNIT KHz PT#PLL_AUTOPLL_CHECK 1 PT#LVDS_PHASE_SHIFT_UNIT2 deg PT#LVDS_PHASE_SHIFT_UNIT1 deg PT#OUTPUT_FREQ_MODE2 1 PT#LVDS_PHASE_SHIFT_UNIT0 deg PT#OUTPUT_FREQ_MODE1 1 PT#SWITCHOVER_FEATURE_ENABLED 0 PT#MIG_DEVICE_SPEED_GRADE Any PT#OUTPUT_FREQ_MODE0 1 PT#BANDWIDTH_FEATURE_ENABLED 1 PT#INCLK0_FREQ_UNIT_COMBO MHz PT#ZERO_DELAY_RADIO 0 PT#OUTPUT_FREQ2 25.00000000 PT#OUTPUT_FREQ1 30.00000000 PT#OUTPUT_FREQ0 30.00000000 PT#SHORT_SCAN_RADIO 0 PT#LVDS_MODE_DATA_RATE_DIRTY 0 PT#CUR_FBIN_CLK c0 PT#PLL_ADVANCED_PARAM_CHECK 0 PT#CLKBAD_SWITCHOVER_CHECK 0 PT#PHASE_SHIFT_STEP_ENABLED_CHECK 0 PT#DEVICE_SPEED_GRADE Any PT#PLL_FBMIMIC_CHECK 0 PT#LVDS_MODE_DATA_RATE {Not Available} PT#LOCKED_OUTPUT_CHECK 1 PT#SPREAD_PERCENT 0.000 PT#PHASE_SHIFT2 0.00000000 PT#PHASE_SHIFT1 -3.00000000 PT#DIV_FACTOR2 1 PT#PHASE_SHIFT0 0.00000000 PT#DIV_FACTOR1 1 PT#DIV_FACTOR0 1 PT#CNX_NO_COMPENSATE_RADIO 0 PT#USE_CLKENA2 0 PT#USE_CLKENA1 0 PT#USE_CLKENA0 0 PT#CREATE_INCLK1_CHECK 0 PT#GLOCK_COUNTER_EDIT 1048575 PT#INCLK1_FREQ_UNIT_COMBO MHz PT#EFF_OUTPUT_FREQ_VALUE2 25.000000 PT#EFF_OUTPUT_FREQ_VALUE1 30.000000 PT#EFF_OUTPUT_FREQ_VALUE0 30.000000 PT#SPREAD_FREQ 50.000 PT#USE_MIL_SPEED_GRADE 0 PT#EXPLICIT_SWITCHOVER_COUNTER 0 PT#STICKY_CLK4 0 PT#STICKY_CLK3 0 PT#STICKY_CLK2 1 PT#STICKY_CLK1 1 PT#STICKY_CLK0 1 PT#EXT_FEEDBACK_RADIO 0 PT#MIRROR_CLK2 0 PT#MIRROR_CLK1 0 PT#SWITCHOVER_COUNT_EDIT 1 PT#MIRROR_CLK0 0 PT#SELF_RESET_LOCK_LOSS 0 PT#PLL_PFDENA_CHECK 0 PT#INT_FEEDBACK__MODE_RADIO 1 PT#INCLK1_FREQ_EDIT_CHANGED 1 PT#SYNTH_WRAPPER_GEN_POSTFIX 0 PT#CLKLOSS_CHECK 0 PT#PHASE_SHIFT_UNIT2 deg PT#PHASE_SHIFT_UNIT1 ns PT#PHASE_SHIFT_UNIT0 deg PT#BANDWIDTH_USE_AUTO 1 PT#HAS_MANUAL_SWITCHOVER 1 PT#MULT_FACTOR2 1 PT#MULT_FACTOR1 1 PT#MULT_FACTOR0 1 PT#SPREAD_USE 0 PT#GLOCKED_MODE_CHECK 0 PT#DUTY_CYCLE2 50.00000000 PT#SACN_INPUTS_CHECK 0 PT#DUTY_CYCLE1 50.00000000 PT#INTENDED_DEVICE_FAMILY {MAX 10} PT#DUTY_CYCLE0 50.00000000 PT#PLL_TARGET_HARCOPY_CHECK 0 PT#INCLK1_FREQ_UNIT_CHANGED 1 PT#RECONFIG_FILE ALTPLL1706706006474040.mif PT#ACTIVECLK_CHECK 0,HIDDEN_USED_PORTS=UP#locked used UP#c2 used UP#c1 used UP#c0 used UP#areset used UP#inclk0 used,INCLK0_INPUT_FREQUENCY=20000,INCLK1_INPUT_FREQUENCY=,INTENDED_DEVICE_FAMILY=MAX 10,INVALID_LOCK_MULTIPLIER=,LOCK_HIGH=,LOCK_LOW=,OPERATION_MODE=NORMAL,PLL_TYPE=AUTO,PORT_ACTIVECLOCK=PORT_UNUSED,PORT_ARESET=PORT_USED,PORT_CLKBAD0=PORT_UNUSED,PORT_CLKBAD1=PORT_UNUSED,PORT_CLKLOSS=PORT_UNUSED,PORT_CLKSWITCH=PORT_UNUSED,PORT_CONFIGUPDATE=PORT_UNUSED,PORT_ENABLE0=,PORT_ENABLE1=,PORT_FBIN=PORT_UNUSED,PORT_FBOUT=,PORT_INCLK0=PORT_USED,PORT_INCLK1=PORT_UNUSED,PORT_LOCKED=PORT_USED,PORT_PFDENA=PORT_UNUSED,PORT_PHASECOUNTERSELECT=PORT_UNUSED,PORT_PHASEDONE=PORT_UNUSED,PORT_PHASESTEP=PORT_UNUSED,PORT_PHASEUPDOWN=PORT_UNUSED,PORT_PLLENA=PORT_UNUSED,PORT_SCANACLR=PORT_UNUSED,PORT_SCANCLK=PORT_UNUSED,PORT_SCANCLKENA=PORT_UNUSED,PORT_SCANDATA=PORT_UNUSED,PORT_SCANDATAOUT=PORT_UNUSED,PORT_SCANDONE=PORT_UNUSED,PORT_SCANREAD=PORT_UNUSED,PORT_SCANWRITE=PORT_UNUSED,PORT_SCLKOUT0=,PORT_SCLKOUT1=,PORT_VCOOVERRANGE=,PORT_VCOUNDERRANGE=,PORT_clk0=PORT_USED,PORT_clk1=PORT_USED,PORT_clk2=PORT_USED,PORT_clk3=PORT_UNUSED,PORT_clk4=PORT_UNUSED,PORT_clk5=PORT_UNUSED,PORT_clk6=,PORT_clk7=,PORT_clk8=,PORT_clk9=,PORT_clkena0=PORT_UNUSED,PORT_clkena1=PORT_UNUSED,PORT_clkena2=PORT_UNUSED,PORT_clkena3=PORT_UNUSED,PORT_clkena4=PORT_UNUSED,PORT_clkena5=PORT_UNUSED,PORT_extclk0=PORT_UNUSED,PORT_extclk1=PORT_UNUSED,PORT_extclk2=PORT_UNUSED,PORT_extclk3=PORT_UNUSED,PORT_extclkena0=,PORT_extclkena1=,PORT_extclkena2=,PORT_extclkena3=,PRIMARY_CLOCK=,QUALIFY_CONF_DONE=,SCAN_CHAIN=,SCAN_CHAIN_MIF_FILE=,SCLKOUT0_PHASE_SHIFT=,SCLKOUT1_PHASE_SHIFT=,SELF_RESET_ON_GATED_LOSS_LOCK=,SELF_RESET_ON_LOSS_LOCK=,SKIP_VCO=,SPREAD_FREQUENCY=,SWITCH_OVER_COUNTER=,SWITCH_OVER_ON_GATED_LOCK=,SWITCH_OVER_ON_LOSSCLK=,SWITCH_OVER_TYPE=,USING_FBMIMICBIDIR_PORT=,VALID_LOCK_MULTIPLIER=,VCO_DIVIDE_BY=,VCO_FREQUENCY_CONTROL=,VCO_MULTIPLY_BY=,VCO_PHASE_SHIFT_STEP=,WIDTH_CLOCK=5,WIDTH_PHASECOUNTERSELECT=)(altera_avalon_pio:25.1:bitClearingEdgeCapReg=false,bitModifyingOutReg=false,captureEdge=true,clockRate=50000000,derived_capture=true,derived_do_test_bench_wiring=false,derived_edge_type=ANY,derived_has_in=true,derived_has_irq=false,derived_has_out=false,derived_has_tri=false,derived_irq_type=NONE,direction=Input,edgeType=ANY,generateIRQ=false,irqType=EDGE,resetValue=0,simDoTestBenchWiring=false,simDrivenValue=0,width=8)(clock_source:25.1:clockFrequency=50000000,clockFrequencyKnown=true,inputClockFrequency=0,resetSynchronousEdges=NONE)(riscv_core:1.0:BaseAddress=0,HartId=0,MemBytes=8192)(altera_avalon_pio:25.1:bitClearingEdgeCapReg=false,bitModifyingOutReg=false,captureEdge=false,clockRate=50000000,derived_capture=false,derived_do_test_bench_wiring=false,derived_edge_type=NONE,derived_has_in=false,derived_has_irq=false,derived_has_out=true,derived_has_tri=false,derived_irq_type=NONE,direction=Output,edgeType=RISING,generateIRQ=false,irqType=LEVEL,resetValue=0,simDoTestBenchWiring=false,simDrivenValue=0,width=8)(altera_avalon_pio:25.1:bitClearingEdgeCapReg=false,bitModifyingOutReg=false,captureEdge=false,clockRate=50000000,derived_capture=false,derived_do_test_bench_wiring=false,derived_edge_type=NONE,derived_has_in=false,derived_has_irq=false,derived_has_out=true,derived_has_tri=false,derived_irq_type=NONE,direction=Output,edgeType=RISING,generateIRQ=false,irqType=LEVEL,resetValue=0,simDoTestBenchWiring=false,simDrivenValue=0,width=8)(altera_avalon_pio:25.1:bitClearingEdgeCapReg=false,bitModifyingOutReg=false,captureEdge=false,clockRate=50000000,derived_capture=false,derived_do_test_bench_wiring=false,derived_edge_type=NONE,derived_has_in=false,derived_has_irq=false,derived_has_out=true,derived_has_tri=false,derived_irq_type=NONE,direction=Output,edgeType=RISING,generateIRQ=false,irqType=LEVEL,resetValue=0,simDoTestBenchWiring=false,simDrivenValue=0,width=8)(altera_avalon_pio:25.1:bitClearingEdgeCapReg=false,bitModifyingOutReg=false,captureEdge=false,clockRate=50000000,derived_capture=false,derived_do_test_bench_wiring=false,derived_edge_type=NONE,derived_has_in=false,derived_has_irq=false,derived_has_out=true,derived_has_tri=false,derived_irq_type=NONE,direction=Output,edgeType=RISING,generateIRQ=false,irqType=LEVEL,resetValue=0,simDoTestBenchWiring=false,simDrivenValue=0,width=8)(altera_avalon_pio:25.1:bitClearingEdgeCapReg=false,bitModifyingOutReg=false,captureEdge=false,clockRate=50000000,derived_capture=false,derived_do_test_bench_wiring=false,derived_edge_type=NONE,derived_has_in=false,derived_has_irq=false,derived_has_out=true,derived_has_tri=false,derived_irq_type=NONE,direction=Output,edgeType=RISING,generateIRQ=false,irqType=LEVEL,resetValue=0,simDoTestBenchWiring=false,simDrivenValue=0,width=8)(altera_avalon_pio:25.1:bitClearingEdgeCapReg=false,bitModifyingOutReg=false,captureEdge=false,clockRate=50000000,derived_capture=false,derived_do_test_bench_wiring=false,derived_edge_type=NONE,derived_has_in=false,derived_has_irq=false,derived_has_out=true,derived_has_tri=false,derived_irq_type=NONE,direction=Output,edgeType=RISING,generateIRQ=false,irqType=LEVEL,resetValue=0,simDoTestBenchWiring=false,simDrivenValue=0,width=8)(jtag_controller_dtekv:1.0:)(altera_avalon_jtag_uart:25.1:FIFO_WIDTH=8,HEX_READ_DEPTH_STR=64,HEX_WRITE_DEPTH_STR=8192,RD_WIDTHU=6,WR_WIDTHU=13,allowMultipleConnections=false,avalonSpec=2.0,clkFreq=50000000,enableInteractiveInput=false,enableInteractiveOutput=false,hubInstanceID=0,legacySignalAllow=false,printingMethod=false,readBufferDepth=64,readIRQThreshold=8,read_le=ON,simInputCharacterStream=,simInteractiveOptions=NO_INTERACTIVE_WINDOWS,useRegistersForReadBuffer=false,useRegistersForWriteBuffer=false,useRelativePathForSimFile=false,writeBufferDepth=8192,writeIRQThreshold=8,write_le=ON)(altera_avalon_pio:25.1:bitClearingEdgeCapReg=false,bitModifyingOutReg=false,captureEdge=false,clockRate=50000000,derived_capture=false,derived_do_test_bench_wiring=false,derived_edge_type=NONE,derived_has_in=false,derived_has_irq=false,derived_has_out=true,derived_has_tri=false,derived_irq_type=NONE,direction=Output,edgeType=RISING,generateIRQ=false,irqType=LEVEL,resetValue=0,simDoTestBenchWiring=false,simDrivenValue=0,width=10)(altera_avalon_mutex:25.1:initialOwner=0,initialValue=0)(sdram_controller:1.0:)(altera_avalon_pio:25.1:bitClearingEdgeCapReg=false,bitModifyingOutReg=false,captureEdge=true,clockRate=50000000,derived_capture=true,derived_do_test_bench_wiring=false,derived_edge_type=ANY,derived_has_in=true,derived_has_irq=false,derived_has_out=false,derived_has_tri=false,derived_irq_type=NONE,direction=Input,edgeType=ANY,generateIRQ=false,irqType=EDGE,resetValue=0,simDoTestBenchWiring=false,simDrivenValue=0,width=10)(altera_avalon_timer:25.1:alwaysRun=false,counterSize=32,fixedPeriod=false,loadValue=999999,mult=2.0E-8,period=1000000,periodUnits=CLOCKS,periodUnitsString=clocks,resetOutput=false,slave_address_width=3,snapshot=true,systemFrequency=50000000,ticksPerSec=50.0,timeoutPulseOutput=false,timerPreset=FULL_FEATURED,valueInSecond=0.0,watchdogPulse=2)(altera_up_avalon_video_dual_clock_buffer:18.0:AUTO_CLOCK_STREAM_IN_CLOCK_RATE=30000000,AUTO_CLOCK_STREAM_OUT_CLOCK_RATE=25000000,AUTO_DEVICE_FAMILY=MAX 10,color_bits=10,color_planes=3)(altera_up_avalon_video_pixel_buffer_dma:18.0:AUTO_CLK_CLOCK_RATE=30000000,AUTO_DEVICE_FAMILY=MAX 10,addr_mode=Consecutive,back_start_address=33816576,color_space=8-bit RGB,image_height=240,image_width=320,start_address=33554432)(altera_up_avalon_video_rgb_resampler:18.0:AUTO_CLK_CLOCK_RATE=30000000,AUTO_DEVICE_FAMILY=MAX 10,alpha=1023,input_bits=8,input_planes=1,input_type=8-bit RGB,output_bits=10,output_planes=3,output_type=30-bit RGB)(altera_up_avalon_video_scaler:18.0:AUTO_CLK_CLOCK_RATE=30000000,AUTO_DEVICE_FAMILY=MAX 10,channel_size=2,color_bits=10,color_planes=3,height_in=240,height_out=480,height_scaling=2,include_channel=false,width_in=320,width_out=640,width_scaling=2)(altera_up_avalon_video_vga_controller:18.0:AUTO_CLK_CLOCK_RATE=25000000,AUTO_DEVICE_FAMILY=MAX 10,board=DE10-Lite,device=VGA Connector,resolution=VGA 640x480,underflow_flag=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x04000100,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x04000040,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x040000b0,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x04000010,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x04000050,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x04000060,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x04000070,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x04000080,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x04000090,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x040000a0,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x04000020,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x04000000,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x040000d0,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x0000,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x0000,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x040000c0,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x04000040,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x0000,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x04000040,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x0c000000,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x0c000000,defaultConnection=false)(avalon:25.1:arbitrationPriority=1,baseAddress=0x0000,defaultConnection=false)(avalon_streaming:25.1:)(avalon_streaming:25.1:)(avalon_streaming:25.1:)(avalon_streaming:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(clock:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)(reset:25.1:)"
    instancePathKey="riscv_system"
    kind="riscv_system"
    version="1.0"
    name="riscv_system">
   <parameter name="AUTO_CLK_CLOCK_RATE" value="-1" />
-  <parameter name="AUTO_GENERATION_ID" value="1795634110" />
+  <parameter name="AUTO_GENERATION_ID" value="1795860673" />
   <parameter name="AUTO_DEVICE" value="10M50DAF484C7G" />
   <parameter name="AUTO_DEVICE_FAMILY" value="MAX 10" />
   <parameter name="AUTO_CLK_RESET_DOMAIN" value="-1" />
@@ -1372,10 +1372,10 @@
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter">Inserting channel_adapter: channel_adapter_0</message>
-   <message level="Debug" culprit="avalon_st_adapter.clk_bridge_0">Timing: ELA:1/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter.rst_bridge_0">Timing: ELA:2/0.000s/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter.channel_adapter_0">Timing: ELA:1/0.025s</message>
-   <message level="Debug" culprit="avalon_st_adapter">Timing: COM:3/0.041s/0.055s</message>
+   <message level="Debug" culprit="avalon_st_adapter.clk_bridge_0">Timing: ELA:1/0.001s</message>
+   <message level="Debug" culprit="avalon_st_adapter.rst_bridge_0">Timing: ELA:2/0.000s/0.001s</message>
+   <message level="Debug" culprit="avalon_st_adapter.channel_adapter_0">Timing: ELA:1/0.058s</message>
+   <message level="Debug" culprit="avalon_st_adapter">Timing: COM:3/0.242s/0.599s</message>
    <message
        level="Debug"
        culprit="com_altera_sopcmodel_transforms_avalonst_AvalonStreamingTransform"><![CDATA[After transform: <b>24</b> modules, <b>75</b> connections]]></message>
@@ -1421,19 +1421,19 @@
    <message level="Debug" culprit="riscv_system"><![CDATA["<b>riscv_system</b>" reuses <b>altera_reset_controller</b> "<b>submodules/altera_reset_controller</b>"]]></message>
    <message level="Debug" culprit="riscv_system">queue size: 25 starting:altpll "submodules/riscv_system_altpll_0"</message>
    <message level="Debug">set ALTERA_HW_TCL_KEEP_TEMP_FILES=1 to retain temp files</message>
-   <message level="Debug">Command: /opt/altera_lite/25.1std/quartus/linux64/quartus_map not_a_project --generate_hdl_interface=/tmp/alt0782_8356869807943720521.dir/0002_sopcgen/riscv_system_altpll_0.v --source=/tmp/alt0782_8356869807943720521.dir/0002_sopcgen/riscv_system_altpll_0.v --set=HDL_INTERFACE_OUTPUT_PATH=/tmp/alt0782_8356869807943720521.dir/0003_sopcqmap/ --ini=disable_check_quartus_compatibility_qsys_only=on</message>
-   <message level="Debug">Command took 5.202s</message>
+   <message level="Debug">Command: /opt/altera_lite/25.1std/quartus/linux64/quartus_map not_a_project --generate_hdl_interface=/tmp/alt0785_3241353575807546284.dir/0002_sopcgen/riscv_system_altpll_0.v --source=/tmp/alt0785_3241353575807546284.dir/0002_sopcgen/riscv_system_altpll_0.v --set=HDL_INTERFACE_OUTPUT_PATH=/tmp/alt0785_3241353575807546284.dir/0003_sopcqmap/ --ini=disable_check_quartus_compatibility_qsys_only=on</message>
+   <message level="Debug">Command took 15.172s</message>
    <message level="Info" culprit="altpll_0"><![CDATA["<b>riscv_system</b>" instantiated <b>altpll</b> "<b>altpll_0</b>"]]></message>
    <message level="Debug" culprit="riscv_system">queue size: 24 starting:altera_avalon_pio "submodules/riscv_system_button"</message>
    <message level="Info" culprit="button">Starting RTL generation for module 'riscv_system_button'</message>
-   <message level="Info" culprit="button">  Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64/perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64/perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=riscv_system_button --dir=/tmp/alt0782_8356869807943720521.dir/0004_button_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0782_8356869807943720521.dir/0004_button_gen//riscv_system_button_component_configuration.pl  --do_build_sim=0  ]</message>
+   <message level="Info" culprit="button">  Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64/perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64/perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=riscv_system_button --dir=/tmp/alt0785_3241353575807546284.dir/0004_button_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0785_3241353575807546284.dir/0004_button_gen//riscv_system_button_component_configuration.pl  --do_build_sim=0  ]</message>
    <message level="Info" culprit="button">Done RTL generation for module 'riscv_system_button'</message>
    <message level="Info" culprit="button"><![CDATA["<b>riscv_system</b>" instantiated <b>altera_avalon_pio</b> "<b>button</b>"]]></message>
    <message level="Debug" culprit="riscv_system">queue size: 23 starting:riscv_core "submodules/riscv_top"</message>
    <message level="Info" culprit="riscv_0"><![CDATA["<b>riscv_system</b>" instantiated <b>riscv_core</b> "<b>riscv_0</b>"]]></message>
    <message level="Debug" culprit="riscv_system">queue size: 22 starting:altera_avalon_pio "submodules/riscv_system_hex0"</message>
    <message level="Info" culprit="hex0">Starting RTL generation for module 'riscv_system_hex0'</message>
-   <message level="Info" culprit="hex0">  Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64/perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64/perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=riscv_system_hex0 --dir=/tmp/alt0782_8356869807943720521.dir/0006_hex0_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0782_8356869807943720521.dir/0006_hex0_gen//riscv_system_hex0_component_configuration.pl  --do_build_sim=0  ]</message>
+   <message level="Info" culprit="hex0">  Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64/perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64/perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=riscv_system_hex0 --dir=/tmp/alt0785_3241353575807546284.dir/0006_hex0_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0785_3241353575807546284.dir/0006_hex0_gen//riscv_system_hex0_component_configuration.pl  --do_build_sim=0  ]</message>
    <message level="Info" culprit="hex0">Done RTL generation for module 'riscv_system_hex0'</message>
    <message level="Info" culprit="hex0"><![CDATA["<b>riscv_system</b>" instantiated <b>altera_avalon_pio</b> "<b>hex0</b>"]]></message>
    <message level="Debug" culprit="riscv_system">queue size: 16 starting:jtag_controller_dtekv "submodules/jtag_controller"</message>
@@ -1442,24 +1442,24 @@
    <message level="Info" culprit="jtag_uart_0"><![CDATA["<b>riscv_system</b>" instantiated <b>altera_avalon_jtag_uart</b> "<b>jtag_uart_0</b>"]]></message>
    <message level="Debug" culprit="riscv_system">queue size: 14 starting:altera_avalon_pio "submodules/riscv_system_leds"</message>
    <message level="Info" culprit="leds">Starting RTL generation for module 'riscv_system_leds'</message>
-   <message level="Info" culprit="leds">  Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64/perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64/perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=riscv_system_leds --dir=/tmp/alt0782_8356869807943720521.dir/0009_leds_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0782_8356869807943720521.dir/0009_leds_gen//riscv_system_leds_component_configuration.pl  --do_build_sim=0  ]</message>
+   <message level="Info" culprit="leds">  Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64/perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64/perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=riscv_system_leds --dir=/tmp/alt0785_3241353575807546284.dir/0009_leds_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0785_3241353575807546284.dir/0009_leds_gen//riscv_system_leds_component_configuration.pl  --do_build_sim=0  ]</message>
    <message level="Info" culprit="leds">Done RTL generation for module 'riscv_system_leds'</message>
    <message level="Info" culprit="leds"><![CDATA["<b>riscv_system</b>" instantiated <b>altera_avalon_pio</b> "<b>leds</b>"]]></message>
    <message level="Debug" culprit="riscv_system">queue size: 13 starting:altera_avalon_mutex "submodules/riscv_system_mutex_0"</message>
    <message level="Info" culprit="mutex_0">Starting RTL generation for module 'riscv_system_mutex_0'</message>
-   <message level="Info" culprit="mutex_0">  Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64/perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64/perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_mutex -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_mutex/generate_rtl.pl --name=riscv_system_mutex_0 --dir=/tmp/alt0782_8356869807943720521.dir/0010_mutex_0_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0782_8356869807943720521.dir/0010_mutex_0_gen//riscv_system_mutex_0_component_configuration.pl  --do_build_sim=0  ]</message>
+   <message level="Info" culprit="mutex_0">  Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64/perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64/perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_mutex -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_mutex/generate_rtl.pl --name=riscv_system_mutex_0 --dir=/tmp/alt0785_3241353575807546284.dir/0010_mutex_0_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0785_3241353575807546284.dir/0010_mutex_0_gen//riscv_system_mutex_0_component_configuration.pl  --do_build_sim=0  ]</message>
    <message level="Info" culprit="mutex_0">Done RTL generation for module 'riscv_system_mutex_0'</message>
    <message level="Info" culprit="mutex_0"><![CDATA["<b>riscv_system</b>" instantiated <b>altera_avalon_mutex</b> "<b>mutex_0</b>"]]></message>
    <message level="Debug" culprit="riscv_system">queue size: 12 starting:sdram_controller "submodules/sdram_controller"</message>
    <message level="Info" culprit="sdram_memory"><![CDATA["<b>riscv_system</b>" instantiated <b>sdram_controller</b> "<b>sdram_memory</b>"]]></message>
    <message level="Debug" culprit="riscv_system">queue size: 11 starting:altera_avalon_pio "submodules/riscv_system_switches"</message>
    <message level="Info" culprit="switches">Starting RTL generation for module 'riscv_system_switches'</message>
-   <message level="Info" culprit="switches">  Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64/perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64/perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=riscv_system_switches --dir=/tmp/alt0782_8356869807943720521.dir/0012_switches_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0782_8356869807943720521.dir/0012_switches_gen//riscv_system_switches_component_configuration.pl  --do_build_sim=0  ]</message>
+   <message level="Info" culprit="switches">  Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64/perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64/perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=riscv_system_switches --dir=/tmp/alt0785_3241353575807546284.dir/0012_switches_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0785_3241353575807546284.dir/0012_switches_gen//riscv_system_switches_component_configuration.pl  --do_build_sim=0  ]</message>
    <message level="Info" culprit="switches">Done RTL generation for module 'riscv_system_switches'</message>
    <message level="Info" culprit="switches"><![CDATA["<b>riscv_system</b>" instantiated <b>altera_avalon_pio</b> "<b>switches</b>"]]></message>
    <message level="Debug" culprit="riscv_system">queue size: 10 starting:altera_avalon_timer "submodules/riscv_system_timer_0"</message>
    <message level="Info" culprit="timer_0">Starting RTL generation for module 'riscv_system_timer_0'</message>
-   <message level="Info" culprit="timer_0">  Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64//perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64//perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_timer -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_timer/generate_rtl.pl --name=riscv_system_timer_0 --dir=/tmp/alt0782_8356869807943720521.dir/0013_timer_0_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0782_8356869807943720521.dir/0013_timer_0_gen//riscv_system_timer_0_component_configuration.pl  --do_build_sim=0  ]</message>
+   <message level="Info" culprit="timer_0">  Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64//perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64//perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_timer -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_timer/generate_rtl.pl --name=riscv_system_timer_0 --dir=/tmp/alt0785_3241353575807546284.dir/0013_timer_0_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0785_3241353575807546284.dir/0013_timer_0_gen//riscv_system_timer_0_component_configuration.pl  --do_build_sim=0  ]</message>
    <message level="Info" culprit="timer_0">Done RTL generation for module 'riscv_system_timer_0'</message>
    <message level="Info" culprit="timer_0"><![CDATA["<b>riscv_system</b>" instantiated <b>altera_avalon_timer</b> "<b>timer_0</b>"]]></message>
    <message level="Debug" culprit="riscv_system">queue size: 9 starting:altera_up_avalon_video_dual_clock_buffer "submodules/riscv_system_video_dual_clock_buffer_0"</message>
@@ -1995,73 +1995,73 @@
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter">Inserting error_adapter: error_adapter_0</message>
-   <message level="Debug" culprit="avalon_st_adapter.clk_bridge_0">Timing: ELA:1/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter.rst_bridge_0">Timing: ELA:2/0.001s/0.001s</message>
-   <message level="Debug" culprit="avalon_st_adapter.error_adapter_0">Timing: ELA:1/0.004s</message>
-   <message level="Debug" culprit="avalon_st_adapter">Timing: COM:3/0.038s/0.053s</message>
+   <message level="Debug" culprit="avalon_st_adapter.clk_bridge_0">Timing: ELA:1/0.001s</message>
+   <message level="Debug" culprit="avalon_st_adapter.rst_bridge_0">Timing: ELA:2/0.000s/0.001s</message>
+   <message level="Debug" culprit="avalon_st_adapter.error_adapter_0">Timing: ELA:1/0.006s</message>
+   <message level="Debug" culprit="avalon_st_adapter">Timing: COM:3/0.037s/0.059s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_001">Inserting error_adapter: error_adapter_0</message>
    <message level="Debug" culprit="avalon_st_adapter_001.clk_bridge_0">Timing: ELA:1/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter_001.rst_bridge_0">Timing: ELA:2/0.000s/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter_001.error_adapter_0">Timing: ELA:1/0.005s</message>
-   <message level="Debug" culprit="avalon_st_adapter_001">Timing: COM:3/0.015s/0.021s</message>
+   <message level="Debug" culprit="avalon_st_adapter_001.rst_bridge_0">Timing: ELA:2/0.001s/0.001s</message>
+   <message level="Debug" culprit="avalon_st_adapter_001.error_adapter_0">Timing: ELA:1/0.010s</message>
+   <message level="Debug" culprit="avalon_st_adapter_001">Timing: COM:3/0.025s/0.029s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_002">Inserting error_adapter: error_adapter_0</message>
    <message level="Debug" culprit="avalon_st_adapter_002.clk_bridge_0">Timing: ELA:1/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter_002.rst_bridge_0">Timing: ELA:2/0.000s/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter_002.error_adapter_0">Timing: ELA:1/0.015s</message>
-   <message level="Debug" culprit="avalon_st_adapter_002">Timing: COM:3/0.015s/0.025s</message>
+   <message level="Debug" culprit="avalon_st_adapter_002.rst_bridge_0">Timing: ELA:2/0.001s/0.001s</message>
+   <message level="Debug" culprit="avalon_st_adapter_002.error_adapter_0">Timing: ELA:1/0.007s</message>
+   <message level="Debug" culprit="avalon_st_adapter_002">Timing: COM:3/0.031s/0.044s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_003">Inserting error_adapter: error_adapter_0</message>
    <message level="Debug" culprit="avalon_st_adapter_003.clk_bridge_0">Timing: ELA:1/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter_003.rst_bridge_0">Timing: ELA:2/0.000s/0.000s</message>
+   <message level="Debug" culprit="avalon_st_adapter_003.rst_bridge_0">Timing: ELA:2/0.000s/0.001s</message>
    <message level="Debug" culprit="avalon_st_adapter_003.error_adapter_0">Timing: ELA:1/0.005s</message>
-   <message level="Debug" culprit="avalon_st_adapter_003">Timing: COM:3/0.017s/0.022s</message>
+   <message level="Debug" culprit="avalon_st_adapter_003">Timing: COM:3/0.028s/0.041s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_004">Inserting error_adapter: error_adapter_0</message>
    <message level="Debug" culprit="avalon_st_adapter_004.clk_bridge_0">Timing: ELA:1/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter_004.rst_bridge_0">Timing: ELA:2/0.000s/0.001s</message>
-   <message level="Debug" culprit="avalon_st_adapter_004.error_adapter_0">Timing: ELA:1/0.005s</message>
-   <message level="Debug" culprit="avalon_st_adapter_004">Timing: COM:3/0.019s/0.026s</message>
+   <message level="Debug" culprit="avalon_st_adapter_004.rst_bridge_0">Timing: ELA:2/0.001s/0.001s</message>
+   <message level="Debug" culprit="avalon_st_adapter_004.error_adapter_0">Timing: ELA:1/0.020s</message>
+   <message level="Debug" culprit="avalon_st_adapter_004">Timing: COM:3/0.031s/0.041s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_005">Inserting error_adapter: error_adapter_0</message>
-   <message level="Debug" culprit="avalon_st_adapter_005.clk_bridge_0">Timing: ELA:1/0.001s</message>
-   <message level="Debug" culprit="avalon_st_adapter_005.rst_bridge_0">Timing: ELA:2/0.001s/0.001s</message>
-   <message level="Debug" culprit="avalon_st_adapter_005.error_adapter_0">Timing: ELA:1/0.005s</message>
-   <message level="Debug" culprit="avalon_st_adapter_005">Timing: COM:3/0.015s/0.017s</message>
+   <message level="Debug" culprit="avalon_st_adapter_005.clk_bridge_0">Timing: ELA:1/0.000s</message>
+   <message level="Debug" culprit="avalon_st_adapter_005.rst_bridge_0">Timing: ELA:2/0.000s/0.000s</message>
+   <message level="Debug" culprit="avalon_st_adapter_005.error_adapter_0">Timing: ELA:1/0.006s</message>
+   <message level="Debug" culprit="avalon_st_adapter_005">Timing: COM:3/0.028s/0.041s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_006">Inserting error_adapter: error_adapter_0</message>
    <message level="Debug" culprit="avalon_st_adapter_006.clk_bridge_0">Timing: ELA:1/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter_006.rst_bridge_0">Timing: ELA:2/0.001s/0.001s</message>
-   <message level="Debug" culprit="avalon_st_adapter_006.error_adapter_0">Timing: ELA:1/0.005s</message>
-   <message level="Debug" culprit="avalon_st_adapter_006">Timing: COM:3/0.048s/0.119s</message>
+   <message level="Debug" culprit="avalon_st_adapter_006.rst_bridge_0">Timing: ELA:2/0.001s/0.002s</message>
+   <message level="Debug" culprit="avalon_st_adapter_006.error_adapter_0">Timing: ELA:1/0.008s</message>
+   <message level="Debug" culprit="avalon_st_adapter_006">Timing: COM:3/0.031s/0.034s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_007">Inserting error_adapter: error_adapter_0</message>
    <message level="Debug" culprit="avalon_st_adapter_007.clk_bridge_0">Timing: ELA:1/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter_007.rst_bridge_0">Timing: ELA:2/0.000s/0.001s</message>
-   <message level="Debug" culprit="avalon_st_adapter_007.error_adapter_0">Timing: ELA:1/0.004s</message>
-   <message level="Debug" culprit="avalon_st_adapter_007">Timing: COM:3/0.014s/0.018s</message>
+   <message level="Debug" culprit="avalon_st_adapter_007.rst_bridge_0">Timing: ELA:2/0.001s/0.001s</message>
+   <message level="Debug" culprit="avalon_st_adapter_007.error_adapter_0">Timing: ELA:1/0.016s</message>
+   <message level="Debug" culprit="avalon_st_adapter_007">Timing: COM:3/0.024s/0.038s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
@@ -2070,70 +2070,70 @@
    <message level="Debug" culprit="avalon_st_adapter_008.clk_bridge_0">Timing: ELA:1/0.000s</message>
    <message level="Debug" culprit="avalon_st_adapter_008.rst_bridge_0">Timing: ELA:2/0.001s/0.001s</message>
    <message level="Debug" culprit="avalon_st_adapter_008.error_adapter_0">Timing: ELA:1/0.008s</message>
-   <message level="Debug" culprit="avalon_st_adapter_008">Timing: COM:3/0.014s/0.018s</message>
+   <message level="Debug" culprit="avalon_st_adapter_008">Timing: COM:3/0.043s/0.094s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_009">Inserting error_adapter: error_adapter_0</message>
-   <message level="Debug" culprit="avalon_st_adapter_009.clk_bridge_0">Timing: ELA:1/0.000s</message>
+   <message level="Debug" culprit="avalon_st_adapter_009.clk_bridge_0">Timing: ELA:1/0.001s</message>
    <message level="Debug" culprit="avalon_st_adapter_009.rst_bridge_0">Timing: ELA:2/0.000s/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter_009.error_adapter_0">Timing: ELA:1/0.006s</message>
-   <message level="Debug" culprit="avalon_st_adapter_009">Timing: COM:3/0.013s/0.018s</message>
+   <message level="Debug" culprit="avalon_st_adapter_009.error_adapter_0">Timing: ELA:1/0.007s</message>
+   <message level="Debug" culprit="avalon_st_adapter_009">Timing: COM:3/0.026s/0.029s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_010">Inserting error_adapter: error_adapter_0</message>
-   <message level="Debug" culprit="avalon_st_adapter_010.clk_bridge_0">Timing: ELA:1/0.000s</message>
+   <message level="Debug" culprit="avalon_st_adapter_010.clk_bridge_0">Timing: ELA:1/0.001s</message>
    <message level="Debug" culprit="avalon_st_adapter_010.rst_bridge_0">Timing: ELA:2/0.001s/0.001s</message>
-   <message level="Debug" culprit="avalon_st_adapter_010.error_adapter_0">Timing: ELA:1/0.003s</message>
-   <message level="Debug" culprit="avalon_st_adapter_010">Timing: COM:3/0.015s/0.019s</message>
+   <message level="Debug" culprit="avalon_st_adapter_010.error_adapter_0">Timing: ELA:1/0.007s</message>
+   <message level="Debug" culprit="avalon_st_adapter_010">Timing: COM:3/0.029s/0.038s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_011">Inserting error_adapter: error_adapter_0</message>
-   <message level="Debug" culprit="avalon_st_adapter_011.clk_bridge_0">Timing: ELA:1/0.000s</message>
+   <message level="Debug" culprit="avalon_st_adapter_011.clk_bridge_0">Timing: ELA:1/0.001s</message>
    <message level="Debug" culprit="avalon_st_adapter_011.rst_bridge_0">Timing: ELA:2/0.000s/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter_011.error_adapter_0">Timing: ELA:1/0.003s</message>
-   <message level="Debug" culprit="avalon_st_adapter_011">Timing: COM:3/0.011s/0.014s</message>
+   <message level="Debug" culprit="avalon_st_adapter_011.error_adapter_0">Timing: ELA:1/0.006s</message>
+   <message level="Debug" culprit="avalon_st_adapter_011">Timing: COM:3/0.025s/0.043s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_012">Inserting error_adapter: error_adapter_0</message>
    <message level="Debug" culprit="avalon_st_adapter_012.clk_bridge_0">Timing: ELA:1/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter_012.rst_bridge_0">Timing: ELA:2/0.001s/0.001s</message>
-   <message level="Debug" culprit="avalon_st_adapter_012.error_adapter_0">Timing: ELA:1/0.006s</message>
-   <message level="Debug" culprit="avalon_st_adapter_012">Timing: COM:3/0.019s/0.027s</message>
+   <message level="Debug" culprit="avalon_st_adapter_012.rst_bridge_0">Timing: ELA:2/0.001s/0.002s</message>
+   <message level="Debug" culprit="avalon_st_adapter_012.error_adapter_0">Timing: ELA:1/0.008s</message>
+   <message level="Debug" culprit="avalon_st_adapter_012">Timing: COM:3/0.022s/0.028s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_013">Inserting error_adapter: error_adapter_0</message>
    <message level="Debug" culprit="avalon_st_adapter_013.clk_bridge_0">Timing: ELA:1/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter_013.rst_bridge_0">Timing: ELA:2/0.001s/0.001s</message>
-   <message level="Debug" culprit="avalon_st_adapter_013.error_adapter_0">Timing: ELA:1/0.005s</message>
-   <message level="Debug" culprit="avalon_st_adapter_013">Timing: COM:3/0.014s/0.019s</message>
+   <message level="Debug" culprit="avalon_st_adapter_013.rst_bridge_0">Timing: ELA:2/0.000s/0.001s</message>
+   <message level="Debug" culprit="avalon_st_adapter_013.error_adapter_0">Timing: ELA:1/0.004s</message>
+   <message level="Debug" culprit="avalon_st_adapter_013">Timing: COM:3/0.025s/0.029s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_014">Inserting error_adapter: error_adapter_0</message>
    <message level="Debug" culprit="avalon_st_adapter_014.clk_bridge_0">Timing: ELA:1/0.001s</message>
-   <message level="Debug" culprit="avalon_st_adapter_014.rst_bridge_0">Timing: ELA:2/0.001s/0.001s</message>
-   <message level="Debug" culprit="avalon_st_adapter_014.error_adapter_0">Timing: ELA:1/0.010s</message>
-   <message level="Debug" culprit="avalon_st_adapter_014">Timing: COM:3/0.013s/0.019s</message>
+   <message level="Debug" culprit="avalon_st_adapter_014.rst_bridge_0">Timing: ELA:2/0.000s/0.000s</message>
+   <message level="Debug" culprit="avalon_st_adapter_014.error_adapter_0">Timing: ELA:1/0.006s</message>
+   <message level="Debug" culprit="avalon_st_adapter_014">Timing: COM:3/0.020s/0.026s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_015">Inserting error_adapter: error_adapter_0</message>
-   <message level="Debug" culprit="avalon_st_adapter_015.clk_bridge_0">Timing: ELA:1/0.001s</message>
-   <message level="Debug" culprit="avalon_st_adapter_015.rst_bridge_0">Timing: ELA:2/0.000s/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter_015.error_adapter_0">Timing: ELA:1/0.005s</message>
-   <message level="Debug" culprit="avalon_st_adapter_015">Timing: COM:3/0.009s/0.012s</message>
+   <message level="Debug" culprit="avalon_st_adapter_015.clk_bridge_0">Timing: ELA:1/0.000s</message>
+   <message level="Debug" culprit="avalon_st_adapter_015.rst_bridge_0">Timing: ELA:2/0.001s/0.001s</message>
+   <message level="Debug" culprit="avalon_st_adapter_015.error_adapter_0">Timing: ELA:1/0.009s</message>
+   <message level="Debug" culprit="avalon_st_adapter_015">Timing: COM:3/0.023s/0.027s</message>
    <message
        level="Debug"
        culprit="com_altera_sopcmodel_transforms_avalonst_AvalonStreamingTransform"><![CDATA[After transform: <b>169</b> modules, <b>569</b> connections]]></message>
@@ -2636,8 +2636,8 @@
   <messages>
    <message level="Debug" culprit="riscv_system">queue size: 25 starting:altpll "submodules/riscv_system_altpll_0"</message>
    <message level="Debug">set ALTERA_HW_TCL_KEEP_TEMP_FILES=1 to retain temp files</message>
-   <message level="Debug">Command: /opt/altera_lite/25.1std/quartus/linux64/quartus_map not_a_project --generate_hdl_interface=/tmp/alt0782_8356869807943720521.dir/0002_sopcgen/riscv_system_altpll_0.v --source=/tmp/alt0782_8356869807943720521.dir/0002_sopcgen/riscv_system_altpll_0.v --set=HDL_INTERFACE_OUTPUT_PATH=/tmp/alt0782_8356869807943720521.dir/0003_sopcqmap/ --ini=disable_check_quartus_compatibility_qsys_only=on</message>
-   <message level="Debug">Command took 5.202s</message>
+   <message level="Debug">Command: /opt/altera_lite/25.1std/quartus/linux64/quartus_map not_a_project --generate_hdl_interface=/tmp/alt0785_3241353575807546284.dir/0002_sopcgen/riscv_system_altpll_0.v --source=/tmp/alt0785_3241353575807546284.dir/0002_sopcgen/riscv_system_altpll_0.v --set=HDL_INTERFACE_OUTPUT_PATH=/tmp/alt0785_3241353575807546284.dir/0003_sopcqmap/ --ini=disable_check_quartus_compatibility_qsys_only=on</message>
+   <message level="Debug">Command took 15.172s</message>
    <message level="Info" culprit="altpll_0"><![CDATA["<b>riscv_system</b>" instantiated <b>altpll</b> "<b>altpll_0</b>"]]></message>
   </messages>
  </entity>
@@ -2684,7 +2684,7 @@
   <messages>
    <message level="Debug" culprit="riscv_system">queue size: 24 starting:altera_avalon_pio "submodules/riscv_system_button"</message>
    <message level="Info" culprit="button">Starting RTL generation for module 'riscv_system_button'</message>
-   <message level="Info" culprit="button">  Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64/perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64/perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=riscv_system_button --dir=/tmp/alt0782_8356869807943720521.dir/0004_button_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0782_8356869807943720521.dir/0004_button_gen//riscv_system_button_component_configuration.pl  --do_build_sim=0  ]</message>
+   <message level="Info" culprit="button">  Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64/perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64/perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=riscv_system_button --dir=/tmp/alt0785_3241353575807546284.dir/0004_button_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0785_3241353575807546284.dir/0004_button_gen//riscv_system_button_component_configuration.pl  --do_build_sim=0  ]</message>
    <message level="Info" culprit="button">Done RTL generation for module 'riscv_system_button'</message>
    <message level="Info" culprit="button"><![CDATA["<b>riscv_system</b>" instantiated <b>altera_avalon_pio</b> "<b>button</b>"]]></message>
   </messages>
@@ -2804,7 +2804,7 @@
   <messages>
    <message level="Debug" culprit="riscv_system">queue size: 22 starting:altera_avalon_pio "submodules/riscv_system_hex0"</message>
    <message level="Info" culprit="hex0">Starting RTL generation for module 'riscv_system_hex0'</message>
-   <message level="Info" culprit="hex0">  Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64/perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64/perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=riscv_system_hex0 --dir=/tmp/alt0782_8356869807943720521.dir/0006_hex0_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0782_8356869807943720521.dir/0006_hex0_gen//riscv_system_hex0_component_configuration.pl  --do_build_sim=0  ]</message>
+   <message level="Info" culprit="hex0">  Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64/perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64/perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=riscv_system_hex0 --dir=/tmp/alt0785_3241353575807546284.dir/0006_hex0_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0785_3241353575807546284.dir/0006_hex0_gen//riscv_system_hex0_component_configuration.pl  --do_build_sim=0  ]</message>
    <message level="Info" culprit="hex0">Done RTL generation for module 'riscv_system_hex0'</message>
    <message level="Info" culprit="hex0"><![CDATA["<b>riscv_system</b>" instantiated <b>altera_avalon_pio</b> "<b>hex0</b>"]]></message>
   </messages>
@@ -2946,7 +2946,7 @@
   <messages>
    <message level="Debug" culprit="riscv_system">queue size: 14 starting:altera_avalon_pio "submodules/riscv_system_leds"</message>
    <message level="Info" culprit="leds">Starting RTL generation for module 'riscv_system_leds'</message>
-   <message level="Info" culprit="leds">  Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64/perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64/perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=riscv_system_leds --dir=/tmp/alt0782_8356869807943720521.dir/0009_leds_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0782_8356869807943720521.dir/0009_leds_gen//riscv_system_leds_component_configuration.pl  --do_build_sim=0  ]</message>
+   <message level="Info" culprit="leds">  Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64/perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64/perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=riscv_system_leds --dir=/tmp/alt0785_3241353575807546284.dir/0009_leds_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0785_3241353575807546284.dir/0009_leds_gen//riscv_system_leds_component_configuration.pl  --do_build_sim=0  ]</message>
    <message level="Info" culprit="leds">Done RTL generation for module 'riscv_system_leds'</message>
    <message level="Info" culprit="leds"><![CDATA["<b>riscv_system</b>" instantiated <b>altera_avalon_pio</b> "<b>leds</b>"]]></message>
   </messages>
@@ -2976,7 +2976,7 @@
   <messages>
    <message level="Debug" culprit="riscv_system">queue size: 13 starting:altera_avalon_mutex "submodules/riscv_system_mutex_0"</message>
    <message level="Info" culprit="mutex_0">Starting RTL generation for module 'riscv_system_mutex_0'</message>
-   <message level="Info" culprit="mutex_0">  Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64/perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64/perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_mutex -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_mutex/generate_rtl.pl --name=riscv_system_mutex_0 --dir=/tmp/alt0782_8356869807943720521.dir/0010_mutex_0_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0782_8356869807943720521.dir/0010_mutex_0_gen//riscv_system_mutex_0_component_configuration.pl  --do_build_sim=0  ]</message>
+   <message level="Info" culprit="mutex_0">  Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64/perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64/perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_mutex -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_mutex/generate_rtl.pl --name=riscv_system_mutex_0 --dir=/tmp/alt0785_3241353575807546284.dir/0010_mutex_0_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0785_3241353575807546284.dir/0010_mutex_0_gen//riscv_system_mutex_0_component_configuration.pl  --do_build_sim=0  ]</message>
    <message level="Info" culprit="mutex_0">Done RTL generation for module 'riscv_system_mutex_0'</message>
    <message level="Info" culprit="mutex_0"><![CDATA["<b>riscv_system</b>" instantiated <b>altera_avalon_mutex</b> "<b>mutex_0</b>"]]></message>
   </messages>
@@ -3049,7 +3049,7 @@
   <messages>
    <message level="Debug" culprit="riscv_system">queue size: 11 starting:altera_avalon_pio "submodules/riscv_system_switches"</message>
    <message level="Info" culprit="switches">Starting RTL generation for module 'riscv_system_switches'</message>
-   <message level="Info" culprit="switches">  Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64/perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64/perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=riscv_system_switches --dir=/tmp/alt0782_8356869807943720521.dir/0012_switches_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0782_8356869807943720521.dir/0012_switches_gen//riscv_system_switches_component_configuration.pl  --do_build_sim=0  ]</message>
+   <message level="Info" culprit="switches">  Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64/perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64/perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_pio/generate_rtl.pl --name=riscv_system_switches --dir=/tmp/alt0785_3241353575807546284.dir/0012_switches_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0785_3241353575807546284.dir/0012_switches_gen//riscv_system_switches_component_configuration.pl  --do_build_sim=0  ]</message>
    <message level="Info" culprit="switches">Done RTL generation for module 'riscv_system_switches'</message>
    <message level="Info" culprit="switches"><![CDATA["<b>riscv_system</b>" instantiated <b>altera_avalon_pio</b> "<b>switches</b>"]]></message>
   </messages>
@@ -3094,7 +3094,7 @@
   <messages>
    <message level="Debug" culprit="riscv_system">queue size: 10 starting:altera_avalon_timer "submodules/riscv_system_timer_0"</message>
    <message level="Info" culprit="timer_0">Starting RTL generation for module 'riscv_system_timer_0'</message>
-   <message level="Info" culprit="timer_0">  Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64//perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64//perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_timer -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_timer/generate_rtl.pl --name=riscv_system_timer_0 --dir=/tmp/alt0782_8356869807943720521.dir/0013_timer_0_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0782_8356869807943720521.dir/0013_timer_0_gen//riscv_system_timer_0_component_configuration.pl  --do_build_sim=0  ]</message>
+   <message level="Info" culprit="timer_0">  Generation command is [exec /opt/altera_lite/25.1std/quartus/linux64//perl/bin/perl -I /opt/altera_lite/25.1std/quartus/linux64//perl/lib -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin/europa -I /opt/altera_lite/25.1std/quartus/sopc_builder/bin -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/common -I /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_timer -- /opt/altera_lite/25.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_timer/generate_rtl.pl --name=riscv_system_timer_0 --dir=/tmp/alt0785_3241353575807546284.dir/0013_timer_0_gen/ --quartus_dir=/opt/altera_lite/25.1std/quartus --verilog --config=/tmp/alt0785_3241353575807546284.dir/0013_timer_0_gen//riscv_system_timer_0_component_configuration.pl  --do_build_sim=0  ]</message>
    <message level="Info" culprit="timer_0">Done RTL generation for module 'riscv_system_timer_0'</message>
    <message level="Info" culprit="timer_0"><![CDATA["<b>riscv_system</b>" instantiated <b>altera_avalon_timer</b> "<b>timer_0</b>"]]></message>
   </messages>
@@ -4620,73 +4620,73 @@
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter">Inserting error_adapter: error_adapter_0</message>
-   <message level="Debug" culprit="avalon_st_adapter.clk_bridge_0">Timing: ELA:1/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter.rst_bridge_0">Timing: ELA:2/0.001s/0.001s</message>
-   <message level="Debug" culprit="avalon_st_adapter.error_adapter_0">Timing: ELA:1/0.004s</message>
-   <message level="Debug" culprit="avalon_st_adapter">Timing: COM:3/0.038s/0.053s</message>
+   <message level="Debug" culprit="avalon_st_adapter.clk_bridge_0">Timing: ELA:1/0.001s</message>
+   <message level="Debug" culprit="avalon_st_adapter.rst_bridge_0">Timing: ELA:2/0.000s/0.001s</message>
+   <message level="Debug" culprit="avalon_st_adapter.error_adapter_0">Timing: ELA:1/0.006s</message>
+   <message level="Debug" culprit="avalon_st_adapter">Timing: COM:3/0.037s/0.059s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_001">Inserting error_adapter: error_adapter_0</message>
    <message level="Debug" culprit="avalon_st_adapter_001.clk_bridge_0">Timing: ELA:1/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter_001.rst_bridge_0">Timing: ELA:2/0.000s/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter_001.error_adapter_0">Timing: ELA:1/0.005s</message>
-   <message level="Debug" culprit="avalon_st_adapter_001">Timing: COM:3/0.015s/0.021s</message>
+   <message level="Debug" culprit="avalon_st_adapter_001.rst_bridge_0">Timing: ELA:2/0.001s/0.001s</message>
+   <message level="Debug" culprit="avalon_st_adapter_001.error_adapter_0">Timing: ELA:1/0.010s</message>
+   <message level="Debug" culprit="avalon_st_adapter_001">Timing: COM:3/0.025s/0.029s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_002">Inserting error_adapter: error_adapter_0</message>
    <message level="Debug" culprit="avalon_st_adapter_002.clk_bridge_0">Timing: ELA:1/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter_002.rst_bridge_0">Timing: ELA:2/0.000s/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter_002.error_adapter_0">Timing: ELA:1/0.015s</message>
-   <message level="Debug" culprit="avalon_st_adapter_002">Timing: COM:3/0.015s/0.025s</message>
+   <message level="Debug" culprit="avalon_st_adapter_002.rst_bridge_0">Timing: ELA:2/0.001s/0.001s</message>
+   <message level="Debug" culprit="avalon_st_adapter_002.error_adapter_0">Timing: ELA:1/0.007s</message>
+   <message level="Debug" culprit="avalon_st_adapter_002">Timing: COM:3/0.031s/0.044s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_003">Inserting error_adapter: error_adapter_0</message>
    <message level="Debug" culprit="avalon_st_adapter_003.clk_bridge_0">Timing: ELA:1/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter_003.rst_bridge_0">Timing: ELA:2/0.000s/0.000s</message>
+   <message level="Debug" culprit="avalon_st_adapter_003.rst_bridge_0">Timing: ELA:2/0.000s/0.001s</message>
    <message level="Debug" culprit="avalon_st_adapter_003.error_adapter_0">Timing: ELA:1/0.005s</message>
-   <message level="Debug" culprit="avalon_st_adapter_003">Timing: COM:3/0.017s/0.022s</message>
+   <message level="Debug" culprit="avalon_st_adapter_003">Timing: COM:3/0.028s/0.041s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_004">Inserting error_adapter: error_adapter_0</message>
    <message level="Debug" culprit="avalon_st_adapter_004.clk_bridge_0">Timing: ELA:1/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter_004.rst_bridge_0">Timing: ELA:2/0.000s/0.001s</message>
-   <message level="Debug" culprit="avalon_st_adapter_004.error_adapter_0">Timing: ELA:1/0.005s</message>
-   <message level="Debug" culprit="avalon_st_adapter_004">Timing: COM:3/0.019s/0.026s</message>
+   <message level="Debug" culprit="avalon_st_adapter_004.rst_bridge_0">Timing: ELA:2/0.001s/0.001s</message>
+   <message level="Debug" culprit="avalon_st_adapter_004.error_adapter_0">Timing: ELA:1/0.020s</message>
+   <message level="Debug" culprit="avalon_st_adapter_004">Timing: COM:3/0.031s/0.041s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_005">Inserting error_adapter: error_adapter_0</message>
-   <message level="Debug" culprit="avalon_st_adapter_005.clk_bridge_0">Timing: ELA:1/0.001s</message>
-   <message level="Debug" culprit="avalon_st_adapter_005.rst_bridge_0">Timing: ELA:2/0.001s/0.001s</message>
-   <message level="Debug" culprit="avalon_st_adapter_005.error_adapter_0">Timing: ELA:1/0.005s</message>
-   <message level="Debug" culprit="avalon_st_adapter_005">Timing: COM:3/0.015s/0.017s</message>
+   <message level="Debug" culprit="avalon_st_adapter_005.clk_bridge_0">Timing: ELA:1/0.000s</message>
+   <message level="Debug" culprit="avalon_st_adapter_005.rst_bridge_0">Timing: ELA:2/0.000s/0.000s</message>
+   <message level="Debug" culprit="avalon_st_adapter_005.error_adapter_0">Timing: ELA:1/0.006s</message>
+   <message level="Debug" culprit="avalon_st_adapter_005">Timing: COM:3/0.028s/0.041s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_006">Inserting error_adapter: error_adapter_0</message>
    <message level="Debug" culprit="avalon_st_adapter_006.clk_bridge_0">Timing: ELA:1/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter_006.rst_bridge_0">Timing: ELA:2/0.001s/0.001s</message>
-   <message level="Debug" culprit="avalon_st_adapter_006.error_adapter_0">Timing: ELA:1/0.005s</message>
-   <message level="Debug" culprit="avalon_st_adapter_006">Timing: COM:3/0.048s/0.119s</message>
+   <message level="Debug" culprit="avalon_st_adapter_006.rst_bridge_0">Timing: ELA:2/0.001s/0.002s</message>
+   <message level="Debug" culprit="avalon_st_adapter_006.error_adapter_0">Timing: ELA:1/0.008s</message>
+   <message level="Debug" culprit="avalon_st_adapter_006">Timing: COM:3/0.031s/0.034s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_007">Inserting error_adapter: error_adapter_0</message>
    <message level="Debug" culprit="avalon_st_adapter_007.clk_bridge_0">Timing: ELA:1/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter_007.rst_bridge_0">Timing: ELA:2/0.000s/0.001s</message>
-   <message level="Debug" culprit="avalon_st_adapter_007.error_adapter_0">Timing: ELA:1/0.004s</message>
-   <message level="Debug" culprit="avalon_st_adapter_007">Timing: COM:3/0.014s/0.018s</message>
+   <message level="Debug" culprit="avalon_st_adapter_007.rst_bridge_0">Timing: ELA:2/0.001s/0.001s</message>
+   <message level="Debug" culprit="avalon_st_adapter_007.error_adapter_0">Timing: ELA:1/0.016s</message>
+   <message level="Debug" culprit="avalon_st_adapter_007">Timing: COM:3/0.024s/0.038s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
@@ -4695,70 +4695,70 @@
    <message level="Debug" culprit="avalon_st_adapter_008.clk_bridge_0">Timing: ELA:1/0.000s</message>
    <message level="Debug" culprit="avalon_st_adapter_008.rst_bridge_0">Timing: ELA:2/0.001s/0.001s</message>
    <message level="Debug" culprit="avalon_st_adapter_008.error_adapter_0">Timing: ELA:1/0.008s</message>
-   <message level="Debug" culprit="avalon_st_adapter_008">Timing: COM:3/0.014s/0.018s</message>
+   <message level="Debug" culprit="avalon_st_adapter_008">Timing: COM:3/0.043s/0.094s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_009">Inserting error_adapter: error_adapter_0</message>
-   <message level="Debug" culprit="avalon_st_adapter_009.clk_bridge_0">Timing: ELA:1/0.000s</message>
+   <message level="Debug" culprit="avalon_st_adapter_009.clk_bridge_0">Timing: ELA:1/0.001s</message>
    <message level="Debug" culprit="avalon_st_adapter_009.rst_bridge_0">Timing: ELA:2/0.000s/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter_009.error_adapter_0">Timing: ELA:1/0.006s</message>
-   <message level="Debug" culprit="avalon_st_adapter_009">Timing: COM:3/0.013s/0.018s</message>
+   <message level="Debug" culprit="avalon_st_adapter_009.error_adapter_0">Timing: ELA:1/0.007s</message>
+   <message level="Debug" culprit="avalon_st_adapter_009">Timing: COM:3/0.026s/0.029s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_010">Inserting error_adapter: error_adapter_0</message>
-   <message level="Debug" culprit="avalon_st_adapter_010.clk_bridge_0">Timing: ELA:1/0.000s</message>
+   <message level="Debug" culprit="avalon_st_adapter_010.clk_bridge_0">Timing: ELA:1/0.001s</message>
    <message level="Debug" culprit="avalon_st_adapter_010.rst_bridge_0">Timing: ELA:2/0.001s/0.001s</message>
-   <message level="Debug" culprit="avalon_st_adapter_010.error_adapter_0">Timing: ELA:1/0.003s</message>
-   <message level="Debug" culprit="avalon_st_adapter_010">Timing: COM:3/0.015s/0.019s</message>
+   <message level="Debug" culprit="avalon_st_adapter_010.error_adapter_0">Timing: ELA:1/0.007s</message>
+   <message level="Debug" culprit="avalon_st_adapter_010">Timing: COM:3/0.029s/0.038s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_011">Inserting error_adapter: error_adapter_0</message>
-   <message level="Debug" culprit="avalon_st_adapter_011.clk_bridge_0">Timing: ELA:1/0.000s</message>
+   <message level="Debug" culprit="avalon_st_adapter_011.clk_bridge_0">Timing: ELA:1/0.001s</message>
    <message level="Debug" culprit="avalon_st_adapter_011.rst_bridge_0">Timing: ELA:2/0.000s/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter_011.error_adapter_0">Timing: ELA:1/0.003s</message>
-   <message level="Debug" culprit="avalon_st_adapter_011">Timing: COM:3/0.011s/0.014s</message>
+   <message level="Debug" culprit="avalon_st_adapter_011.error_adapter_0">Timing: ELA:1/0.006s</message>
+   <message level="Debug" culprit="avalon_st_adapter_011">Timing: COM:3/0.025s/0.043s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_012">Inserting error_adapter: error_adapter_0</message>
    <message level="Debug" culprit="avalon_st_adapter_012.clk_bridge_0">Timing: ELA:1/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter_012.rst_bridge_0">Timing: ELA:2/0.001s/0.001s</message>
-   <message level="Debug" culprit="avalon_st_adapter_012.error_adapter_0">Timing: ELA:1/0.006s</message>
-   <message level="Debug" culprit="avalon_st_adapter_012">Timing: COM:3/0.019s/0.027s</message>
+   <message level="Debug" culprit="avalon_st_adapter_012.rst_bridge_0">Timing: ELA:2/0.001s/0.002s</message>
+   <message level="Debug" culprit="avalon_st_adapter_012.error_adapter_0">Timing: ELA:1/0.008s</message>
+   <message level="Debug" culprit="avalon_st_adapter_012">Timing: COM:3/0.022s/0.028s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_013">Inserting error_adapter: error_adapter_0</message>
    <message level="Debug" culprit="avalon_st_adapter_013.clk_bridge_0">Timing: ELA:1/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter_013.rst_bridge_0">Timing: ELA:2/0.001s/0.001s</message>
-   <message level="Debug" culprit="avalon_st_adapter_013.error_adapter_0">Timing: ELA:1/0.005s</message>
-   <message level="Debug" culprit="avalon_st_adapter_013">Timing: COM:3/0.014s/0.019s</message>
+   <message level="Debug" culprit="avalon_st_adapter_013.rst_bridge_0">Timing: ELA:2/0.000s/0.001s</message>
+   <message level="Debug" culprit="avalon_st_adapter_013.error_adapter_0">Timing: ELA:1/0.004s</message>
+   <message level="Debug" culprit="avalon_st_adapter_013">Timing: COM:3/0.025s/0.029s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_014">Inserting error_adapter: error_adapter_0</message>
    <message level="Debug" culprit="avalon_st_adapter_014.clk_bridge_0">Timing: ELA:1/0.001s</message>
-   <message level="Debug" culprit="avalon_st_adapter_014.rst_bridge_0">Timing: ELA:2/0.001s/0.001s</message>
-   <message level="Debug" culprit="avalon_st_adapter_014.error_adapter_0">Timing: ELA:1/0.010s</message>
-   <message level="Debug" culprit="avalon_st_adapter_014">Timing: COM:3/0.013s/0.019s</message>
+   <message level="Debug" culprit="avalon_st_adapter_014.rst_bridge_0">Timing: ELA:2/0.000s/0.000s</message>
+   <message level="Debug" culprit="avalon_st_adapter_014.error_adapter_0">Timing: ELA:1/0.006s</message>
+   <message level="Debug" culprit="avalon_st_adapter_014">Timing: COM:3/0.020s/0.026s</message>
    <message level="Progress" culprit="min"></message>
    <message level="Progress" culprit="max"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Progress" culprit="current"></message>
    <message level="Info" culprit="avalon_st_adapter_015">Inserting error_adapter: error_adapter_0</message>
-   <message level="Debug" culprit="avalon_st_adapter_015.clk_bridge_0">Timing: ELA:1/0.001s</message>
-   <message level="Debug" culprit="avalon_st_adapter_015.rst_bridge_0">Timing: ELA:2/0.000s/0.000s</message>
-   <message level="Debug" culprit="avalon_st_adapter_015.error_adapter_0">Timing: ELA:1/0.005s</message>
-   <message level="Debug" culprit="avalon_st_adapter_015">Timing: COM:3/0.009s/0.012s</message>
+   <message level="Debug" culprit="avalon_st_adapter_015.clk_bridge_0">Timing: ELA:1/0.000s</message>
+   <message level="Debug" culprit="avalon_st_adapter_015.rst_bridge_0">Timing: ELA:2/0.001s/0.001s</message>
+   <message level="Debug" culprit="avalon_st_adapter_015.error_adapter_0">Timing: ELA:1/0.009s</message>
+   <message level="Debug" culprit="avalon_st_adapter_015">Timing: COM:3/0.023s/0.027s</message>
    <message
        level="Debug"
        culprit="com_altera_sopcmodel_transforms_avalonst_AvalonStreamingTransform"><![CDATA[After transform: <b>169</b> modules, <b>569</b> connections]]></message>

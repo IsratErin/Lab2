@@ -53,6 +53,7 @@ module scratchpad
   logic [31:0] q_i;            // port A read data, one cycle later
   logic [31:0] q_j;
   logic [31:0] q;              // port B read data, one cycle later
+  logic [31:0] q_b0, q_b1;     // port B read data per bank
 
   // Selected port
   logic [BankWordBits-1:0] addr;   // word address
@@ -90,42 +91,43 @@ module scratchpad
   //---------------------------- RAM -----------------------------------------
   // One true dual-port RAM per byte lane: port B reads and writes, port A
   // only reads. A fetch of a word being written in the same cycle returns
-  // old data; the FENCE.I flush makes sure code never relies on that.
+  // old data; the FENCE.I flush makes sure code never relies on that
+  
+    logic bank_q;
+  always_ff @(posedge clk) bank_q <= bank;
+
+  logic we0, we1;
+  assign we0 = we & ~bank;
+  assign we1 = we &  bank;
+
   genvar i;
   generate
     for (i = 0; i < 4; i = i + 1) begin : LANES
-    
-      logic [7:0] lane0 [0:BankMemWords-1];
-      logic [7:0] lane1 [0:BankMemWords-1];
-      
-      integer k;
-      initial for (k = 0; k < BankMemWords; k = k + 1) lane0[k] = '0;
-      initial for (k = 0; k < BankMemWords; k = k + 1) lane1[k] = '0;
-      
+      logic [7:0] lane0 [0:BankMemWords-1] = '{default : '0};
+      logic [7:0] lane1 [0:BankMemWords-1] = '{default : '0};
 
-      always @(posedge clk) begin : PORT_B
-        if (we && be[i]) begin
-          if (bank == 0) begin
-            lane0[addr] <= wdata[8*i +: 8];         
-          end else begin
-             lane1[addr] <= wdata[8*i +: 8];
-          end
-        end
-         if (bank == 0) begin
-           q[8*i +: 8] <= lane0[addr];
-          end else begin
-            q[8*i +: 8] <= lane1[addr]; 
-          end          
+      // Port B: write + registered read, bank 0
+      always @(posedge clk) begin : PORT_B0
+        if (we0 && be[i]) lane0[addr] <= wdata[8*i +: 8];
+        q_b0[8*i +: 8] <= lane0[addr];
       end
-
-      always @(posedge clk) begin : PORT_A
-      q_i[8*i +: 8] <= lane0[row];
-      q_j[8*i +: 8] <= lane1[row]; 
+      // Port B: write + registered read, bank 1
+      always @(posedge clk) begin : PORT_B1
+        if (we1 && be[i]) lane1[addr] <= wdata[8*i +: 8];
+        q_b1[8*i +: 8] <= lane1[addr];
+      end
+      // Port A: read only
+      always @(posedge clk) begin : PORT_A0
+        q_i[8*i +: 8] <= lane0[row];
+      end
+      always @(posedge clk) begin : PORT_A1
+        q_j[8*i +: 8] <= lane1[row];
       end
     end
   endgenerate
 
-  assign instr    = {q_j,q_i};
+  assign q        = bank_q ? q_b1 : q_b0;   // mux after the RAM registers (otherwise the synthesis tool fails to treat it as a RAM block)
+  assign instr    = {q_j, q_i};
   assign readdata = q;
 
   //---------------------------- Status register -----------------------------

@@ -60,6 +60,11 @@ module predecode
            opc == opAUIPC;
   endfunction
 
+  function automatic logic load_or_store(input Word i);
+    Opcode opc = i[6:0];
+    return opc == opLOAD || opc == opSTORE ;
+  endfunction
+
   function automatic logic reads_rs1(input Word i);
     Opcode opc = i[6:0];
     return opc == opREG || opc == opIMM || opc == opCUSTOM0 || opc == opJALR ||
@@ -102,7 +107,9 @@ endfunction
   // TODO (Assignment 1.4): the pairing rule. Entries 0 and 1 issue together
   // when the buffer holds both, both are ALU instructions and i1 does not
   // depend on i0.
-  assign pair_ok = ((count >= 2) && is_alu(i0) && is_alu(i1) && !depends(i0,i1)) ? 1'b1 : 1'b0;
+  assign pair_ok = ((count >= 2) && is_alu(i0) && is_alu(i1) && !depends(i0,i1)) ? 1'b1 
+                   : ((count >= 2) && load_or_store(i0) && is_alu(i1) && !depends(i0,i1)) ? 1'b1 
+                   : 1'b0;
 
   assign issued.pc       = head_pc;
   assign issued.instr    = buf_q[63:0];

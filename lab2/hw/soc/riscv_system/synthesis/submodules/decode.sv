@@ -249,6 +249,12 @@ module decode
             ex.imm     <= csr_value;
             ex.rd      <= rd;
           end                          // ECALL and other CSR instructions: nop
+          else if (funct3 == 3'b010 && rs1 == 0 && csr[11:0] == 12'hF14) begin
+            ex.op1_src <= OP1_ZERO;    // rdcycle/rdinstret (csrrs rd, csr, x0):
+            ex.op2_src <= OP2_IMM;     // rd = 0 + counter
+            ex.imm     <= HartId;
+            ex.rd      <= rd;
+          end 
         end
 
         opFENCE: begin
