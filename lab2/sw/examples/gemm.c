@@ -10,17 +10,22 @@ static int32_t *const C = (int32_t *)DATA + 2 * N * N;
 static void init(void)
 {
     uint32_t s = 1;
-    for (int i = 0; i < N * N; i++) { A[i] = (rnd(&s) & 255) - 128; B[i] = (rnd(&s) & 255) - 128; }
+    for (int i = 0; i < N * N; i++)
+    {
+        A[i] = (rnd(&s) & 255) - 128;
+        B[i] = (rnd(&s) & 255) - 128;
+    }
 }
 
 static void rows(uint32_t lo, uint32_t hi, int32_t *out)
 {
     for (uint32_t i = lo; i < hi; i++)
-        for (int j = 0; j < N; j++) {
+        for (int j = 0; j < N; j++)
+        {
             int32_t sum = 0;
             for (int k = 0; k < N; k++)
-                sum += A[i * N + k] * B[k * N + j];
-            out[i * N + j] = sum;
+                sum += A[i * N + k] * B[k * N + j]; // READ from A and B (all cores read both)
+            out[i * N + j] = sum;                   // WRITE one element of C (only my rows)
         }
 }
 
@@ -33,12 +38,14 @@ static void work(void)
 
 static int check(void)
 {
-    for (int i = 0; i < N; i++)                  /* one row at a time, in the scratchpad */
-        for (int j = 0; j < N; j++) {
+    for (int i = 0; i < N; i++) /* one row at a time, in the scratchpad */
+        for (int j = 0; j < N; j++)
+        {
             int32_t sum = 0;
             for (int k = 0; k < N; k++)
                 sum += A[i * N + k] * B[k * N + j];
-            if (C[i * N + j] != sum) return 0;
+            if (C[i * N + j] != sum)
+                return 0;
         }
     return 1;
 }

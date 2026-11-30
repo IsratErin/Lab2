@@ -10,8 +10,10 @@ static int32_t *const Y = (int32_t *)DATA + N * N + N;
 static void init(void)
 {
     uint32_t s = 2;
-    for (int i = 0; i < N * N; i++) A[i] = (rnd(&s) & 255) - 128;
-    for (int i = 0; i < N; i++)     X[i] = (rnd(&s) & 255) - 128;
+    for (int i = 0; i < N * N; i++)
+        A[i] = (rnd(&s) & 255) - 128;
+    for (int i = 0; i < N; i++)
+        X[i] = (rnd(&s) & 255) - 128;
 }
 
 static int32_t row(uint32_t i)
@@ -33,7 +35,8 @@ static void work(void)
 static int check(void)
 {
     for (int i = 0; i < N; i++)
-        if (Y[i] != row(i)) return 0;
+        if (Y[i] != row(i))
+            return 0;
     return 1;
 }
 

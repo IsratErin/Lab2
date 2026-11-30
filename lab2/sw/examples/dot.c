@@ -11,7 +11,11 @@ static volatile int32_t *const SUM = (int32_t *)DATA + 2 * N;
 static void init(void)
 {
     uint32_t s = 4;
-    for (int i = 0; i < N; i++) { X[i] = (rnd(&s) & 255) - 128; Y[i] = (rnd(&s) & 255) - 128; }
+    for (int i = 0; i < N; i++)
+    {
+        X[i] = (rnd(&s) & 255) - 128;
+        Y[i] = (rnd(&s) & 255) - 128;
+    }
     *SUM = 0;
 }
 

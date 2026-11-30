@@ -3,22 +3,26 @@
    then adds it to the shared histogram in SDRAM under the mutex. */
 #include "parallel.h"
 
-#define N 32768                                   /* bytes */
-#define B 64                                      /* bins: byte value / 4 */
-static const uint32_t *const IN = (const uint32_t *)DATA;    /* 4 bytes per word */
+#define N 32768                                           /* bytes */
+#define B 64                                              /* bins: byte value / 4 */
+static const uint32_t *const IN = (const uint32_t *)DATA; /* 4 bytes per word */
 static volatile uint32_t *const HIST = (volatile uint32_t *)DATA + N / 4;
 
 static void init(void)
 {
     uint32_t s = 6;
-    for (int i = 0; i < N / 4; i++) ((uint32_t *)IN)[i] = rnd(&s) ^ (rnd(&s) << 8);
-    for (int b = 0; b < B; b++) HIST[b] = 0;
+    for (int i = 0; i < N / 4; i++)
+        ((uint32_t *)IN)[i] = rnd(&s) ^ (rnd(&s) << 8);
+    for (int b = 0; b < B; b++)
+        HIST[b] = 0;
 }
 
 static void count(uint32_t lo, uint32_t hi, uint32_t *h)
 {
-    for (int b = 0; b < B; b++) h[b] = 0;
-    for (uint32_t i = lo; i < hi; i++) {
+    for (int b = 0; b < B; b++)
+        h[b] = 0;
+    for (uint32_t i = lo; i < hi; i++)
+    {
         uint32_t w = IN[i];
         h[(w >> 2) & 63]++;
         h[(w >> 10) & 63]++;
@@ -43,7 +47,8 @@ static int check(void)
     uint32_t h[B];
     count(0, N / 4, h);
     for (int b = 0; b < B; b++)
-        if (HIST[b] != h[b]) return 0;
+        if (HIST[b] != h[b])
+            return 0;
     return 1;
 }
 

@@ -17,7 +17,7 @@
 #define PARALLEL_H
 #include "is2202.h"
 
-#define DATA ((uint32_t)SYS(0x01000000))     /* input and output data in SDRAM */
+#define DATA ((uint32_t)SYS(0x01000000)) /* input and output data in SDRAM */
 
 /* My share [lo, hi) of n items, in contiguous blocks */
 static inline void my_range(uint32_t n, uint32_t *lo, uint32_t *hi)
@@ -41,20 +41,23 @@ static inline uint32_t run_parallel(const char *name, void (*init)(void),
                                     void (*work)(void), int (*check)(void))
 {
     uint32_t id = hartid();
-    if (id == 0)
+    if (id == 0) // only core 0 creates the data
         init();
-    barrier();
+    barrier(); // nobody starts before the data exists
     uint32_t t0 = rdcycle();
-    work();
-    barrier();
+    work();    // ALL cores do their share
+    barrier(); // wait for the slowest core
     uint32_t cycles = rdcycle() - t0;
     if (id != 0)
-        return 0;
-    int ok = check();
+        return 0;     // cores 1..3 are finished here so that only core 0 can continue from here
+    int ok = check(); // only core 0 verifies
     mutex_lock();
-    uart_puts(name); uart_puts(": "); uart_putu(NUM_CORES);
+    uart_puts(name);
+    uart_puts(": ");
+    uart_putu(NUM_CORES);
     uart_puts(NUM_CORES == 1 ? " core, " : " cores, ");
-    uart_putu(cycles); uart_puts(" cycles, ");
+    uart_putu(cycles);
+    uart_puts(" cycles, ");
     uart_puts(ok ? "result OK\r\n" : "result WRONG\r\n");
     mutex_unlock();
     return cycles;

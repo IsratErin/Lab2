@@ -29,12 +29,66 @@ sub  x7, x6, x8    # later instruction in decode reads x6
 
 When the pair is in writeback, x6 is being written on port 1. If only port 0 were checked,
  the sub would read the old value of x6 from the array, a stale value, 
- since the array isn't updated until the clock edge.
 
+1.2 
 
+1. Why must the fetch block be aligned, i.e. why does the scratchpad not simply return the
+two instructions at pc and pc + 4 for any pc? What would it need to support unaligned
+blocks?
+
+-- Our current code depends on the address being used to fetch the same row from both banks. If
+   we were to have unaligned PC fetches then we would need to have separate addressing for each bank. 
+   To support this we need: separate row addressing, logic check to see if misaligned pc is calculated,
+                            invert the mux outputs for an instruction 
+                            (bank1 in lower bits vs bank 0 in lower bits like in the usual case)
+
+2. 12 bytes per cycle at peak (8 from port A plus 4 from port B).
+
+1.3
+The scratchpad has no stall, hold or enable input. On every clock edge, q_i and q_j load mem[row of i_addr].
+ If i_addr has changed, the output changes with it. This is what the lab means by "never stalled"
+ The scratchpad's output registers q_i and q_j load a new value every cycle and cannot be frozen. 
+ If fetch held its packet during a stall, the held PC would belong to the old block while the scratchpad delivered the next one, 
+ so address and instructions would no longer match. Fetch therefore doesn't hold the packet. 
+ It stops fetching, keeping the PC and making the next packet invalid, and pre-decode's buffer catches the block that is already in flight.
+
+Pre-decode trusts the fetch packet completely. fetched.valid decides how many instructions it appends (n_in), and fetched.pc 
+becomes in_pc, which sets head_pc (the address of buffer entry 0). Together with the instr words from the scratchpad, it builds the buffer from them.
+
+If fetch held its packet during a stall, pre-decode would see a packet with the old PC and valid = 11, but with instr from 
+a different block. It would append the wrong instructions to the buffer and give them the wrong addresses.
+ Since head_pc is only kept for entry 0, every later entry's address would be wrong too.
+By setting valid <= 00 during a stall, fetch tells pre-decode "nothing new this cycle", so the buffer is never corrupted.
+
+1.4
+
+2. n_after tells us how full the buffer will be next cycle.
+full uses it this cycle to decide whether fetch may request another block.
+If n_after > 2, full = 1 and fetch does not request a block, so no block arrives with nowhere to go.
+
+If n_after > 2, full = 1 and fetch does not request a new block: its packet is marked invalid (valid = 00) 
+and the PC stays where it is. Pre-decode sees n_in = 0 and appends nothing, so no instruction arrives with nowhere to go,
+ and the same address is fetched again once full drops.
+ 3.
+ Answer: No.
+
+A block that fetch requests now arrives next cycle, and it cannot be stopped. Each block brings up to 2 instructions.
+Fetch cannot know in advance if decode will take instructions next cycle. Decode might stall (load-use) or hold (memory wait) and take nothing.
+So fetch may only request a block if the buffer can still take 2 more instructions in that worst case.
+With a buffer of 2 entries, this is only true when the buffer will be empty. But when every pair issues, 2 instructions leave and 2 arrive each cycle, so the buffer always ends the cycle with 2 entries.
+Because of this, full is always raised and fetch must wait, even though decode is taking 2 instructions every cycle. Fetch only delivers a block every 2 cycles, so we get about 1 instruction per cycle instead of 2.
+With a buffer of 4 entries, 2 entries are enough for the pair being issued, and the other 2 are free for the block in flight. full is not raised, so fetch runs every cycle. If decode stalls, the arriving block still fits.
+
+ 1.6
+ 3.
+ 
+0x104: auipc x2, 0        # slot 1
+
+1.7
+1  ins2 would pass through memory stage before ins1 and complete it's write back. This could cause a waw
+   hazard.
 
 1.12
-
 Table 1: make bench, Lab 1 (single-issue) vs Lab 2 (dual-issue)
 
 (a) Without selb (SELB=0)
@@ -94,6 +148,126 @@ sieve       20935          19802          1.057     0.824       0.872       +0.0
 sort        8688           8480           1.025     0.894       0.916       +0.022
 
 
+2. 
+
+Table 1: Lab 1 (single issue) vs Lab 2 (dual issue), no selb
+---------------------------------------------------------------------------------
+Program  Data in      Cycles L1    Cycles L2    IPC L1   IPC L2   Speedup
+---------------------------------------------------------------------------------
+crc      scratchpad      157,699      141,313    0.795    0.886    1.12x
+crc      SDRAM         3,651,650    3,365,851    0.547    0.594    1.08x
+matmul   scratchpad      699,291      621,162    0.812    0.914    1.13x
+matmul   SDRAM         1,086,311    1,009,408    0.522    0.562    1.08x
+---------------------------------------------------------------------------------
+ 
+Table 2: Lab 1 vs Lab 2 with selb
+---------------------------------------------------------------------------------
+Program  Data in      Cycles L1    Cycles L2    IPC L1   IPC L2   Speedup
+---------------------------------------------------------------------------------
+crc      scratchpad      124,931      124,929    0.743    0.743    1.00x
+crc      SDRAM         3,133,189    3,134,303    0.470    0.470    1.00x
+matmul   scratchpad      568,217      494,183    0.768    0.883    1.15x
+matmul   SDRAM           960,877      879,664    0.454    0.496    1.09x
+---------------------------------------------------------------------------------
+
+Table 3: Stream programs, Lab 1 vs Lab 2
+---------------------------------------------------------------------------------
+Program         Data in     Run      Cycles L1    Cycles L2    Speedup
+---------------------------------------------------------------------------------
+stream_scratch  scratchpad  1-3          2,690        2,688    1.00x
+stream_sdram    SDRAM       average  1,152,866    1,153,391    1.00x
+---------------------------------------------------------------------------------
+
+Table 4: S = 1 / ((1 − p) + p/s), s=2
+p = 2 * (1 - 1/speedup) (part that can be parallelized)
+---------------------------------------------------------------------------------
+Program  Data in      Speedup    p        1-p
+---------------------------------------------------------------------------------
+crc      scratchpad   1.12x      0.21     0.79
+crc      SDRAM        1.08x      0.15     0.85
+matmul   scratchpad   1.13x      0.23     0.77
+matmul   SDRAM        1.08x      0.15     0.85
+stream   scratchpad   1.00x      0.00     1
+stream   SDRAM        1.00x      0.00     1
+---------------------------------------------------------------------------------
+
+3.
+-- The IPC doesn't change much, 
+Benchmark	IPC without selb	IPC with selb   Change
+crc32	      0.899	               0.790	        down
+matmul	   0.800	               0.812	         up
+other cases stay the same 
+
+The IPC remains comparatively unchanged but the number or cycles changes in each case. Since the
+clock period stays the same the reduced number of cycles means that it is faster in case of crc
+and matmul. 
+
+4.
+Lab1 Fmax = 61.69MHz
+Lab2 Fmax = 58.19MHz
+
+Lab1 
+-- Total logic elements : 7,588 / 49,760 ( 15 % )
+    Total combinational functions : 6,916 / 49,760 ( 14 % )
+    Dedicated logic registers : 4,320 / 49,760 ( 9 % )
+   Total registers : 4389
+   Total pins : 164 / 360 ( 46 % )
+   Total virtual pins : 0
+   Total memory bits : 206,592 / 1,677,312 ( 12 % )
+   Embedded Multiplier 9-bit elements : 0 / 288 ( 0 % )
+   Total PLLs : 1 / 4 ( 25 % )
+   UFM blocks : 0 / 1 ( 0 % )
+   ADC blocks : 0 / 2 ( 0 % )
+
+Lab2
+--Family : MAX 10
+Device : 10M50DAF484C7G
+Timing Models : Final
+Total logic elements : 13,154 / 49,760 ( 26 % )
+    Total combinational functions : 12,505 / 49,760 ( 25 % )
+    Dedicated logic registers : 5,306 / 49,760 ( 11 % )
+Total registers : 5375
+Total pins : 164 / 360 ( 46 % )
+Total virtual pins : 0
+Total memory bits : 206,592 / 1,677,312 ( 12 % )
+Embedded Multiplier 9-bit elements : 0 / 288 ( 0 % )
+Total PLLs : 1 / 4 ( 25 % )
+UFM blocks : 0 / 1 ( 0 % )
+ADC blocks : 0 / 2 ( 0 % )
+
+
+total logic elements have doubled  increased the most. 
+
+Instructions per second:
+Table 1: Performance = IPC x Fmax (MIPS), single-core systems
+         Lab 1 Fmax = 61.69 MHz, Lab 2 Fmax = 58.19 MHz (Fmax ratio 0.943)
+         The last column uses the Fmax of the 4-core Lab 2 system (55.25 MHz) for comparison.
+
+(a) Without selb
+----------------------------------------------------------
+Benchmark   IPC L1   IPC L2   MIPS L1   MIPS L2   L2 / L1    
+----------------------------------------------------------
+crc32        0.816    0.899      50.4      52.3      1.04x             
+fib          0.853    0.865      52.6      50.4      0.96x            
+matmul       0.736    0.800      45.4      46.5      1.02x               
+memcpy       0.770    0.742      47.5      43.2      0.91x             
+sieve        0.680    0.664      41.9      38.6      0.92x            
+sort         0.703    0.704      43.4      41.0      0.94x            
+-----------------------------------------------------------
+ 
+(b) With selb
+-----------------------------------------------------------
+Benchmark   IPC L1   IPC L2   MIPS L1   MIPS L2   L2 / L1   
+-----------------------------------------------------------
+crc32        0.781    0.790      48.2      46.0      0.96x            
+fib          0.853    0.865      52.6      50.4      0.96x              
+matmul       0.720    0.812      44.4      47.3      1.06x               
+memcpy       0.770    0.742      47.5      43.2      0.91x               
+sieve        0.680    0.664      41.9      38.6      0.92x              
+sort         0.703    0.704      43.4      41.0      0.94x               
+-----------------------------------------------------------
+
+
 1.13
 
 
@@ -136,7 +310,7 @@ sort          1.001     1.006     +0.005   1.025     1.153     +0.128
 
 Answers:
 
-1.
+1. register files
 
 2. unrolling is improving the Speedup (relax rule more) . Because Unrolling removes most taken branches 
 (for example crc32 2305 to 321, memcpy 768 to 97). Each taken branch costs three bubbles in the six-stage pipeline, Unrolling reduces the number of loop iterations, 
@@ -149,7 +323,11 @@ sort: 1.031 (relaxed only)
 
 Part 2:
 
+
 Answers:
+1.
+-- Generic : it is a synthesis time constant. It remains fixed and doesn't get corrupted
+   Reister written : There is no separate parameter for each instance, we don't need to rebuild to set the parameter each time.
 
 2. The paring rule in predecode do not support opSystem, also decode_simple has ex packet as Nop. 
 It would be safe to pair as it's a ALU type add with no memory interaction. chnage: adding the opcode in pairing rule in predecode.
@@ -271,3 +449,211 @@ About 5 cores would fit at most, and logic elements run out first as 81% used al
 2. One core:    Fmax 58.70 MHz : slowest path = 1 / 58.70 MHz = 17.04 ns
 Four cores:  Fmax 57.86 MHz :  slowest path = 1 / 57.86 MHz = 17.28 ns
 The reason maybe AValon interconnect arbitates between masters
+
+
+3.2.
+
+1. The mutex ignores a write when another core owns it, but in that case it gives no error message, 
+so the core must read the register back again while (MUTEX != word) to check that it really became the owner . otherwise 2 core could enter
+the critical sction and the benefits of using mutexlock() won't be there.
+
+2. The JTAG UART is one shared device with a single data register, and printing a line takes many separate writes of one per character. 
+If several cores print at the same time, their characters will mix up  and wrong print will happen.
+ Taking the mutex around the whole line makes the line a critical section.
+
+
+
+ SDRAM
+
+ Gemm:
+0x01000000  +--------------------+
+            | A  (inputs, read)  |   32 rows x 32 values
+0x01001000  +--------------------+
+            | B  (inputs, read)  |   32 rows x 32 values
+0x01002000  +--------------------+
+            | C  (results)       |
+            |  rows 0..7   <- core 0 writes
+            |  rows 8..15  <- core 1 writes
+            |  rows 16..23 <- core 2 writes
+            |  rows 24..31 <- core 3 writes
+0x01002FFF  +--------------------+
+
+All three matrices are in SDRAM, so all cores see the same data (slide 22: shared memory behind the interconnect).
+
+Matrix	Who reads it	Who writes it
+A	all cores (their own rows)	core 0, in init, before the barrier
+B	all cores (every element)	core 0, in init
+C	core 0, in check	each core writes only its own rows
+6. Why gemm needs no mutex
+
+Look for any place where two cores write the same address. There isn't one:
+
+c
+out[i * N + j] = sum;     // i is in my own range, so no other core writes this element
+
+Each core writes different rows of C, so there is no race (slides 36-37 only apply when several cores update the same location). The only synchronization in the whole program is the two barriers. The mutex_lock() in run_parallel only protects core 0's print line, and since core 0 is the only core that prints here, it is not strictly needed.
+
+
+gemv: y = A * x (N = 128)
+SDRAM
+0x01000000  +-----------------------------+
+            | A  128 x 128, read          |   each row = 0x200 bytes
+            |  rows 0..31   <- core 0 reads (0x01000000..0x01003FFF)
+            |  rows 32..63  <- core 1 reads (0x01004000..0x01007FFF)
+            |  rows 64..95  <- core 2 reads (0x01008000..0x0100BFFF)
+            |  rows 96..127 <- core 3 reads (0x0100C000..0x0100FFFF)
+0x01010000  +-----------------------------+
+            | X  128 values, read         |   ALL cores read ALL of X
+0x01010200  +-----------------------------+
+            | Y  128 values, written      |
+            |  Y[0..31]    <- core 0 writes (0x01010200..0x0101027F)
+            |  Y[32..63]   <- core 1 writes (0x01010280..0x010102FF)
+            |  Y[64..95]   <- core 2 writes (0x01010300..0x0101037F)
+            |  Y[96..127]  <- core 3 writes (0x01010380..0x010103FF)
+0x010103FF  +-----------------------------+
+
+
+axpy: z = 3 * x + y (N = 16384)
+SDRAM
+0x01000000  +-----------------------------+
+            | X  16384 values, read       |
+            |  core 0: 0x01000000..0x01003FFF
+            |  core 1: 0x01004000..0x01007FFF
+            |  core 2: 0x01008000..0x0100BFFF
+            |  core 3: 0x0100C000..0x0100FFFF
+0x01010000  +-----------------------------+
+            | Y  16384 values, read       |
+            |  core 0: 0x01010000..0x01013FFF   (same pattern,
+            |  core 1: 0x01014000..0x01017FFF    each core reads
+            |  core 2: 0x01018000..0x0101BFFF    only its quarter)
+            |  core 3: 0x0101C000..0x0101FFFF
+0x01020000  +-----------------------------+
+            | Z  16384 values, written    |
+            |  core 0: 0x01020000..0x01023FFF
+            |  core 1: 0x01024000..0x01027FFF
+            |  core 2: 0x01028000..0x0102BFFF
+            |  core 3: 0x0102C000..0x0102FFFF
+0x0102FFFF  +-----------------------------+
+
+
+dot: s = x . y (N = 16384)
+SDRAM
+0x01000000  +-----------------------------+
+            | X  16384 values, read       |   each core reads its quarter
+            |  core 0: 0x01000000..0x01003FFF   (core 1: ..04000, core 2: ..08000, core 3: ..0C000)
+0x01010000  +-----------------------------+
+            | Y  16384 values, read       |   each core reads its quarter
+            |  core 0: 0x01010000..0x01013FFF   (same pattern)
+0x01020000  +-----------------------------+
+            | SUM  ONE word (4 bytes)     |   <- ALL cores write, one at a time,
+0x01020003  +-----------------------------+      under the mutex
+c
+int32_t part = dot(lo, hi);   // part is a local variable, NOT in SDRAM; no sharing here
+mutex_lock();
+*SUM += part;                 // read SUM, add, write SUM: the only shared write
+mutex_unlock();
+
+This is the first program with a shared write, and it is the count++ from slide 37. Without the mutex, two cores could read the same old SUM and one partial sum would be lost. Each core enters the critical section once, so it is short.
+
+
+
+4.1
+
+3.
+
+Formulas
+T(p) = cycles printed by "<program>: p cores, <cycles> cycles" (timed parallel part only)
+S(p) = T(1) / T(p)        speedup on p cores
+E(p) = S(p) / p           efficiency (100 % = perfect)
+T(1) is the one-core run of the same system (--cores 1)
+
+
+Table 1: cycles T(p)
+
+Program     | 1 core    | 2 cores   | 3 cores   | 4 cores
+------------+-----------+-----------+-----------+----------
+axpy        | 1815898   | 1344515   | 1071197   | 1004676
+dot         | 3971735   | 2051420   | 1432999   | 1137826
+gemm        | 8456038   | 4315200   | 3094149   | 2289263
+gemv        | 4250435   | 2159463   | 1512001   | 1173822
+histogram   | 504098    | 299102    | 245775    | 192252
+jacobi2d    | 5737217   | 4399379   | 3407341   | 3245742
+
+
+Table 2a: speedup S(p) = T(1) / T(p), with the calculation
+
+axpy
+S(2) = 1815898 / 1344515 = 1.351
+S(3) = 1815898 / 1071197 = 1.695
+S(4) = 1815898 / 1004676 = 1.807
+
+dot
+S(2) = 3971735 / 2051420 = 1.936
+S(3) = 3971735 / 1432999 = 2.772
+S(4) = 3971735 / 1137826 = 3.491
+
+gemm
+S(2) = 8456038 / 4315200 = 1.960
+S(3) = 8456038 / 3094149 = 2.733
+S(4) = 8456038 / 2289263 = 3.694
+
+gemv
+S(2) = 4250435 / 2159463 = 1.968
+S(3) = 4250435 / 1512001 = 2.811
+S(4) = 4250435 / 1173822 = 3.621
+
+histogram
+S(2) = 504098 / 299102 = 1.685
+S(3) = 504098 / 245775 = 2.051
+S(4) = 504098 / 192252 = 2.622
+
+jacobi2d
+S(2) = 5737217 / 4399379 = 1.304
+S(3) = 5737217 / 3407341 = 1.684
+S(4) = 5737217 / 3245742 = 1.768
+
+
+Table 2b: S(p) speedup plotted as a table
+Cores | Ideal | axpy  | dot   | gemm  | gemv  | histogram | jacobi2d
+------+-------+-------+-------+-------+-------+-----------+---------
+1     | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000     | 1.000
+2     | 2.000 | 1.351 | 1.936 | 1.960 | 1.968 | 1.685     | 1.304
+3     | 3.000 | 1.695 | 2.772 | 2.733 | 2.811 | 2.051     | 1.684
+4     | 4.000 | 1.807 | 3.491 | 3.694 | 3.621 | 2.622     | 1.768
+
+Table 3: efficiency E(p) = S(p) / p
+
+Program     | 1 core  | 2 cores | 3 cores | 4 cores
+------------+---------+---------+---------+---------
+axpy        | 100.0 % | 67.5 %  | 56.5 %  | 45.2 %
+dot         | 100.0 % | 96.8 %  | 92.4 %  | 87.3 %
+gemm        | 100.0 % | 98.0 %  | 91.1 %  | 92.3 %
+gemv        | 100.0 % | 98.4 %  | 93.7 %  | 90.5 %
+histogram   | 100.0 % | 84.3 %  | 68.4 %  | 65.6 %
+jacobi2d    | 100.0 % | 65.2 %  | 56.1 %  | 44.2 %
+
+Answer:
+
+1. almost linear: dot, gemm, gemv  (3.491 | 3.694 | 3.621)
+worst: axpy, jacobi2d
+
+
+Why some programs scale and others don't:
+
+all four cores use the same memory (the SDRAM), 
+and it can only serve one core at a time. Programs that use the memory a little scale well.
+Programs that use it all the time do not.
+
+Program     | What each core does                                                | Speedup on 4 cores
+------------+--------------------------------------------------------------------+-------------------
+gemm        | Reads two numbers, then does a multiplication (slow on this core)  | 3.69
+gemv        | Reads two numbers, then does a multiplication (slow on this core)  | 3.62
+dot         | Reads two numbers, then does a multiplication (slow on this core)  | 3.49
+axpy        | Reads, does a tiny calculation, writes, repeat                     | 1.81
+jacobi2d    | Reads four numbers, adds them, writes, repeat                      | 1.77
+histogram   | Reads, then counts in its own private memory                       | 2.62
+
+This core has no multiply instruction. It does a multiplication in software, which takes many cycles. 
+So in gemm, gemv and dot, a core spends most of its time calculating, and only a little time using the memory. 
+The memory is free most of the time, so the four cores almost never wait for each other.
+
